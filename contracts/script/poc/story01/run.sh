@@ -8,7 +8,7 @@ ROOT="$(cd "$HERE/../../../.." && pwd)"
 OUT="$ROOT/docs/poc/evidence/story-01-salary-year"
 GENESIS=1798729200 # 2027-01-01 00:00 JST
 
-rm -rf "$OUT" && mkdir -p "$OUT"
+mkdir -p "$OUT" && find "$OUT" -type f ! -name README.md -delete
 (cd "$ROOT/contracts" && forge build -q)
 
 anvil --port 8545 --timestamp "$GENESIS" --config-out "$OUT/.anvil.json" > "$OUT/.anvil.log" 2>&1 &

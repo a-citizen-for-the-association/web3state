@@ -56,7 +56,7 @@ class Runner:
         r = json.loads(subprocess.run(cmd, capture_output=True, text=True, check=True).stdout)
         if r["status"] != "0x1":
             raise RuntimeError(f"tx failed: {note}")
-        entry = {"time": jst(ts), "actor": who, "call": sig, "args": [str(x) for x in args], "note": note, "tx": r["transactionHash"], "block": int(r["blockNumber"], 16)}
+        entry = {"time": jst(ts), "actor": who, "call": sig, "args": [str(x) for x in args], "note": note, "tx": r["transactionHash"], "block": int(r["blockNumber"], 16), "gasUsed": int(r["gasUsed"], 16)}
         self.log.write(json.dumps(entry, ensure_ascii=False) + "\n")
         return r
 

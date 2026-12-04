@@ -125,7 +125,7 @@ For *why* a change was made (not just *what* changed), see [`docs/decisions/`](d
 - `contracts/`: phase 5 provisional contracts: `RealEstateToken`, `ShareToken`, `ClearingContract`, with 11 minimal tests (59 in total). Provisional implementation complete.
 - `docs/poc/themes.md`: 18 PoC theme candidates with classes (retail / public / large-value), readiness and indicators; suggested first selection of 12.
 - `docs/poc/story-direction.md`: the user's PoC direction (a step-by-step story from salary and tax to shopping, other groups, other countries and the state). `docs/PROJECT_STATUS.md`: resume point updated.
-- Story 01 PoC (2026-12-05): `contracts/script/poc/story01/` runs one employee's year (gross salary, no withholding; rent, shopping, one refund) on a local chain, then computes income and resident tax from public chain data only (presumption (a)) and checks the payments. Evidence in `docs/poc/evidence/story-01-salary-year/`; 59 differences and insights in `docs/poc/story-01-findings.md`.
+- Story 01 PoC (2026-12-05): `contracts/script/poc/story01/` runs one employee's year (gross salary, no withholding; rent, shopping, one refund) on a local chain, then computes income and resident tax from public chain data only (presumption (a)) and checks the payments. Evidence in `docs/poc/evidence/story-01-salary-year/`; 59 differences and insights in `docs/poc/story-01-findings.md`, led by a paradigm-shift section (banks dropping out of money flows, added after user feedback); `docs/poc/story-direction.md` gains lenses to apply at every step.
 
 ---
 
@@ -256,4 +256,4 @@ For *why* a change was made (not just *what* changed), see [`docs/decisions/`](d
 - `contracts/`: 段階5の仮実装: `RealEstateToken`、`ShareToken`、`ClearingContract`。最低限のテスト11件(計59件)。仮実装が完了。
 - `docs/poc/themes.md`: PoCのテーマの候補18件(区分: リテール/公的/高額、準備度、指標)。最初の選定の提案は12件。
 - `docs/poc/story-direction.md`: ユーザーのPoCの方向性(給与と納税から、買い物、ほかの層、ほかの国、国家へと進む段階的なストーリー)。`docs/PROJECT_STATUS.md`: 再開ポイントを更新。
-- ストーリー01のPoC(2026-12-05): `contracts/script/poc/story01/` で、会社員1人の1年(額面の給与、源泉徴収なし。家賃、買い物、返金1回)をローカルのチェーン上で実行し、公開されたチェーンのデータだけで所得税と住民税を計算して(推定ルール(a))、納付を照合する。エビデンスは `docs/poc/evidence/story-01-salary-year/`、違いと気づき59項目は `docs/poc/story-01-findings.md`。
+- ストーリー01のPoC(2026-12-05): `contracts/script/poc/story01/` で、会社員1人の1年(額面の給与、源泉徴収なし。家賃、買い物、返金1回)をローカルのチェーン上で実行し、公開されたチェーンのデータだけで所得税と住民税を計算して(推定ルール(a))、納付を照合する。エビデンスは `docs/poc/evidence/story-01-salary-year/`、違いと気づき59項目は `docs/poc/story-01-findings.md`。先頭にパラダイムシフトの節(お金の流れから銀行が外れること。ユーザーの指摘を受けて追加)を置いた。`docs/poc/story-direction.md` に各段階で当てる観点を追加。

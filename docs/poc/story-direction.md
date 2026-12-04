@@ -18,6 +18,24 @@ Ground rule: the fact that an address can become known is mentioned briefly, **n
 
 The PoCs are to follow this story.
 
+## Lenses to apply at every step
+
+Added 2026-12-05, after the step-1 findings missed the most important shift (banks dropping out of money flows) until the user pointed it out.
+
+1. **Draw today's flow first.** Before listing findings, draw how the same activity works today, with **every intermediary**: banks and payment networks, vendors, professions, public bodies. Then compare: who **disappears**, who **loses or gains revenue**, who gets a **new role**. A simulation silently leaves out the intermediaries it removes, so what is missing from the run must be looked for on purpose.
+2. **Money and credit:** where the money sits, who earns the interest on it, what happens to credit creation and monetary policy.
+3. **Information:** who knew what before and who knows it now; which information monopolies end.
+4. **Public finance and sovereignty:** public costs and revenue, and revenue that may flow abroad.
+5. **People:** the effect on each group (employee, employer, the poor, the wealthy, and so on).
+6. **Order by impact:** society-level shifts first, procedural details after.
+
+## Why this was missed (step 1, first version)
+
+- The findings were organised by the actors in the run (employee, employer, tax office, city, landlord, shop). Banks were not actors because the design had already removed them, so their absence produced no finding.
+- The evidence-first marking ([O]/[C]) favoured small, checkable items over structural inference.
+- "Banks are not used" had been a premise of the design since the stablecoin decisions, so it read as background rather than as a difference from today.
+- The list was ordered by actor, not by impact, so even a structural item would have been buried.
+
 **Progress:** step 1 first run (2026-12-05) — [`story-01-findings.md`](story-01-findings.md).
 
 ---
@@ -41,5 +59,23 @@ The PoCs are to follow this story.
 5. **最終的に:** 国家は今の国家とどのように違ってくるのか。
 
 実証実験はこのストーリーに沿って行う。
+
+## 各段階で必ず当てる観点
+
+2026-12-05に追加。第1段階の気づきで、最も重要な変化(お金の流れから銀行が外れること)が、ユーザーに指摘されるまで漏れていたため。
+
+1. **まず今の流れを描く。** 気づきを挙げる前に、同じ活動が今どう行われているかを、**すべての仲介者**(銀行や決済ネットワーク、業者、専門職、公的機関)を含めて描く。そのうえで比べる: 誰が**いなくなる**か、誰の**収益が減り、または増える**か、誰に**新しい役割**ができるか。シミュレーションは、取り除いた仲介者を黙って省いてしまう。だから、実行に「ないもの」は意識して探す。
+2. **お金と信用:** お金がどこにあるか、その利息を誰が得るか、信用創造と金融政策がどうなるか。
+3. **情報:** 誰が何を知っていて、今は誰が知っているか。どの情報の独占が終わるか。
+4. **財政と主権:** 公的なコストと収入、海外へ流れうる収益。
+5. **人々:** 層ごとの影響(会社員、雇用主、貧困層、富裕層など)。
+6. **影響の大きさの順に並べる:** 社会全体に関わる変化を先に、手続きの細部を後にする。
+
+## 見落としの原因(第1段階の最初の版)
+
+- 気づきを、実行に登場した人物(会社員、雇用主、税務署、市、大家、店)ごとに整理した。銀行は、設計の時点ですでに取り除かれていたので登場人物にならず、いないことが気づきにつながらなかった。
+- エビデンスを優先する印付け([観察]/[考察])が、構造についての推論より、小さく確認しやすい項目を優先させた。
+- 「銀行を使わない」はステーブルコインの決定以来の設計の前提だったので、今との違いではなく背景として読んでしまった。
+- 一覧を影響の大きさではなく登場人物の順に並べたので、構造的な項目があっても埋もれていた。
 
 **進捗:** 第1段階の1回目の実行(2026-12-05) — [`story-01-findings.md`](story-01-findings.md)。

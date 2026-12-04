@@ -6,6 +6,22 @@ User decisions for this run: **no withholding** (the employer pays gross), and *
 
 Each item is marked **[O]** (observed in the run, backed by the evidence files) or **[C]** (consideration: inferred from the run, not tested).
 
+Section 0 comes first because it holds the society-level shifts. It was added after the user pointed out that the first version missed the most important one: **banks drop out of ordinary people's money flows** (see "Why this was missed" in [`story-direction.md`](story-direction.md)).
+
+## 0. Paradigm shifts: banks drop out of the flow
+
+P1. [O] No bank took part in any of the year's 75 transfers: salary, rent, shopping, refund or tax. Each salary transfer cost 48,511 gas, paid to the chain (its validators or operator), not to a bank (`gasUsed` in `actions.jsonl`).
+P2. [C] **Fee revenue moves from banks to the chain.** Today companies pay banks for every payroll and supplier transfer (often a few hundred yen per transfer to another bank). Municipalities also pay banks for collecting taxes and for acting as their designated bank (指定金融機関); banks have been raising these fees and some have withdrawn from the role. Here the employer paid salary and the treasury received tax directly. The cost per transfer becomes the chain fee: roughly a yen or less on today's low-cost chains, depending on the chain chosen.
+P3. [C] **Bigger than fees: deposits.** The salary account is the base of a bank's cheap, stable retail deposits, which fund its loans, and net interest income is the main revenue of Japanese banks. If salaries land in wallets instead, retail deposits leave banks, their funding shrinks, and so does the credit they can create. Central-bank digital currency debates raise the same concern; holding limits have been proposed for a digital euro for this reason.
+P4. [C] **Where the money ends up depends on the stablecoin's reserves.** If reserves are bank deposits (Japan's trust-type stablecoins must hold demand deposits), the money stays in banks, but as large deposits from a few issuers; banks lose the customer, not the funds. If reserves are government bonds, money shifts from bank credit to government finance. Either way, the interest on the reserves goes to the issuer, not to the holder (stablecoins generally pay no interest), so today's deposit margin moves from banks to stablecoin issuers. **Who may issue, and what backs it, becomes a central policy question for web3state.**
+P5. [C] **The main bank's information monopoly ends.** Today the bank that receives the salary sees the person's cash flow and uses it for lending (housing loans) and cross-selling (cards, funds, insurance). Here anyone shown the address can see the income (items 18, 48). Any lender can compete, and credit assessment can use public data.
+P6. [C] **Identity checks move from banks to the state.** Banks today carry the cost of identity checks and anti-money-laundering on account opening. Here identity is the municipality's `ResidentLink`. Banks' compliance cost falls, and so does their role as gatekeeper.
+P7. [C] **Payment revenue may flow abroad.** Chain fees go to whoever runs the chain. If it is run from abroad, the revenue of the national payment infrastructure leaves the country. The choice of chain becomes economic policy, not only technology ([`architecture/blockchain.md`](../architecture/blockchain.md)).
+P8. [C] **Payday can disappear.** When a transfer costs almost nothing, wages can be paid daily or continuously; monthly pay is partly a product of batch bank transfers. Combined with the running tax figure (item 7), tax could be settled per payment.
+P9. [C] **Industries around bank payments shrink:** the interbank clearing network (全銀システム), payroll outsourcing, ATMs and cash logistics, branch networks, salary-advance services, and bank jobs. Companies' accounting work of matching bank statements to invoices is automated by the chain.
+P10. [C] **New risks:** deposit insurance does not cover stablecoins, so holders bear the issuer's failure risk; withdrawals can be instant, so runs can be faster; monetary policy that works through bank lending may weaken.
+P11. [C] **Today's precursors:** Japan has allowed salary payment to licensed fund-transfer accounts since April 2023 (給与のデジタル払い), and yen stablecoins began to be issued in 2025. web3state turns an option at the edge into the default.
+
 ## 1. How the year ran
 
 1. [O] One ordinary year needed no tax-specific contract. The registry, resident and corporate registrations, the stablecoin and two treasuries were enough.
@@ -115,6 +131,22 @@ Each item is marked **[O]** (observed in the run, backed by the evidence files) 
 この実行でのユーザーの決定は2つです。**源泉徴収なし**(会社は額面で払う)と、**(a)**: 登録法人からの入金は所得と推定し、例外は本人が説明する。実行内容は、あえて単純にしました(勤務先1社、家賃、買い物、返金1回)。この一覧では結論を出しません。ストーリーを対話で組み立てるために、見つかった違いと気づきをすべて集めています。
 
 各項目には、**[観察]**(実行で確認でき、エビデンスで裏付けられるもの)か、**[考察]**(実行から推し量ったもので、試してはいないもの)の印を付けています。
+
+社会全体に関わる変化を集めた第0節を先頭に置きます。最初の版では最も重要な点が漏れていたと、ユーザーから指摘を受けて追加しました。その点とは、**普通の人のお金の流れから銀行が外れる**ことです(漏れた原因は[`story-direction.md`](story-direction.md)の「見落としの原因」を参照)。
+
+## 0. パラダイムシフト: お金の流れから銀行が外れる
+
+P1. [観察] 1年間の送金75件(給与、家賃、買い物、返金、納税)のどれにも、銀行は関わりませんでした。給与の送金1回にかかったガスは48,511で、手数料は銀行ではなくチェーン(バリデーターや運営者)に払われました(`actions.jsonl` の `gasUsed`)。
+P2. [考察] **手数料収入が、銀行からチェーンへ移ります。** 今、企業は給与や取引先への振込のたびに銀行へ手数料を払っています(他行宛てでは1件数百円のことが多い)。市区町村も、税の収納や指定金融機関の業務に対して銀行へ手数料を払っています。この手数料は引き上げが続き、指定金融機関から撤退する銀行も出ています。今回は、会社は給与を直接払い、公金口座は税を直接受け取りました。1件あたりのコストはチェーンの手数料になり、選ぶチェーンにもよりますが、今の低コストなチェーンなら1円程度かそれ以下です。
+P3. [考察] **手数料より大きいのは預金です。** 給与口座は、銀行にとって安くて安定した個人預金の基盤です。その預金で貸出をまかない、日本の銀行の主な収益は預金と貸出の利ざやです。給与が銀行ではなくウォレットに入れば、個人預金が銀行から出ていき、資金の調達が細り、銀行が生み出せる信用も縮みます。中央銀行デジタル通貨の議論でも同じ懸念があり、デジタルユーロではこの理由から保有上限が提案されています。
+P4. [考察] **お金の行き先は、ステーブルコインの裏付け資産で決まります。** 裏付けが銀行預金なら(日本の信託型ステーブルコインは要求払預金で保有する必要がある)、お金は銀行に残りますが、少数の発行体からの大口預金という形になります。銀行が失うのは資金ではなく顧客です。裏付けが国債なら、お金は銀行の信用から国の財政へ移ります。どちらの場合も、裏付け資産の利息は保有者ではなく発行体が受け取るので(ステーブルコインは一般に利息を払わない)、今の預金の利ざやは銀行からステーブルコインの発行体へ移ります。**誰が発行してよいか、何で裏付けるかが、web3stateの中心的な政策課題になります。**
+P5. [考察] **メインバンクの情報の独占が終わります。** 今は、給与を受け取る銀行がその人のお金の流れを見て、貸出(住宅ローン)や他の商品(カード、投資信託、保険)の販売に使っています。ここでは、アドレスを示された人なら誰でも収入が分かります(項目18、48)。どの貸し手でも競争に加われ、審査に公開データを使えます。
+P6. [考察] **本人確認が、銀行から国へ移ります。** 今は、口座開設時の本人確認とマネーロンダリング対策の費用を銀行が負っています。ここでは、本人確認は市区町村の `ResidentLink` です。銀行の管理コストは下がりますが、門番としての役割もなくなります。
+P7. [考察] **決済の収益が海外へ流れるおそれがあります。** チェーンの手数料は、チェーンを運営する者に入ります。海外で運営されていれば、国の決済インフラの収益が国外へ出ていきます。チェーンの選択は、技術だけでなく経済政策の問題になります([`architecture/blockchain.md`](../architecture/blockchain.md))。
+P8. [考察] **給料日がなくなりえます。** 送金にほとんど費用がかからなければ、給与を毎日、あるいは連続的に払えます。月1回の給与は、銀行の一括振込の産物という面もあります。その時点の税額の表示(項目7)と組み合わせれば、支払いのたびに税を精算することもできます。
+P9. [考察] **銀行の決済まわりの産業が縮みます。** 全銀システム、給与計算の代行、ATMと現金の輸送、支店網、給与前払いサービス、銀行の雇用です。企業の経理での、入金と請求の照合作業(消込)も、チェーンで自動化されます。
+P10. [考察] **新しいリスク:** 預金保険はステーブルコインを守らないので、発行体が破綻したときのリスクは保有者が負います。引き出しが即時なので、取り付けがより速く起こりえます。銀行の貸出を通じて効く金融政策が弱まるおそれがあります。
+P11. [考察] **今の世界での前触れ:** 日本では2023年4月から、資金移動業者の口座への給与の支払い(給与のデジタル払い)が認められ、2025年には円建てステーブルコインの発行が始まりました。web3stateは、今は端にある選択肢を、標準にします。
 
 ## 1. 1年の流れ
 
