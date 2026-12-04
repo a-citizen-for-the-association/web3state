@@ -1,0 +1,149 @@
+"""Story 01: an ordinary employee's year on the chain (driver for the actors).
+
+Phases:
+  setup  - deploy the provisional contracts and register the actors (2027-01-01 JST)
+  year   - run one year of ordinary life: salary, rent, shopping, one refund (2027)
+  pay    - Ms./Mr. A pays the assessed taxes after the year (2028-01)
+
+Every action is a real transaction on a local anvil chain. The driver logs what each actor
+did (actions.jsonl); the tax office never reads this file, only the public chain.
+
+Usage: python3 run_year.py <phase> <out_dir> <anvil_config.json>
+"""
+
+import json
+import os
+import subprocess
+import sys
+
+from chain import RPC, jst, keccak, rpc, ts_of
+
+CONTRACTS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+
+# Story parameters (yen). Gross salary, no withholding (user decision, 2026-12-05).
+SALARY = 300_000
+RENT = 80_000
+SHOPPING = 25_000
+REFUND = 5_000
+A_OPENING_CASH = 300_000  # A exchanges cash on hand for the stablecoin before the year
+X_REVENUE = 4_000_000  # the company's customer receipts, simplified as one mint
+CAP = 100_000  # ADR 0031: registered -> unregistered cap per period
+CAP_PERIOD = 30 * 24 * 3600
+SUSPENSION_WINDOW = 14 * 24 * 3600
+
+ROLES = ["soumusho", "city", "bureau", "issuer", "companyX", "residentA", "landlordB", "supermarketY", "ntaController", "cityTreasurer"]
+
+
+class Actors:
+    def __init__(self, cfg_path):
+        cfg = json.load(open(cfg_path))
+        self.addr = {r: cfg["available_accounts"][i] for i, r in enumerate(ROLES)}
+        self.key = {r: cfg["private_keys"][i] for i, r in enumerate(ROLES)}
+
+
+class Runner:
+    def __init__(self, out_dir, actors):
+        self.out = out_dir
+        self.a = actors
+        self.log = open(os.path.join(out_dir, "actions.jsonl"), "a")
+
+    def at(self, ts):
+        rpc("evm_setNextBlockTimestamp", [ts])
+
+    def send(self, ts, who, to, sig, *args, note=""):
+        self.at(ts)
+        cmd = ["cast", "send", "--json", "--rpc-url", RPC, "--private-key", self.a.key[who], to, sig, *map(str, args)]
+        r = json.loads(subprocess.run(cmd, capture_output=True, text=True, check=True).stdout)
+        if r["status"] != "0x1":
+            raise RuntimeError(f"tx failed: {note}")
+        entry = {"time": jst(ts), "actor": who, "call": sig, "args": [str(x) for x in args], "note": note, "tx": r["transactionHash"], "block": int(r["blockNumber"], 16)}
+        self.log.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        return r
+
+    def deploy(self, ts, path, *args):
+        self.at(ts)
+        cmd = ["forge", "create", "--json", "--broadcast", "--rpc-url", RPC, "--private-key", self.a.key["soumusho"], path]
+        if args:
+            cmd += ["--constructor-args", *map(str, args)]
+        r = json.loads(subprocess.run(cmd, capture_output=True, text=True, check=True, cwd=CONTRACTS_DIR).stdout)
+        self.log.write(json.dumps({"time": jst(ts), "actor": "soumusho", "call": "deploy", "args": [path, *map(str, args)], "tx": r["transactionHash"], "address": r["deployedTo"]}, ensure_ascii=False) + "\n")
+        return r["deployedTo"]
+
+
+def setup(run, a):
+    t = ts_of(2027, 1, 1, 9)
+    d = {}
+    d["registry"] = run.deploy(t, "src/core/OfficialContractRegistry.sol:OfficialContractRegistry", a.addr["soumusho"], CAP, CAP_PERIOD, SUSPENSION_WINDOW)
+    d["residentLink"] = run.deploy(t + 10, "src/core/ResidentLink.sol:ResidentLink", "Sample City", a.addr["city"], d["registry"])
+    d["corporateRegistration"] = run.deploy(t + 20, "src/corporate/CorporateRegistration.sol:CorporateRegistration", "Legal Affairs Bureau", a.addr["bureau"], d["registry"])
+    d["jpy"] = run.deploy(t + 30, "src/core/RegisteredJPY.sol:RegisteredJPY", a.addr["issuer"], d["registry"])
+    d["treasuryIncomeTax"] = run.deploy(t + 40, "src/public/PublicTreasury.sol:PublicTreasury", d["registry"], d["jpy"], a.addr["ntaController"])
+    d["treasuryResidentTax"] = run.deploy(t + 50, "src/public/PublicTreasury.sol:PublicTreasury", d["registry"], d["jpy"], a.addr["cityTreasurer"])
+
+    reg = d["registry"]
+    t += 100
+    run.send(t, "soumusho", reg, "setRegistrar(address,bytes32)", d["residentLink"], keccak("Resident"), note="ResidentLink writes the Resident flag")
+    run.send(t + 10, "soumusho", reg, "setRegistrar(address,bytes32)", d["corporateRegistration"], keccak("Corporation"), note="CorporateRegistration writes the Corporation flag")
+    run.send(t + 20, "soumusho", reg, "setRegistrar(address,bytes32)", a.addr["soumusho"], keccak("PublicContract"), note="Soumusho registers public contracts")
+    run.send(t + 30, "soumusho", reg, "register(address)", d["treasuryIncomeTax"], note="National income-tax treasury registered")
+    run.send(t + 40, "soumusho", reg, "register(address)", d["treasuryResidentTax"], note="City resident-tax treasury registered")
+
+    t += 200
+    for i, who in enumerate(["residentA", "landlordB"]):
+        run.send(t + i * 10, "city", d["residentLink"], "mint(address)", a.addr[who], note=f"Resident registration: {who}")
+    rec = "mint(address,(string,string,string,uint256,string[],string[],bool))"
+    run.send(t + 30, "bureau", d["corporateRegistration"], rec, a.addr["companyX"], '("X Co., Ltd.","Sample City","Software development",10000000,["Officer X1"],["Owner X1"],false)', note="Corporate registration: employer X")
+    run.send(t + 40, "bureau", d["corporateRegistration"], rec, a.addr["supermarketY"], '("Y Supermarket Co., Ltd.","Sample City","Retail",30000000,["Officer Y1"],["Owner Y1"],false)', note="Corporate registration: supermarket Y")
+
+    json.dump({"contracts": d, "actors": a.addr}, open(os.path.join(run.out, "deployment.json"), "w"), indent=2)
+    return d
+
+
+def schedule():
+    """One ordinary year (2027, JST). Returns (ts, actor, to_role, amount, note) sorted by time."""
+    ev = [(ts_of(2027, 1, 4, 10), "issuer", "residentA", A_OPENING_CASH, "mint: A exchanges cash on hand"),
+          (ts_of(2027, 1, 4, 11), "issuer", "companyX", X_REVENUE, "mint: X's customer receipts (simplified)")]
+    for m in range(1, 13):
+        for day in (5, 12, 19, 26):
+            ev.append((ts_of(2027, m, day, 18), "residentA", "supermarketY", SHOPPING, f"shopping {m}/{day}"))
+        ev.append((ts_of(2027, m, 25, 10), "companyX", "residentA", SALARY, f"salary for {m}月"))
+        ev.append((ts_of(2027, m, 27, 9), "residentA", "landlordB", RENT, f"rent for {m % 12 + 1}月"))
+    ev.append((ts_of(2027, 7, 13, 15), "supermarketY", "residentA", REFUND, "refund: returned item bought 7/12"))
+    return sorted(ev)
+
+
+def year(run, a, d):
+    refund_tx = None
+    for ts, who, to, amount, note in schedule():
+        if who == "issuer":
+            run.send(ts, "issuer", d["jpy"], "mint(address,uint256)", a.addr[to], amount, note=note)
+        else:
+            r = run.send(ts, who, d["jpy"], "transfer(address,uint256)", a.addr[to], amount, note=note)
+            if note.startswith("refund"):
+                refund_tx = r["transactionHash"]
+    # A's own off-chain statement to the tax office: this corporate receipt is not income.
+    claim = {"resident": a.addr["residentA"], "year": 2027, "notIncome": [{"tx": refund_tx, "amount": REFUND, "reason": "Refund for a returned purchase (Y Supermarket, bought 2027-07-12)"}]}
+    json.dump(claim, open(os.path.join(run.out, "claim_residentA.json"), "w"), indent=2, ensure_ascii=False)
+
+
+def pay(run, a, d):
+    notice = json.load(open(os.path.join(run.out, "assessment.json")))
+    mine = notice["assessments"][a.addr["residentA"].lower()]["final"]
+    run.send(ts_of(2028, 1, 15, 12), "residentA", d["jpy"], "transfer(address,uint256)", d["treasuryIncomeTax"], mine["incomeTax"]["total"], note="pay 2027 income tax")
+    run.send(ts_of(2028, 1, 15, 12, 5), "residentA", d["jpy"], "transfer(address,uint256)", d["treasuryResidentTax"], mine["residentTax"]["total"], note="pay resident tax on 2027 income")
+
+
+def main():
+    phase, out_dir, cfg = sys.argv[1], sys.argv[2], sys.argv[3]
+    os.makedirs(out_dir, exist_ok=True)
+    actors = Actors(cfg)
+    run = Runner(out_dir, actors)
+    if phase == "setup":
+        setup(run, actors)
+        return
+    d = json.load(open(os.path.join(out_dir, "deployment.json")))["contracts"]
+    {"year": year, "pay": pay}[phase](run, actors, d)
+
+
+if __name__ == "__main__":
+    main()

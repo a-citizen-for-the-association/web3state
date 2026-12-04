@@ -1,0 +1,11 @@
+{
+  "resident": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+  "year": 2027,
+  "notIncome": [
+    {
+      "tx": "0x76d57271c354a3ff56612f6e05ea0e75d9f170a8106c474e12d10defb91aaeae",
+      "amount": 5000,
+      "reason": "Refund for a returned purchase (Y Supermarket, bought 2027-07-12)"
+    }
+  ]
+}

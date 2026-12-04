@@ -1,0 +1,50 @@
+{
+  "note": "Illustrative rules: Japanese income tax and resident tax as revised for 2025 (令和7年分), applied to the story year 2027 for a single employee with no other deductions. Social insurance is not modelled (no withholding of any kind in this story). Exact current law is not the point of the PoC.",
+  "employmentIncomeDeduction": {
+    "tableFrom": 1900000,
+    "tableTo": 6600000,
+    "brackets": [
+      {"upTo": 1900000, "flat": 650000},
+      {"upTo": 3600000, "rate": 30, "add": 80000},
+      {"upTo": 6600000, "rate": 20, "add": 440000},
+      {"upTo": 8500000, "rate": 10, "add": 1100000},
+      {"upTo": null, "flat": 1950000}
+    ]
+  },
+  "incomeTax": {
+    "basicDeduction": [
+      {"upTo": 1320000, "amount": 950000},
+      {"upTo": 3360000, "amount": 880000},
+      {"upTo": 4890000, "amount": 680000},
+      {"upTo": 6550000, "amount": 630000},
+      {"upTo": 23500000, "amount": 580000},
+      {"upTo": 24000000, "amount": 480000},
+      {"upTo": 24500000, "amount": 320000},
+      {"upTo": 25000000, "amount": 160000},
+      {"upTo": null, "amount": 0}
+    ],
+    "brackets": [
+      {"upTo": 1949000, "rate": 5, "sub": 0},
+      {"upTo": 3299000, "rate": 10, "sub": 97500},
+      {"upTo": 6949000, "rate": 20, "sub": 427500},
+      {"upTo": 8999000, "rate": 23, "sub": 636000},
+      {"upTo": 17999000, "rate": 33, "sub": 1536000},
+      {"upTo": 39999000, "rate": 40, "sub": 2796000},
+      {"upTo": null, "rate": 45, "sub": 4796000}
+    ],
+    "reconstructionPermille": 21
+  },
+  "residentTax": {
+    "basicDeduction": [
+      {"upTo": 24000000, "amount": 430000},
+      {"upTo": 24500000, "amount": 290000},
+      {"upTo": 25000000, "amount": 150000},
+      {"upTo": null, "amount": 0}
+    ],
+    "incomeLevyPercent": 10,
+    "personalDeductionDifference": 50000,
+    "adjustmentMinimum": 2500,
+    "perCapita": 5000,
+    "nonTaxableIncomeUpTo": 450000
+  }
+}

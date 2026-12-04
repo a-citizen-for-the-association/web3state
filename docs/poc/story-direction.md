@@ -18,6 +18,8 @@ Ground rule: the fact that an address can become known is mentioned briefly, **n
 
 The PoCs are to follow this story.
 
+**Progress:** step 1 first run (2026-12-05) — [`story-01-findings.md`](story-01-findings.md).
+
 ---
 
 # PoCの方向性: 段階を追ったストーリー(ユーザーのメモ)(日本語)
@@ -39,3 +41,5 @@ The PoCs are to follow this story.
 5. **最終的に:** 国家は今の国家とどのように違ってくるのか。
 
 実証実験はこのストーリーに沿って行う。
+
+**進捗:** 第1段階の1回目の実行(2026-12-05) — [`story-01-findings.md`](story-01-findings.md)。

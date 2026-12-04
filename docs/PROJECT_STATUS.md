@@ -18,7 +18,7 @@ Updated 2026-11-21. The consistency review is complete ([ADR 0032](decisions/003
 
 PoC theme candidates (18, with a suggested first selection of 12): [`poc/themes.md`](poc/themes.md). **The user felt the direction was off (2026-11-28)** and set a new direction: [`poc/story-direction.md`](poc/story-direction.md).
 
-**When the user says "再開して" (resume):** the provisional implementation is complete. The user set the PoC direction in [`poc/story-direction.md`](poc/story-direction.md): a step-by-step story (salary in stablecoin → tax computed by the tax office → tax paid; shopping with partial data sharing; public servants, politicians, the poor, the wealthy; other countries; how the state differs). **Resume by building a persuasive story in dialogue with the user** — one step at a time, asking and proposing, not by presenting a finished list.
+**When the user says "再開して" (resume):** the provisional implementation is complete. The user set the PoC direction in [`poc/story-direction.md`](poc/story-direction.md): a step-by-step story (salary in stablecoin → tax computed by the tax office → tax paid; shopping with partial data sharing; public servants, politicians, the poor, the wealthy; other countries; how the state differs). **Resume by building a persuasive story in dialogue with the user** — one step at a time, asking and proposing, not by presenting a finished list. **Step 1 run done (2026-12-05):** the user chose no withholding and presumption (a), and asked to run the simple story for a year first, then list every difference and insight without drawing conclusions. Results: [`poc/story-01-findings.md`](poc/story-01-findings.md) (59 items) and its evidence. Next: go through the findings with the user and shape step 1 of the story.
 
 ## Current phase
 
@@ -112,7 +112,7 @@ PoC theme candidates (18, with a suggested first selection of 12): [`poc/themes.
 
 PoCのテーマの候補(18件、最初の選定の提案は12件): [`poc/themes.md`](poc/themes.md)。**ユーザーは方向性が違うと感じ(2026-11-28)**、新しい方向性を定めた: [`poc/story-direction.md`](poc/story-direction.md)。
 
-**ユーザーが「再開して」と言ったら:** 仮実装は完了している。ユーザーはPoCの方向性を[`poc/story-direction.md`](poc/story-direction.md)に定めた: 段階を追ったストーリー(給与をステーブルコインで受け取る → 税務署が納税額を計算 → 納税。部分的な情報共有での買い物。公務員、政治家、貧困層、富裕層。ほかの国。国家がどう違ってくるか)。**ユーザーと対話しながら、説得力のあるストーリーを作るところから再開する** — 完成した一覧を示すのではなく、1段階ずつ問いかけ、提案する。
+**ユーザーが「再開して」と言ったら:** 仮実装は完了している。ユーザーはPoCの方向性を[`poc/story-direction.md`](poc/story-direction.md)に定めた: 段階を追ったストーリー(給与をステーブルコインで受け取る → 税務署が納税額を計算 → 納税。部分的な情報共有での買い物。公務員、政治家、貧困層、富裕層。ほかの国。国家がどう違ってくるか)。**ユーザーと対話しながら、説得力のあるストーリーを作るところから再開する** — 完成した一覧を示すのではなく、1段階ずつ問いかけ、提案する。 **第1段階の実行を完了(2026-12-05):** ユーザーは源泉徴収なしと推定ルール(a)を選び、まず単純なストーリーを1年分実行し、結論を出さずに違いと気づきをすべて挙げるよう求めた。結果: [`poc/story-01-findings.md`](poc/story-01-findings.md)(59項目)とそのエビデンス。次: ユーザーと気づきを一緒に見ながら、ストーリーの第1段階を形にする。
 
 ## 現在のフェーズ
 
