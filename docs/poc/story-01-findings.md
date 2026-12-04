@@ -1,14 +1,33 @@
 # Story 01 findings: an employee's year, tax computed from public data
 
-**Status:** first run done (2026-12-05). Evidence: [`evidence/story-01-salary-year/`](evidence/story-01-salary-year/README.md). Direction: [`story-direction.md`](story-direction.md), step 1.
+**Status:** first run done; deepened with today's intermediaries (2026-12-05). Evidence: [`evidence/story-01-salary-year/`](evidence/story-01-salary-year/README.md). Direction: [`story-direction.md`](story-direction.md), step 1.
 
 User decisions for this run: **no withholding** (the employer pays gross), and **(a)**: receipts from registered corporations are presumed income; the resident explains exceptions. The run was kept simple on purpose (one employer, rent, shopping, one refund). This list does not draw conclusions. It collects every difference and insight found, for the dialogue that builds the story.
 
 Each item is marked **[O]** (observed in the run, backed by the evidence files) or **[C]** (consideration: inferred from the run, not tested).
 
-Section 0 comes first because it holds the society-level shifts. It was added after the user pointed out that the first version missed the most important one: **banks drop out of ordinary people's money flows** (see "Why this was missed" in [`story-direction.md`](story-direction.md)).
+**How to read:** part A shows today's version of the same year with every intermediary; section 0 lists the paradigm shifts that follow from it (P1–P32, by area); sections 1–11 are the procedural findings of the first version (items 1–59). Part A and section 0 were added after the user pointed out that the first version missed the most important one: **banks drop out of ordinary people's money flows** (see "Why this was missed" in [`story-direction.md`](story-direction.md)).
 
-## 0. Paradigm shifts: banks drop out of the flow
+## A. Today's version of the same year: every intermediary
+
+Before comparing, this is how A's year works in today's Japan. The run removed all of the middle column silently; this table is where the paradigm shifts come from.
+
+| Flow in the run | Today: who stands in between | Rough cost today, and who pays | In the run |
+|---|---|---|---|
+| Salary ×12 | Employer's bank → interbank clearing (全銀システム, settled through BOJ-NET) → A's bank; payroll software or outsourcer; the employer's withholding work | Transfer fees of about 0–600 yen each (≈ up to 7,000 a year); payroll processing of several hundred to over 1,000 yen per employee per month (≈ 5,000–15,000 a year). Paid by the employer | 12 direct transfers |
+| Withholding, year-end adjustment, salary report, withholding slip | Employer's payroll staff, tax accountant (税理士) or labour-and-social-security consultant (社労士), payroll vendor; eLTAX/e-Tax filing | Staff time and outsourcing fees. Paid by the employer | None |
+| Rent ×12 | A's bank → landlord's or management company's bank (or direct debit); rent-guarantee company; income proof (withholding slip) at signing | Transfer or debit fees of about 100–400 yen each; guarantee fees (often around half a month's rent at signing plus an annual fee). Mostly paid by the tenant | 12 direct transfers |
+| Shopping ×48 | Card, QR or e-money: card issuer, acquirer, international brand, payment processor | Merchant fees of about 2–3.5% (≈ 24,000–42,000 a year on A's 1.2 million). Paid by the shop, built into prices | 48 direct transfers |
+| Refund ×1 | Card network reversal (chargeback rules) | Included in the above | 1 voluntary transfer by the shop |
+| Opening cash | ATM network, cash transport, printing and minting of cash | Social cost of cash, spread across banks and shops | 1 exchange (mint) |
+| Income tax and resident tax | Tax-payment slips printed and mailed; banks, convenience stores or Pay-easy collect; the city's designated bank (指定金融機関); matching | Collection fees paid by the tax body per slip, plus printing, mailing and matching staff. Paid by the public | 2 direct transfers to treasuries |
+| Statistics and certificates | Wage surveys; income or tax certificates issued at city counters | Survey and counter costs. Paid by the public | Readable from the chain |
+
+On chain, the year's 75 transfers used 3,706,125 gas in total. On today's low-cost chains that is roughly a yen or less per transfer, so on the order of 100 yen for the whole year, depending on the chain. All cost figures in this table are rough orders of magnitude from general knowledge, to be sourced before the paper (see "Sources to verify").
+
+## 0. Paradigm shifts
+
+### 0.1 Banks drop out of the flow
 
 P1. [O] No bank took part in any of the year's 75 transfers: salary, rent, shopping, refund or tax. Each salary transfer cost 48,511 gas, paid to the chain (its validators or operator), not to a bank (`gasUsed` in `actions.jsonl`).
 P2. [C] **Fee revenue moves from banks to the chain.** Today companies pay banks for every payroll and supplier transfer (often a few hundred yen per transfer to another bank). Municipalities also pay banks for collecting taxes and for acting as their designated bank (指定金融機関); banks have been raising these fees and some have withdrawn from the role. Here the employer paid salary and the treasury received tax directly. The cost per transfer becomes the chain fee: roughly a yen or less on today's low-cost chains, depending on the chain chosen.
@@ -21,6 +40,83 @@ P8. [C] **Payday can disappear.** When a transfer costs almost nothing, wages ca
 P9. [C] **Industries around bank payments shrink:** the interbank clearing network (全銀システム), payroll outsourcing, ATMs and cash logistics, branch networks, salary-advance services, and bank jobs. Companies' accounting work of matching bank statements to invoices is automated by the chain.
 P10. [C] **New risks:** deposit insurance does not cover stablecoins, so holders bear the issuer's failure risk; withdrawals can be instant, so runs can be faster; monetary policy that works through bank lending may weaken.
 P11. [C] **Today's precursors:** Japan has allowed salary payment to licensed fund-transfer accounts since April 2023 (給与のデジタル払い), and yen stablecoins began to be issued in 2025. web3state turns an option at the edge into the default.
+
+### 0.2 Card and QR payment networks drop out of shopping
+
+P12. [O] A's 48 purchases went from A's wallet straight to Y, and Y received the full 25,000 each time. [C] Today about four in ten purchases in Japan are cashless (cards, QR, e-money), and the shop pays about 2–3.5% to the networks, built into prices. On A's 1.2 million that is roughly 24,000–42,000 a year. Removing it changes retail margins and prices.
+P13. [C] **A card does four things besides moving money.** In web3state each must disappear or be rebuilt:
+- short credit (pay next month): the stablecoin is debit;
+- points and rewards, which are paid for by the merchant fees;
+- chargeback and fraud protection;
+- purchase data held by the card company, which today feeds marketing. Here it becomes public at the address level, which links to step 2 (shopping).
+P14. [C] Part of today's card fees goes to international brands abroad. Direct payment can keep that money in the country, or send it abroad if the chain is run from abroad (P7).
+
+### 0.3 The employer stops being the state's administrative arm
+
+P15. [O] Employer X did nothing for the state all year. [C] Japan routes tax through employers: withholding, resident tax deducted from pay (特別徴収), year-end adjustment. Social insurance and employment data follow the same route. Most employees therefore never file a tax return. Ending withholding ends this model, and **the state deals with each person directly**.
+P16. [C] **Tax becomes visible.** A paid 283,100 out of their own wallet at once, instead of losing it silently from each payslip. This is likely to raise taxpayers' scrutiny of public spending and their political engagement, and also resentment and resistance to tax. It is a political shift, not only an administrative one.
+P17. [C] **Privacy turns around.** Today the employer collects family details for withholding and year-end adjustment: dependants, a spouse's income, insurance. In web3state the employer no longer needs them. Today salary is hidden from the public but family details are exposed to the employer. Here salary is visible at the address level, but family details stay hidden from the employer.
+
+### 0.4 Professions and services built on today's flow
+
+P18. [C] **Payroll software and outsourcing lose their core.** Their core is withholding tables, year-end adjustment, statutory reports and resident-tax updates, and it disappears. What remains is computing gross pay (hours, allowances) and sending it.
+P19. [C] **Tax accountants and social-insurance consultants move toward individuals.** Corporate year-end work shrinks. New demand comes from deduction statements, disputes over the presumption, and people with several incomes. "Personal tax assistant" apps working on public data become possible.
+P20. [C] **Credit bureaus lose their moat.** Their value today is repayment histories reported by members, plus income that applicants declare without proof. Income becomes provable from the chain, and so does repayment if loans are on the chain. Credit scoring becomes open competition on public data, and anyone can do it: lenders, and also landlords and employers.
+P21. [C] **Rental housing changes.** Today's rental market runs on rent-guarantee companies (used in roughly 80% of new leases), management companies collecting rent, and income proof at signing. In the run, A's 12 rent payments on the due date are visible to anyone, which is a verifiable rent history. Guarantee risk can be judged from it, and the landlord's collection cost falls. B's rent income also becomes visible (item 30).
+
+### 0.5 The public sector's back office
+
+P22. [C] **The tax-collection back office disappears.** This covers printing and mailing payment slips, collection agents (banks, convenience stores, Pay-easy), designated banks, receiving salary reports (eLTAX) and statutory reports, and matching payments. Public costs and jobs move to handling disputes and maintaining the rules.
+P23. [C] **Income certificates are replaced, and the year's delay ends far beyond tax.** Today income and tax certificates are issued at city counters for loans, daycare and housing. Many public charges and benefits are set from last year's resident-tax income: daycare fees, scholarships, public-housing rent, medical co-payment tiers. All of them inherit the one-year delay. With income on the chain, they can follow current income.
+P24. [C] **Statistics become full counts.** Wage statistics today come from surveys. The improper surveying of the monthly labour survey (毎月勤労統計調査), uncovered in 2019, led to benefits being underpaid. Chain data gives monthly figures for everyone, with no sampling.
+
+### 0.6 New intermediaries replace the old ones
+
+P25. [C] **Intermediaries are replaced, not removed:** stablecoin issuers (P4), exchangers for cash in and out (A's opening exchange is the new ATM), wallet providers, key custody and recovery services, chain operators (P7), chain-analytics firms and indexers (the tax office's script is itself an indexer), and tax apps.
+P26. [C] **The "main bank" becomes the "main wallet".** Whoever provides the wallet A uses every day sees A's behaviour first and can sell services on it. That could be banks (deposit tokens), telecom or platform companies, or the state. The risk of concentration moves; it does not disappear.
+P27. [C] **Key management becomes a basic life risk.** Losing the key is like losing the salary account. The design has successor and suspension paths (ADR 0032), but everyday recovery services will become an industry.
+P28. [O] The tax office's assessment used only public logs. [C] Anyone can run the same analysis, so private firms can profile addresses at scale. This is a new industry and a new risk, and **the state loses its monopoly over its own tax data**.
+
+### 0.7 Information
+
+P29. [C] **The slices of information merge.** Today each party holds one slice: the bank (salary), the card company (purchases), the employer (family), the city (income), the credit bureau (loans). On the chain, money flows form one public layer and the slices merge. Power from information moves from those who hold data to those who analyse it.
+P30. [O] Anyone can reproduce the assessment from public data. [C] The state's computation becomes auditable by citizens, which is a new form of accountability.
+
+### 0.8 Sovereignty
+
+P31. [C] **Where the payment economy's money goes is decided in three places:**
+- card brands abroad and foreign clouds, today;
+- chain operators, in web3state (P7);
+- the stablecoins that are accepted. Foreign, for example US-dollar, stablecoins could compete with the yen, and the registry's list of accepted stablecoins (ADR 0015, 0031) is the policy lever.
+
+### 0.9 Consumer protection
+
+P32. [O] Y's refund was a voluntary transfer; there is no chargeback. [C] Payments cannot be reversed, so protection moves from the payment networks to the shop's goodwill, the law and the courts. A fraud victim cannot reverse a payment. Suspension (ADR 0032) helps against key theft, but not against being cheated.
+
+### 0.10 People, group by group
+
+| Group | Gains | Losses or new burdens |
+|---|---|---|
+| Employee (A) | Invisible costs disappear; tax computed and checkable at any time; family details stay hidden from the employer | Tax paid as one visible bill; saving for tax and keeping keys safe are A's own job; salary visible at the address level |
+| Small employers | The largest administrative relief | Payroll visible to employees and competitors |
+| Large employers | Payroll departments shrink | The employer no longer holds employees' tax and family information |
+| Shops | About 2–3.5% in fees saved | Card credit that boosted sales is gone; refunds and fraud must be handled by the shop itself |
+| Landlords | Verifiable rent history, cheaper collection | Rent income visible |
+| Banks and their staff | Possible new roles: issuers, wallets, lenders using public data | Fees, deposits and the information monopoly lost |
+| Card companies, payroll vendors, tax and social-insurance professionals, credit bureaus, guarantee companies, collection agents | Pivots toward individuals and public-data services | Core value shrinks |
+| Public back-office staff | Work moves to disputes and rule maintenance | Collection and matching work disappears |
+| People not on the chain (the digitally excluded, some elderly) | Not in this run | A two-tier society is a risk; check in step 3 |
+
+## Sources to verify (before the paper)
+
+- Interbank transfer fees and the 2021 change to the interbank fee system (全銀ネット; the internal fee of 62 yen).
+- Fees paid by local governments to designated banks and collection agents, their recent rises, and banks withdrawing from the designated-bank role.
+- Japan's cashless payment ratio (about 4 in 10 in 2024, Ministry of Economy, Trade and Industry) and merchant fee levels.
+- Share of new leases using rent-guarantee companies (about 80%).
+- Net interest income as the share of Japanese banks' revenue; holding limits proposed for the digital euro.
+- Japan's rules on stablecoin reserves (amended Payment Services Act, 2023), digital salary payment (from April 2023), first yen stablecoin issuance (2025).
+- The 2019 improper surveying of the monthly labour survey and its effect on benefits.
+- Chain fee levels on low-cost chains, for the chain finally chosen.
 
 ## 1. How the year ran
 
@@ -126,15 +222,34 @@ P11. [C] **Today's precursors:** Japan has allowed salary payment to licensed fu
 
 # ストーリー01の気づき: 会社員の1年と、公開データからの税額計算(日本語)
 
-**状況:** 1回目の実行を完了(2026-12-05)。エビデンス: [`evidence/story-01-salary-year/`](evidence/story-01-salary-year/README.md)。方向性: [`story-direction.md`](story-direction.md)の第1段階。
+**状況:** 1回目の実行を完了し、今の仲介者を含めて掘り下げた(2026-12-05)。エビデンス: [`evidence/story-01-salary-year/`](evidence/story-01-salary-year/README.md)。方向性: [`story-direction.md`](story-direction.md)の第1段階。
 
 この実行でのユーザーの決定は2つです。**源泉徴収なし**(会社は額面で払う)と、**(a)**: 登録法人からの入金は所得と推定し、例外は本人が説明する。実行内容は、あえて単純にしました(勤務先1社、家賃、買い物、返金1回)。この一覧では結論を出しません。ストーリーを対話で組み立てるために、見つかった違いと気づきをすべて集めています。
 
 各項目には、**[観察]**(実行で確認でき、エビデンスで裏付けられるもの)か、**[考察]**(実行から推し量ったもので、試してはいないもの)の印を付けています。
 
-社会全体に関わる変化を集めた第0節を先頭に置きます。最初の版では最も重要な点が漏れていたと、ユーザーから指摘を受けて追加しました。その点とは、**普通の人のお金の流れから銀行が外れる**ことです(漏れた原因は[`story-direction.md`](story-direction.md)の「見落としの原因」を参照)。
+**読み方:** A部は、今の社会で同じ1年を過ごした場合を、すべての仲介者を含めて示します。第0節は、そこから生まれるパラダイムシフトを分野ごとに挙げます(P1〜P32)。第1〜11節は、最初の版の手続き面の気づきです(項目1〜59)。A部と第0節は、最初の版では最も重要な点が漏れていたと、ユーザーから指摘を受けて追加しました。その点とは、**普通の人のお金の流れから銀行が外れる**ことです(漏れた原因は[`story-direction.md`](story-direction.md)の「見落としの原因」を参照)。
 
-## 0. パラダイムシフト: お金の流れから銀行が外れる
+## A. 今の社会で同じ1年を過ごすと: 間に入るすべての仲介者
+
+比べる前に、Aの1年が今の日本でどう行われているかを示します。実行では、表の中央の列がすべて黙って取り除かれていました。パラダイムシフトは、この表から生まれます。
+
+| 実行での流れ | 今: 間に入っているもの | 今のおおよその費用と負担者 | 実行では |
+|---|---|---|---|
+| 給与 ×12 | 会社の銀行 → 銀行間の決済(全銀システム、日銀ネットで決済) → Aの銀行。給与計算ソフトや代行業者。会社の源泉徴収の事務 | 振込手数料が1件0〜600円程度(年に最大7,000円程度)。給与計算が従業員1人あたり月数百〜1,000円超(年5,000〜15,000円程度)。会社が負担 | 直接の送金12回 |
+| 源泉徴収、年末調整、給与支払報告書、源泉徴収票 | 会社の給与担当、税理士や社労士、給与計算の業者。eLTAX・e-Taxでの提出 | 担当者の時間と外注費。会社が負担 | なし |
+| 家賃 ×12 | Aの銀行 → 大家または管理会社の銀行(または口座振替)。家賃保証会社。契約時の収入証明(源泉徴収票) | 振込や口座振替の手数料が1件100〜400円程度。保証料(契約時に家賃の半月分程度と、毎年の更新料が多い)。主に借り手が負担 | 直接の送金12回 |
+| 買い物 ×48 | カード・QR・電子マネー: カード発行会社、加盟店管理会社、国際ブランド、決済代行 | 加盟店手数料が2〜3.5%程度(Aの120万円なら年24,000〜42,000円程度)。店が負担し、価格に含まれる | 直接の送金48回 |
+| 返金 ×1 | カード会社の取り消し(チャージバックのルール) | 上に含まれる | 店による任意の送金1回 |
+| 手持ちの現金 | ATM網、現金の輸送、紙幣の印刷と硬貨の製造 | 現金の社会的コスト(銀行と店が分担) | 交換(発行)1回 |
+| 所得税と住民税 | 納付書の印刷と郵送。銀行・コンビニ・Pay-easyでの収納。市の指定金融機関。照合 | 収納1件ごとに税を集める側が払う手数料、印刷、郵送、照合の人員。公費で負担 | 公金口座への直接の送金2回 |
+| 統計と証明書 | 賃金の調査。市の窓口での所得証明書・課税証明書の発行 | 調査と窓口の費用。公費で負担 | チェーンから読める |
+
+チェーン上では、1年間の送金75件で使ったガスは合計3,706,125でした。今の低コストなチェーンなら1件あたり1円程度かそれ以下なので、選ぶチェーンにもよりますが、1年分で100円程度の規模です。この表の費用はすべて一般的な知識に基づくおおよその桁で、論文の前に出典を確かめる必要があります(「確認すべき出典」を参照)。
+
+## 0. パラダイムシフト
+
+### 0.1 お金の流れから銀行が外れる
 
 P1. [観察] 1年間の送金75件(給与、家賃、買い物、返金、納税)のどれにも、銀行は関わりませんでした。給与の送金1回にかかったガスは48,511で、手数料は銀行ではなくチェーン(バリデーターや運営者)に払われました(`actions.jsonl` の `gasUsed`)。
 P2. [考察] **手数料収入が、銀行からチェーンへ移ります。** 今、企業は給与や取引先への振込のたびに銀行へ手数料を払っています(他行宛てでは1件数百円のことが多い)。市区町村も、税の収納や指定金融機関の業務に対して銀行へ手数料を払っています。この手数料は引き上げが続き、指定金融機関から撤退する銀行も出ています。今回は、会社は給与を直接払い、公金口座は税を直接受け取りました。1件あたりのコストはチェーンの手数料になり、選ぶチェーンにもよりますが、今の低コストなチェーンなら1円程度かそれ以下です。
@@ -147,6 +262,83 @@ P8. [考察] **給料日がなくなりえます。** 送金にほとんど費�
 P9. [考察] **銀行の決済まわりの産業が縮みます。** 全銀システム、給与計算の代行、ATMと現金の輸送、支店網、給与前払いサービス、銀行の雇用です。企業の経理での、入金と請求の照合作業(消込)も、チェーンで自動化されます。
 P10. [考察] **新しいリスク:** 預金保険はステーブルコインを守らないので、発行体が破綻したときのリスクは保有者が負います。引き出しが即時なので、取り付けがより速く起こりえます。銀行の貸出を通じて効く金融政策が弱まるおそれがあります。
 P11. [考察] **今の世界での前触れ:** 日本では2023年4月から、資金移動業者の口座への給与の支払い(給与のデジタル払い)が認められ、2025年には円建てステーブルコインの発行が始まりました。web3stateは、今は端にある選択肢を、標準にします。
+
+### 0.2 買い物から、カードとQRの決済網が外れる
+
+P12. [観察] Aの48回の買い物は、Aのウォレットから直接Yへ届き、Yは毎回2.5万円をそのまま受け取りました。[考察] 今の日本では買い物の約4割がキャッシュレス(カード、QR、電子マネー)で、店は決済網に2〜3.5%程度を払い、その分は価格に含まれています。Aの120万円なら年24,000〜42,000円程度です。これがなくなると、小売の利幅と価格が変わります。
+P13. [考察] **カードには、お金を動かす以外に4つの役割があります。** web3stateでは、それぞれがなくなるか、作り直す必要があります。
+- 短期の信用(翌月払い): ステーブルコインは即時払い
+- ポイントや特典: 加盟店手数料でまかなわれている
+- チャージバックと不正利用からの保護
+- カード会社が持つ購買データ: 今はマーケティングに使われている。ここではアドレス単位で公開され、第2段階(買い物)につながる
+P14. [考察] 今のカード手数料の一部は、海外の国際ブランドに払われています。直接の支払いならそのお金を国内に留められますが、チェーンが海外で運営されていれば、逆に海外へ流れます(P7)。
+
+### 0.3 会社が国の事務の代行役でなくなる
+
+P15. [観察] 勤務先Xは、1年間、国のために何もしませんでした。[考察] 日本は、源泉徴収、給与からの住民税の天引き(特別徴収)、年末調整と、税を会社経由で集めています。社会保険や雇用のデータも同じ経路です。そのため、ほとんどの会社員は確定申告をしたことがありません。源泉徴収をやめると、この仕組みが終わり、**国が一人ひとりと直接向き合う**ことになります。
+P16. [考察] **税が目に見えるようになります。** Aは、給与明細から黙って引かれるのではなく、自分のウォレットから283,100円を一度に払いました。これにより、納税者が公金の使い道を厳しく見るようになり、政治への関わりも強まると考えられます。一方で、税への反発や抵抗も生まれえます。これは事務の変化にとどまらない、政治の変化です。
+P17. [考察] **プライバシーが反転します。** 今、会社は源泉徴収と年末調整のために、家族の情報を集めています(扶養家族、配偶者の収入、保険)。web3stateでは、会社はそれを必要としません。今は「給与は世間から隠れているが、家族の情報は会社に知られている」。ここでは「給与はアドレス単位で見えるが、家族の情報は会社に知られない」。
+
+### 0.4 今の流れの上に成り立つ専門職とサービス
+
+P18. [考察] **給与計算ソフトと代行業者は、中心の価値を失います。** その中心とは、源泉徴収の税額表、年末調整、法定調書、住民税の更新で、これがなくなります。残るのは、総支給額の計算(勤務時間、手当)と送金だけです。
+P19. [考察] **税理士と社労士の仕事は、個人の側へ移ります。** 会社の年末調整の仕事は減ります。新しい需要は、控除の申出、推定をめぐる争い、収入が複数ある人から生まれます。公開データを使う「個人向けの税のアシスタント」アプリも可能になります。
+P20. [考察] **信用情報機関の強みがなくなります。** 今の価値は、会員から報告される返済の履歴と、申込者が証明なしに申告する収入です。収入はチェーンで証明でき、貸出がチェーン上にあれば返済も証明できます。信用の審査は公開データの上での自由な競争になり、誰でも行えます。貸し手だけでなく、大家や雇用主も行えます。
+P21. [考察] **賃貸住宅が変わります。** 今の賃貸は、家賃保証会社(新しい賃貸契約の約8割で利用)、家賃を集める管理会社、契約時の収入証明で成り立っています。今回の実行では、Aが期日どおりに払った12回の家賃が誰にでも見え、確かめられる家賃の支払い履歴になっています。保証のリスクをそこから判断でき、大家の集金コストも下がります。Bの家賃収入も見えるようになります(項目30)。
+
+### 0.5 公的部門の裏方の事務
+
+P22. [考察] **税の収納の裏方の事務がなくなります。** 対象は、納付書の印刷と郵送、収納の代行(銀行、コンビニ、Pay-easy)、指定金融機関、給与支払報告書(eLTAX)や法定調書の受け取り、納付の照合です。公的なコストと仕事は、争いへの対応とルールの維持へ移ります。
+P23. [考察] **所得証明書が要らなくなり、1年遅れの解消が税以外にも広がります。** 今は、ローン・保育園・住宅のために、市の窓口で所得証明書や課税証明書を発行しています。多くの公的な負担や給付は、前年の住民税の所得をもとに決まります。保育料、奨学金、公営住宅の家賃、医療費の自己負担の区分などで、どれも1年の遅れを引き継いでいます。所得がチェーン上にあれば、今の所得に合わせられます。
+P24. [考察] **統計が全数になります。** 今の賃金統計は調査から作られています。2019年に発覚した毎月勤労統計調査の不適切な調査では、給付の過少支給が起きました。チェーンのデータなら、抽出なしで全員分を毎月得られます。
+
+### 0.6 新しい仲介者が古い仲介者に代わる
+
+P25. [考察] **仲介者はなくなるのではなく、入れ替わります。** 新しい仲介者は次のとおりです。ステーブルコインの発行体(P4)、現金の出し入れをする交換業者(Aの最初の交換が新しいATM)、ウォレットの提供者、鍵の保管と復旧のサービス、チェーンの運営者(P7)、チェーン分析の会社やインデクサー(税務署のスクリプト自体がインデクサー)、税のアプリ。
+P26. [考察] **「メインバンク」が「メインウォレット」になります。** Aが毎日使うウォレットを提供する者が、Aの行動を最初に知り、それをもとにサービスを売れます。それは銀行(預金トークン)かもしれず、通信会社やプラットフォーム企業かもしれず、国かもしれません。集中のリスクは移るだけで、なくなりません。
+P27. [考察] **鍵の管理が、暮らしの基本的なリスクになります。** 鍵をなくすことは、給与口座をなくすことに近いです。設計には承継と停止の経路があります(ADR 0032)が、日常の復旧サービスが産業になります。
+P28. [観察] 税務署の計算は公開ログだけを使いました。[考察] 誰でも同じ分析ができるので、民間の会社が大規模にアドレスの人物像を作れます。これは新しい産業であり、新しいリスクです。そして、**国は自分の税のデータの独占を失います**。
+
+### 0.7 情報
+
+P29. [考察] **ばらばらだった情報が一つになります。** 今は、それぞれが一部だけを持っています。銀行(給与)、カード会社(購買)、会社(家族)、市(所得)、信用情報機関(借入)です。チェーン上ではお金の流れが一つの公開された層になり、ばらばらだった情報が一つになります。情報から生まれる力は、データを持つ者から、分析する者へ移ります。
+P30. [観察] 公開データから、誰でも税額を計算し直せます。[考察] 国の計算を市民が監査できるようになり、新しい形の説明責任が生まれます。
+
+### 0.8 主権
+
+P31. [考察] **決済のお金がどこへ行くかは、3か所で決まります。**
+- 今は、海外のカードブランドと海外のクラウド
+- web3stateでは、チェーンの運営者(P7)
+- 受け入れるステーブルコイン: 海外の(たとえば米ドル建ての)ステーブルコインが円と競争しうる。政策の手段は、登録簿の受け入れステーブルコインの一覧(ADR 0015、0031)
+
+### 0.9 消費者保護
+
+P32. [観察] Yの返金は任意の送金で、チャージバックはありません。[考察] 支払いを取り消せないので、保護の担い手は、決済網から、店の誠意、法律、裁判所へ移ります。詐欺の被害者は支払いを取り消せません。停止(ADR 0032)は鍵の盗難には役立ちますが、だまされた場合には役立ちません。
+
+### 0.10 層ごとの人々
+
+| 層 | 得るもの | 失うもの・新しい負担 |
+|---|---|---|
+| 会社員(A) | 見えない費用がなくなる。税額がいつでも計算され、確かめられる。家族の情報を会社に知られない | 税をまとめて目に見える形で払う。税の積み立てと鍵の管理が自分の責任になる。給与がアドレス単位で見える |
+| 小さな会社 | 事務負担が最も大きく減る | 給与が従業員や競合に見える |
+| 大きな会社 | 給与部門が小さくなる | 従業員の税と家族の情報を持たなくなる |
+| 店 | 手数料2〜3.5%程度が浮く | 売上を後押ししていたカードの信用がなくなる。返金と不正への対応を自分で行う |
+| 大家 | 確かめられる家賃の履歴。集金が安くなる | 家賃収入が見える |
+| 銀行とその職員 | 新しい役割の可能性: 発行体、ウォレット、公開データを使う貸し手 | 手数料、預金、情報の独占を失う |
+| カード会社、給与計算業者、税理士・社労士、信用情報機関、保証会社、収納代行 | 個人向けや公開データのサービスへの転換 | 中心の価値が縮む |
+| 公的部門の裏方の職員 | 仕事が争いへの対応とルールの維持へ移る | 収納と照合の仕事がなくなる |
+| チェーンを使えない人々(デジタルから取り残された人、一部の高齢者) | 今回の実行には含まれない | 二層の社会になるリスク。第3段階で確かめる |
+
+## 確認すべき出典(論文の前に)
+
+- 銀行間の振込手数料と、2021年の銀行間手数料の見直し(全銀ネット、内国為替制度運営費62円)。
+- 自治体が指定金融機関や収納代行に払う手数料、最近の引き上げ、指定金融機関からの銀行の撤退。
+- 日本のキャッシュレス決済比率(2024年に約4割、経済産業省)と、加盟店手数料の水準。
+- 新しい賃貸契約で家賃保証会社を使う割合(約8割)。
+- 日本の銀行の収益に占める資金利益(利ざや)の割合。デジタルユーロで提案された保有上限。
+- 日本のステーブルコインの裏付け資産のルール(2023年の改正資金決済法)、給与のデジタル払い(2023年4月から)、円建てステーブルコインの初の発行(2025年)。
+- 2019年の毎月勤労統計調査の不適切な調査と、給付への影響。
+- 最終的に選ぶチェーンの手数料の水準。
 
 ## 1. 1年の流れ
 
