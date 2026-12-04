@@ -6,7 +6,7 @@ User decisions for this run: **no withholding** (the employer pays gross); **(a)
 
 Each item is marked **[O]** (observed in the run, backed by the evidence files) or **[C]** (consideration: inferred from the run, not tested).
 
-**How to read:** part A shows today's version of the same year with every intermediary; section 0 lists the paradigm shifts that follow from it (P1–P39, by area); sections 1–11 are the procedural findings of the first version (items 1–59). Part A and section 0 were added after the user pointed out that the first version missed the most important one: **banks drop out of ordinary people's money flows** (see "Why this was missed" in [`story-direction.md`](story-direction.md)).
+**How to read:** part A shows today's version of the same year with every intermediary; section 0 lists the paradigm shifts that follow from it (P1–P40, by area); sections 1–11 are the procedural findings of the first version (items 1–59). Part A and section 0 were added after the user pointed out that the first version missed the most important one: **banks drop out of ordinary people's money flows** (see "Why this was missed" in [`story-direction.md`](story-direction.md)).
 
 ## A. Today's version of the same year: every intermediary
 
@@ -105,6 +105,15 @@ P37. [C] **The employer's social-insurance paperwork disappears:** monthly deduc
 P38. [C] **Unpaid premiums are more dangerous than unpaid tax.** Premiums fall due every month, and missing them can leave a gap in health cover and in access to medical care. Withholding guarantees payment today. Without it, reminders or automatic payment are needed.
 
 P39. [C] **Actual expenses instead of an estimate (candidate, raised by the user).** The employment income deduction exists because employees' expenses cannot be seen (the 1985 Ōshima case rested on this). In web3state, every payment A makes is on the chain, so who was paid, when and how much is exact. Whether a payment is a work expense or a living cost is not visible; rent and food are living costs. Payments whose purpose follows from the payee's registered kind (a training provider, for example) could be deducted as actual expenses. Going further could reopen the estimated deduction itself.
+
+### 0.12 Credit creation (thesis agreed with the user, 2026-12-05)
+
+P40. **Thesis.** In web3state, the mechanism that automatically gathers deposits in banks through salaries disappears. If the state chooses to require stablecoins to be fully backed, and does not accept banks' deposit tokens, bank credit creation leaves the domain of ordinary people's transactions. Credit, meaning the allocation of money, then moves to two places: investment, where those raising money explain what they will invest in, in detail and correctly, and collect money from people who are convinced; and direct money supply by the state (the central bank). In the domain of large-value transactions, supervised bank credit creation may remain.
+- **How the thesis was reached.** The user expected credit creation to change: today whoever has authority over banks uses the credit that gathered deposits give, and in web3state that structure disappears, so credit would be raised by explaining investments to society. Claude added three conditions:
+  - Banks create deposits by lending; they do not lend out deposits (Bank of England, 2014). So the real question is whose liabilities circulate as money.
+  - Credit creation leaves only if three things all hold: full 1:1 backing; reserves that are not bank deposits; and no bank deposit tokens on the registry's list of accepted stablecoins (ADR 0015, 0031). That is a policy choice, related to full-reserve or narrow banking (the 1933 Chicago Plan; the Swiss sovereign-money referendum, rejected in 2018).
+  - Bank credit also made the money supply elastic. Someone, the state or the central bank, must supply base money instead.
+- **To verify before the paper:** the money-creation literature (Bank of England 2014 and related), the Chicago Plan, the Swiss Vollgeld referendum, and the narrow-banking and CBDC literature on bank disintermediation.
 
 ### 0.11 People, group by group
 
@@ -241,7 +250,7 @@ P39. [C] **Actual expenses instead of an estimate (candidate, raised by the user
 
 各項目には、**[観察]**(実行で確認でき、エビデンスで裏付けられるもの)か、**[考察]**(実行から推し量ったもので、試してはいないもの)の印を付けています。
 
-**読み方:** A部は、今の社会で同じ1年を過ごした場合を、すべての仲介者を含めて示します。第0節は、そこから生まれるパラダイムシフトを分野ごとに挙げます(P1〜P39)。第1〜11節は、最初の版の手続き面の気づきです(項目1〜59)。A部と第0節は、最初の版では最も重要な点が漏れていたと、ユーザーから指摘を受けて追加しました。その点とは、**普通の人のお金の流れから銀行が外れる**ことです(漏れた原因は[`story-direction.md`](story-direction.md)の「見落としの原因」を参照)。
+**読み方:** A部は、今の社会で同じ1年を過ごした場合を、すべての仲介者を含めて示します。第0節は、そこから生まれるパラダイムシフトを分野ごとに挙げます(P1〜P40)。第1〜11節は、最初の版の手続き面の気づきです(項目1〜59)。A部と第0節は、最初の版では最も重要な点が漏れていたと、ユーザーから指摘を受けて追加しました。その点とは、**普通の人のお金の流れから銀行が外れる**ことです(漏れた原因は[`story-direction.md`](story-direction.md)の「見落としの原因」を参照)。
 
 ## A. 今の社会で同じ1年を過ごすと: 間に入るすべての仲介者
 
@@ -340,6 +349,15 @@ P37. [考察] **会社の社会保険の事務がなくなります。** 毎月�
 P38. [考察] **保険料の未納は、税の未納より危険です。** 保険料は毎月かかり、払い漏れると健康保険が途切れて、医療を受けられなくなるおそれがあります。今は源泉徴収で支払いが保証されていますが、それがなくなれば督促か自動の支払いが必要です。
 
 P39. [考察] **概算ではなく実際の経費で(候補、ユーザーの問いから)。** 給与所得控除は、会社員の経費が見えないためにあります(1985年の大島訴訟もこの前提に立っていた)。web3stateでは、Aの支払いはすべてチェーン上にあるので、誰に・いつ・いくら払ったかは正確に分かります。その支払いが仕事の経費か生活費かは見えず、家賃や食費は生活費です。研修機関のように、支払先の登録の種類から目的が分かる支払いは、実際の経費として差し引けるかもしれません。これを進めれば、概算の控除そのものを見直す道が開けます。
+
+### 0.12 信用創造(ユーザーと合意した命題、2026-12-05)
+
+P40. **命題。** web3stateでは、給与を通じて銀行に預金が自動的に集まる仕組みがなくなる。ステーブルコインを完全に裏付け、銀行の預金トークンを受け入れない政策を選べば、銀行の信用創造は普通の人の取引の領域から外れる。その結果、信用(お金の配分)は2つに移る。1つは、投資先を詳しく正しく説明し、納得した人からお金を集める仕組み。もう1つは、国(中央銀行)による直接のお金の供給である。巨額の取引の領域では、監督された銀行の信用創造が残りうる。
+- **命題に至った経緯。** ユーザーの予測は次のとおり。今は、銀行に権限を持つ者が、集まった預金による信用を使ってきた。web3stateではその構造がなくなるので、信用は社会に投資先を説明して集める形に変わる。これにClaudeが3つの条件を加えた。
+  - 銀行は預金を貸すのではなく、貸すことで預金を作る(イングランド銀行、2014年)。本当の分かれ目は、誰の負債がお金として通用するか。
+  - 信用創造が外れるのは、3つがすべてそろったときだけ: 1対1の完全な裏付け、銀行預金ではない裏付け資産、登録簿の受け入れステーブルコインの一覧(ADR 0015、0031)に銀行の預金トークンを入れないこと。これは政策の選択であり、全額準備やナロー・バンキングの考え方に連なる(1933年のシカゴ・プラン、2018年に否決されたスイスのソブリンマネーの国民投票)。
+  - 銀行の信用は、お金の量を伸び縮みさせる役割も果たしてきた。その代わりに、元のお金を国(中央銀行)が供給する必要がある。
+- **論文の前に確かめること:** お金の創造に関する文献(イングランド銀行2014年など)、シカゴ・プラン、スイスのソブリンマネーの国民投票、ナロー・バンキングや中央銀行デジタル通貨による銀行離れに関する文献。
 
 ### 0.11 層ごとの人々
 
