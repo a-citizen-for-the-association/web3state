@@ -37,7 +37,6 @@ rows = [
     row("today", base * 12, employee_half * 12, today, "withheld monthly 2027; settled by the year-end adjustment (Dec 2027)", "deducted from pay Jun 2028 - May 2029"),
     row("web3state (run)", web3["presumedEmploymentReceipts"], web3["socialInsurancePaidOnChain"], web3, "paid 2028-01-15", "paid 2028-01-15"),
 ]
-json.dump(rows, open(os.path.join(out, "comparison.json"), "w"), indent=2, ensure_ascii=False)
 
 keys = [("employerAnnualCost", "Employer's annual cost"), ("grossPayToA", "Gross pay to A"), ("premiumsPaidByA", "Premiums paid by A"),
         ("employmentIncomeDeduction", "Employment income deduction"), ("employmentIncome", "Employment income"),
@@ -48,4 +47,24 @@ for k, label in keys:
     lines.append(f"| {label} | {rows[0][k]:,} | {rows[1][k]:,} | {rows[1][k] - rows[0][k]:+,} |")
 lines += [f"| Income tax paid | {rows[0]['incomeTaxPaid']} | {rows[1]['incomeTaxPaid']} | |",
           f"| Resident tax paid | {rows[0]['residentTaxPaid']} | {rows[1]['residentTaxPaid']} | |", ""]
+# Decomposition (user decision P34 = (a), 2026-12-05): split the difference into the mechanism
+# effect and the rule effect. "Mechanism only" applies the web3state mechanism but excludes the
+# employer's former half from employment income (half of the premiums paid on chain), which is
+# what today's rules effectively do; the rest is the effect of rule (a).
+employer_half_on_chain = web3["socialInsurancePaidOnChain"] // 2
+mech = compute(web3["presumedEmploymentReceipts"] - employer_half_on_chain, web3["socialInsurancePaidOnChain"] - employer_half_on_chain)
+tax = lambda c: c["incomeTax"]["total"] + c["residentTax"]["total"]
+decomp = {"employerHalfFromChain": employer_half_on_chain, "taxToday": tax(today), "taxMechanismOnly": tax(mech), "taxWeb3stateRuleA": tax(web3),
+          "mechanismEffect": tax(mech) - tax(today), "ruleEffect": tax(web3) - tax(mech),
+          "mechanismDifferencesNotInYen": ["resident tax paid about 1 year earlier (2028-01 instead of 2028-06 to 2029-05)",
+                                           "no withholding, year-end adjustment or social-insurance paperwork at the employer",
+                                           "premium and tax records are the on-chain transfers; deductions computed from chain data"]}
+json.dump({"rows": rows, "decomposition": decomp}, open(os.path.join(out, "comparison.json"), "w"), indent=2, ensure_ascii=False)
+lines += ["## Decomposition of the difference in tax (income tax + resident tax)", "",
+          f"The employer's former half, read from the chain as half of the premiums paid: {employer_half_on_chain:,}.", "",
+          "| Step | Tax | Effect |", "|---|---|---|",
+          f"| Today | {tax(today):,} | |",
+          f"| web3state mechanism only (employer's half excluded from income, as today) | {tax(mech):,} | mechanism effect {tax(mech) - tax(today):+,} |",
+          f"| web3state with rule (a) (all pay is pay; all premiums deducted) | {tax(web3):,} | rule effect {tax(web3) - tax(mech):+,} |", "",
+          "Mechanism differences that are not in yen:", ""] + [f"- {d}" for d in decomp["mechanismDifferencesNotInYen"]] + [""]
 open(os.path.join(out, "comparison.md"), "w").write("\n".join(lines))

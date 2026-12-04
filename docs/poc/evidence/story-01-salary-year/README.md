@@ -27,7 +27,7 @@
 | `assessment.json` / `.md` | Tax office / city | Receipts by counterparty kind, presumed and final tax, the verified exclusion, and a month-by-month running view, all rebuilt from chain logs |
 | `payment_check.json` | Tax office / city | Payments found on chain against the amounts due |
 | `balances.json` | Anyone | Final balances read from the chain |
-| `comparison.json` / `.md` | Computed | A's year in today's Japan vs the run |
+| `comparison.json` / `.md` | Computed | A's year in today's Japan vs the run, with the tax difference split into the mechanism effect (0) and the effect of rule (a) (−15,900) |
 
 ## Key results
 
@@ -72,7 +72,7 @@ Both taxes were paid on 2028-01-15 and matched on chain (`payment_check.json`). 
 | `assessment.json` / `.md` | 税務署・市 | 相手の種類別の入金、推定の税額と確定の税額、確認済みの除外、月ごとの累計。すべてチェーンのログから組み立てたもの |
 | `payment_check.json` | 税務署・市 | チェーン上で見つかった納付と、納めるべき額の照合 |
 | `balances.json` | 誰でも | チェーンから読んだ最終残高 |
-| `comparison.json` / `.md` | 計算 | 今の日本でのAの1年と、実行結果の比較 |
+| `comparison.json` / `.md` | 計算 | 今の日本でのAの1年と、実行結果の比較。税の差を、仕組みの差(0円)とルール(a)による差(−15,900円)に分けて示す |
 
 ## 主な結果
 

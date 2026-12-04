@@ -1,30 +1,45 @@
-[
-  {
-    "world": "today",
-    "employerAnnualCost": 4107780,
-    "grossPayToA": 3600000,
-    "premiumsPaidByA": 507780,
-    "employmentIncomeDeduction": 1160000,
-    "employmentIncome": 2440000,
-    "incomeTaxableBase": 1052000,
-    "incomeTax": 53700,
-    "residentTax": 152700,
-    "takeHomeAfterPremiumsAndTaxes": 2885820,
-    "incomeTaxPaid": "withheld monthly 2027; settled by the year-end adjustment (Dec 2027)",
-    "residentTaxPaid": "deducted from pay Jun 2028 - May 2029"
-  },
-  {
-    "world": "web3state (run)",
-    "employerAnnualCost": 4107780,
-    "grossPayToA": 4107780,
-    "premiumsPaidByA": 1015560,
-    "employmentIncomeDeduction": 1260800,
-    "employmentIncome": 2843200,
-    "incomeTaxableBase": 947000,
-    "incomeTax": 48300,
-    "residentTax": 142200,
-    "takeHomeAfterPremiumsAndTaxes": 2901720,
-    "incomeTaxPaid": "paid 2028-01-15",
-    "residentTaxPaid": "paid 2028-01-15"
+{
+  "rows": [
+    {
+      "world": "today",
+      "employerAnnualCost": 4107780,
+      "grossPayToA": 3600000,
+      "premiumsPaidByA": 507780,
+      "employmentIncomeDeduction": 1160000,
+      "employmentIncome": 2440000,
+      "incomeTaxableBase": 1052000,
+      "incomeTax": 53700,
+      "residentTax": 152700,
+      "takeHomeAfterPremiumsAndTaxes": 2885820,
+      "incomeTaxPaid": "withheld monthly 2027; settled by the year-end adjustment (Dec 2027)",
+      "residentTaxPaid": "deducted from pay Jun 2028 - May 2029"
+    },
+    {
+      "world": "web3state (run)",
+      "employerAnnualCost": 4107780,
+      "grossPayToA": 4107780,
+      "premiumsPaidByA": 1015560,
+      "employmentIncomeDeduction": 1260800,
+      "employmentIncome": 2843200,
+      "incomeTaxableBase": 947000,
+      "incomeTax": 48300,
+      "residentTax": 142200,
+      "takeHomeAfterPremiumsAndTaxes": 2901720,
+      "incomeTaxPaid": "paid 2028-01-15",
+      "residentTaxPaid": "paid 2028-01-15"
+    }
+  ],
+  "decomposition": {
+    "employerHalfFromChain": 507780,
+    "taxToday": 206400,
+    "taxMechanismOnly": 206400,
+    "taxWeb3stateRuleA": 190500,
+    "mechanismEffect": 0,
+    "ruleEffect": -15900,
+    "mechanismDifferencesNotInYen": [
+      "resident tax paid about 1 year earlier (2028-01 instead of 2028-06 to 2029-05)",
+      "no withholding, year-end adjustment or social-insurance paperwork at the employer",
+      "premium and tax records are the on-chain transfers; deductions computed from chain data"
+    ]
   }
-]
+}

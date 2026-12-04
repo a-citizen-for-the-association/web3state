@@ -2,11 +2,11 @@
 
 **Status:** run 2 done, with social insurance; deepened with today's intermediaries (2026-12-05). The figures below are from run 2. Evidence: [`evidence/story-01-salary-year/`](evidence/story-01-salary-year/README.md). Direction: [`story-direction.md`](story-direction.md), step 1.
 
-User decisions for this run: **no withholding** (the employer pays gross); **(a)**: receipts from registered corporations are presumed income, and the resident explains exceptions; the state computes and notifies, and the resident checks and objects; and **social insurance works the same way** (pension spec, Issue 3(a)): the employer's former half of the premiums is part of pay, and A pays the whole premium monthly from A's own address. The run was kept simple on purpose (one employer, rent, shopping, one refund). This list does not draw conclusions. It collects every difference and insight found, for the dialogue that builds the story.
+User decisions for this run: **no withholding** (the employer pays gross); **(a)**: receipts from registered corporations are presumed income, and the resident explains exceptions; the state computes and notifies, and the resident checks and objects; and **social insurance works the same way** (pension spec, Issue 3(a)): the employer's former half of the premiums is part of pay, and A pays the whole premium monthly from A's own address; and **P34 (a)**: all pay, including that half, is employment income, and all premiums are deducted. The run was kept simple on purpose (one employer, rent, shopping, one refund). This list does not draw conclusions. It collects every difference and insight found, for the dialogue that builds the story.
 
 Each item is marked **[O]** (observed in the run, backed by the evidence files) or **[C]** (consideration: inferred from the run, not tested).
 
-**How to read:** part A shows today's version of the same year with every intermediary; section 0 lists the paradigm shifts that follow from it (P1–P38, by area); sections 1–11 are the procedural findings of the first version (items 1–59). Part A and section 0 were added after the user pointed out that the first version missed the most important one: **banks drop out of ordinary people's money flows** (see "Why this was missed" in [`story-direction.md`](story-direction.md)).
+**How to read:** part A shows today's version of the same year with every intermediary; section 0 lists the paradigm shifts that follow from it (P1–P39, by area); sections 1–11 are the procedural findings of the first version (items 1–59). Part A and section 0 were added after the user pointed out that the first version missed the most important one: **banks drop out of ordinary people's money flows** (see "Why this was missed" in [`story-direction.md`](story-direction.md)).
 
 ## A. Today's version of the same year: every intermediary
 
@@ -97,11 +97,14 @@ P32. [O] Y's refund was a voluntary transfer; there is no chargeback. [C] Paymen
 ### 0.10 Social insurance leaves the employer too (run 2)
 
 P33. [O] A made 24 premium transfers (pension 658,800, health insurance 356,760). Each transfer is the contribution record (pension spec), so records cannot be lost. The tax office deducted the premiums automatically (1,015,560). For employees the largest deduction needs no paperwork, which revises item 11.
-P34. [O] **The design interacts with today's tax rules in a way only the run showed.** The employer's cost is the same in both worlds (4,107,780), but A's taxes are 15,900 lower (`comparison.md`). The employer's former half is now pay, so the employment income deduction also applies to it (+100,800). [C] Across all employees this lowers tax revenue. The design must choose: accept it, exclude that part from employment income, or adjust the deduction.
+P34. [O] **The design interacts with today's tax rules in a way only the run showed.** The employer's cost is the same in both worlds (4,107,780), but A's taxes are 15,900 lower (`comparison.md`). The employer's former half is now pay, so the employment income deduction also applies to it (+100,800). [C] Across all employees this lowers tax revenue.
+  **Decision (user, 2026-12-05): (a), accept it.** All pay is pay, and all premiums are deducted. web3state is built from zero, so keeping today's figures has no design value, and no hidden "employer's half" category is left in the tax rules. To keep the comparison honest, `comparison.md` now splits the difference: the mechanism effect is 0 and the rule effect is −15,900. The other mechanism differences are not in yen: the timing of resident tax, the employer's paperwork, and the on-chain records. **Open design point:** the thresholds keyed to total income (basic-deduction tiers, spouse and dependant limits, the resident-tax exemption line, daycare fees and other income-based charges) are to be recalibrated for rule (a), because the same life now shows about 400,000 more total income.
 P35. [O] A now sees the full cost of their employment (4,107,780) and the full premium (1,015,560). Today the employer's half is invisible to the employee. [C] The true cost of labour becomes visible. Premiums of about a quarter of gross pay, paid from A's own wallet, strengthen P16.
 P36. [C] **The premium base is an open design point.** Once the employer's half is folded into pay, computing premiums on the new pay would raise them, a circular effect. This run kept the base at 300,000 to compare like for like.
 P37. [C] **The employer's social-insurance paperwork disappears:** monthly deduction and remittance, the annual remuneration report (算定基礎届), change reports (月額変更届), and enrolment and leaving notices. The last can be read from the mint and burn of the employee ID (`EmployeeID`). Whether someone is covered, which depends on working hours, stays off the chain.
 P38. [C] **Unpaid premiums are more dangerous than unpaid tax.** Premiums fall due every month, and missing them can leave a gap in health cover and in access to medical care. Withholding guarantees payment today. Without it, reminders or automatic payment are needed.
+
+P39. [C] **Actual expenses instead of an estimate (candidate, raised by the user).** The employment income deduction exists because employees' expenses cannot be seen (the 1985 Ōshima case rested on this). In web3state, every payment A makes is on the chain, so who was paid, when and how much is exact. Whether a payment is a work expense or a living cost is not visible; rent and food are living costs. Payments whose purpose follows from the payee's registered kind (a training provider, for example) could be deducted as actual expenses. Going further could reopen the estimated deduction itself.
 
 ### 0.11 People, group by group
 
@@ -219,7 +222,7 @@ P38. [C] **Unpaid premiums are more dangerous than unpaid tax.** Premiums fall d
 
 ## 11. Not covered by this run (for the next steps)
 
-- Employment insurance and long-term-care insurance; how the premium base is defined (P36); the tax effect of folding the employer's half into pay (P34).
+- Employment insurance and long-term-care insurance; how the premium base is defined (P36); recalibrating the total-income thresholds for rule (a) (P34).
 - Changing jobs, several employers, side jobs, bonuses.
 - Moving to another city during the year (today the city of residence on 1 January taxes the year).
 - Dependants and family.
@@ -234,11 +237,11 @@ P38. [C] **Unpaid premiums are more dangerous than unpaid tax.** Premiums fall d
 
 **状況:** 社会保険を含めた2回目の実行を完了し、今の仲介者を含めて掘り下げた(2026-12-05)。以下の数字は2回目の実行のもの。エビデンス: [`evidence/story-01-salary-year/`](evidence/story-01-salary-year/README.md)。方向性: [`story-direction.md`](story-direction.md)の第1段階。
 
-この実行でのユーザーの決定は次のとおりです。**源泉徴収なし**(会社は額面で払う)。**(a)**: 登録法人からの入金は所得と推定し、例外は本人が説明する。国が計算して通知し、本人が確認・異議を出す。そして、**社会保険も同じ仕組みにする**(年金の仕様、論点3(a)): これまで会社が負担していた保険料の半分は給与に含め、Aが毎月、保険料の全額を自分のアドレスから払う。実行内容は、あえて単純にしました(勤務先1社、家賃、買い物、返金1回)。この一覧では結論を出しません。ストーリーを対話で組み立てるために、見つかった違いと気づきをすべて集めています。
+この実行でのユーザーの決定は次のとおりです。**源泉徴収なし**(会社は額面で払う)。**(a)**: 登録法人からの入金は所得と推定し、例外は本人が説明する。国が計算して通知し、本人が確認・異議を出す。そして、**社会保険も同じ仕組みにする**(年金の仕様、論点3(a)): これまで会社が負担していた保険料の半分は給与に含め、Aが毎月、保険料の全額を自分のアドレスから払う。**P34は(a)**: その半分も含め、払われたものはすべて給与収入とし、保険料はすべて控除する。実行内容は、あえて単純にしました(勤務先1社、家賃、買い物、返金1回)。この一覧では結論を出しません。ストーリーを対話で組み立てるために、見つかった違いと気づきをすべて集めています。
 
 各項目には、**[観察]**(実行で確認でき、エビデンスで裏付けられるもの)か、**[考察]**(実行から推し量ったもので、試してはいないもの)の印を付けています。
 
-**読み方:** A部は、今の社会で同じ1年を過ごした場合を、すべての仲介者を含めて示します。第0節は、そこから生まれるパラダイムシフトを分野ごとに挙げます(P1〜P38)。第1〜11節は、最初の版の手続き面の気づきです(項目1〜59)。A部と第0節は、最初の版では最も重要な点が漏れていたと、ユーザーから指摘を受けて追加しました。その点とは、**普通の人のお金の流れから銀行が外れる**ことです(漏れた原因は[`story-direction.md`](story-direction.md)の「見落としの原因」を参照)。
+**読み方:** A部は、今の社会で同じ1年を過ごした場合を、すべての仲介者を含めて示します。第0節は、そこから生まれるパラダイムシフトを分野ごとに挙げます(P1〜P39)。第1〜11節は、最初の版の手続き面の気づきです(項目1〜59)。A部と第0節は、最初の版では最も重要な点が漏れていたと、ユーザーから指摘を受けて追加しました。その点とは、**普通の人のお金の流れから銀行が外れる**ことです(漏れた原因は[`story-direction.md`](story-direction.md)の「見落としの原因」を参照)。
 
 ## A. 今の社会で同じ1年を過ごすと: 間に入るすべての仲介者
 
@@ -329,11 +332,14 @@ P32. [観察] Yの返金は任意の送金で、チャージバックはあり�
 ### 0.10 社会保険も会社から離れる(2回目の実行)
 
 P33. [観察] Aは保険料を24回送金しました(厚生年金658,800円、健康保険356,760円)。送金そのものが納付記録なので(年金の仕様)、記録が消えることはありません。税務署は保険料を自動で控除しました(1,015,560円)。会社員にとって最大の控除が書類なしで済み、項目11が修正されます。
-P34. [観察] **設計が今の税のルールとかみ合う点が、実行して初めて分かりました。** 会社の負担はどちらの世界でも同じ(4,107,780円)ですが、Aの税は15,900円少なくなりました(`comparison.md`)。会社負担分が給与に含まれるようになったので、そこにも給与所得控除が適用されるためです(+100,800円)。[考察] 会社員全体では税収が減ります。設計として、そのまま受け入れるか、その部分を給与収入から除くか、控除を調整するかを選ぶ必要があります。
+P34. [観察] **設計が今の税のルールとかみ合う点が、実行して初めて分かりました。** 会社の負担はどちらの世界でも同じ(4,107,780円)ですが、Aの税は15,900円少なくなりました(`comparison.md`)。会社負担分が給与に含まれるようになったので、そこにも給与所得控除が適用されるためです(+100,800円)。[考察] 会社員全体では税収が減ります。
+  **決定(ユーザー、2026-12-05): (a) そのまま受け入れる。** 払われたものはすべて給与とし、払った保険料はすべて控除する。web3stateはゼロから作る国家なので、今と数字を揃えることに設計上の価値はなく、「会社負担分」という見えない区分も税のルールに残さない。比較を正しく保つため、`comparison.md` で差を分けて示す: 仕組みの差は0円、ルールの差は−15,900円。仕組みのそれ以外の差は円では表せない: 住民税を払う時期、会社の事務、チェーン上の記録。**未決の設計点:** 合計所得を基準にしたもの(基礎控除の段階、配偶者や扶養の上限、住民税の非課税ライン、保育料など所得で決まる負担)は、(a)を前提に作り直す。同じ暮らしでも、合計所得が約40万円多く出るためである。
 P35. [観察] Aには、雇用にかかる費用の全体(4,107,780円)と、保険料の全額(1,015,560円)が見えるようになりました。今は、会社負担分は従業員に見えません。[考察] 労働の本当のコストが見えるようになります。額面の約4分の1にあたる保険料を自分のウォレットから払うことで、P16がさらに強まります。
 P36. [考察] **保険料をどの額にかけるかは、未決の設計点です。** 会社負担分を給与に含めると、新しい給与に保険料をかければ保険料が上がり、堂々巡りになります。今回は、同じ条件で比べるために、基準を30万円のままにしました。
 P37. [考察] **会社の社会保険の事務がなくなります。** 毎月の天引きと納付、算定基礎届、月額変更届、資格の取得・喪失の届出です。資格の取得・喪失は、社員証(`EmployeeID`)の発行と取り消しから読み取れます。加入するかどうかは勤務時間で決まるので、その判定はチェーンの外に残ります。
 P38. [考察] **保険料の未納は、税の未納より危険です。** 保険料は毎月かかり、払い漏れると健康保険が途切れて、医療を受けられなくなるおそれがあります。今は源泉徴収で支払いが保証されていますが、それがなくなれば督促か自動の支払いが必要です。
+
+P39. [考察] **概算ではなく実際の経費で(候補、ユーザーの問いから)。** 給与所得控除は、会社員の経費が見えないためにあります(1985年の大島訴訟もこの前提に立っていた)。web3stateでは、Aの支払いはすべてチェーン上にあるので、誰に・いつ・いくら払ったかは正確に分かります。その支払いが仕事の経費か生活費かは見えず、家賃や食費は生活費です。研修機関のように、支払先の登録の種類から目的が分かる支払いは、実際の経費として差し引けるかもしれません。これを進めれば、概算の控除そのものを見直す道が開けます。
 
 ### 0.11 層ごとの人々
 
@@ -451,7 +457,7 @@ P38. [考察] **保険料の未納は、税の未納より危険です。** 保�
 
 ## 11. 今回の範囲外(次の段階のために)
 
-- 雇用保険と介護保険。保険料をどの額にかけるか(P36)。会社負担分を給与に含めることの税への影響(P34)。
+- 雇用保険と介護保険。保険料をどの額にかけるか(P36)。(a)を前提にした合計所得の基準の作り直し(P34)。
 - 転職、複数の勤務先、副業、賞与。
 - 年の途中での転居(今は1月1日に住んでいる市がその年の分を課税する)。
 - 扶養家族。
