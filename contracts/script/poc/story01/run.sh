@@ -11,7 +11,7 @@ GENESIS=1798729200 # 2027-01-01 00:00 JST
 mkdir -p "$OUT" && find "$OUT" -type f ! -name README.md -delete
 (cd "$ROOT/contracts" && forge build -q)
 
-anvil --port 8545 --timestamp "$GENESIS" --config-out "$OUT/.anvil.json" > "$OUT/.anvil.log" 2>&1 &
+anvil --port 8545 --accounts 12 --timestamp "$GENESIS" --config-out "$OUT/.anvil.json" > "$OUT/.anvil.log" 2>&1 &
 ANVIL=$!
 trap 'kill $ANVIL 2>/dev/null || true; rm -f "$OUT/.anvil.json" "$OUT/.anvil.log"' EXIT
 sleep 2
@@ -23,4 +23,5 @@ echo "== assess"; python3 tax_office.py assess "$OUT"
 echo "== pay";    python3 run_year.py pay    "$OUT" "$OUT/.anvil.json"
 echo "== verify"; python3 tax_office.py verify "$OUT"
 python3 snapshot.py "$OUT"
+echo "== compare with today"; python3 compare_today.py "$OUT"
 echo "Evidence written to $OUT"

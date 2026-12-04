@@ -1,7 +1,7 @@
 {
   "year": 2027,
   "basis": "public chain data + residents' statements",
-  "rulesNote": "Illustrative rules: Japanese income tax and resident tax as revised for 2025 (令和7年分), applied to the story year 2027 for a single employee with no other deductions. Social insurance is not modelled (no withholding of any kind in this story). Exact current law is not the point of the PoC.",
+  "rulesNote": "Illustrative rules: Japanese income tax and resident tax as revised for 2025 (令和7年分), and 2025 social-insurance rates, applied to the story year 2027 for a single employee in their 30s with no other deductions. Exact current law is not the point of the PoC.",
   "assessments": {
     "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc": {
       "inflowsByCounterpartyKind": {
@@ -11,112 +11,119 @@
         },
         "Corporation": {
           "count": 13,
-          "amount": 3605000
+          "amount": 4112780
         }
       },
       "corporateReceipts": [
         {
           "time": "2027-01-25 10:00 JST",
           "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
-          "amount": 300000,
-          "tx": "0x3df083635cf0a922083c8722aa10fc94761c384f5408ed0da1d86f55a8fe0683"
+          "amount": 342315,
+          "tx": "0xbe77d80bc02a521d10b4f66086f8c1776d14cb812404e021b29571c2bad820b9"
         },
         {
           "time": "2027-02-25 10:00 JST",
           "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
-          "amount": 300000,
-          "tx": "0xfc0fb067aec6b9970fe175b2a0583cc098a111d772473be8ed0e4447dc3174b1"
+          "amount": 342315,
+          "tx": "0xc552beb6d693c4808196636a3aabcc5878e897fd65bda61c7492807fe292c784"
         },
         {
           "time": "2027-03-25 10:00 JST",
           "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
-          "amount": 300000,
-          "tx": "0xfe942dbf255ef5beccf6c7f5ce31637b0ed7d2e04ea66f69af39efc4495c1129"
+          "amount": 342315,
+          "tx": "0x8b1486ee6c7bc0a4ff44dbe128eb9ff5552948cdc19c365aae10bb9952720bca"
         },
         {
           "time": "2027-04-25 10:00 JST",
           "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
-          "amount": 300000,
-          "tx": "0xac9978413992d9291ed37d97a9e44259f53a09249ed4e71be356e088ded16ee1"
+          "amount": 342315,
+          "tx": "0x2b322b7af007da7894072ebe9b9b3e4198ba249b95a69fd36cd560992f35749e"
         },
         {
           "time": "2027-05-25 10:00 JST",
           "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
-          "amount": 300000,
-          "tx": "0xa4683108e5ab6fd0867b71225ca4e46005f481e757171380a03fdd0b8d5e6bcb"
+          "amount": 342315,
+          "tx": "0xf1fe4b277f09bd37a98d513eccc89bc82c090483a641891d2a8435e38e8c8d52"
         },
         {
           "time": "2027-06-25 10:00 JST",
           "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
-          "amount": 300000,
-          "tx": "0xc661eb78bce8b403712dd78887d0a868368878d2ee5d593318cff9dc9b3150c1"
+          "amount": 342315,
+          "tx": "0x7a931fb9a5e3dcf17b3e63807a1949d1a7c924022010235b6a99ebc4ab61684e"
         },
         {
           "time": "2027-07-13 15:00 JST",
           "from": "0x14dc79964da2c08b23698b3d3cc7ca32193d9955",
           "amount": 5000,
-          "tx": "0x76d57271c354a3ff56612f6e05ea0e75d9f170a8106c474e12d10defb91aaeae"
+          "tx": "0x832dd912dc5bae307e7659b016e98892fe7fa28105e73e38bfc69b7642d8ac2f"
         },
         {
           "time": "2027-07-25 10:00 JST",
           "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
-          "amount": 300000,
-          "tx": "0x00f9459c5edd5f3e0278b0746e09223d9dc97dddbd6b2eff1cbf4c82cc5790db"
+          "amount": 342315,
+          "tx": "0x77c20cb70dce30174c0714869b60e83c70a4949c79a28368e00caa7d66e3f7c8"
         },
         {
           "time": "2027-08-25 10:00 JST",
           "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
-          "amount": 300000,
-          "tx": "0x4eaa8be003c826acaaf2e4ec5b374cbed8c967fb3f185c2387911a6250585fed"
+          "amount": 342315,
+          "tx": "0x7a716c6f0ef8ce69c5e31216931b34eef8937a5297ca80a51ff7059835b4ea45"
         },
         {
           "time": "2027-09-25 10:00 JST",
           "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
-          "amount": 300000,
-          "tx": "0x6e65903d5eebcf020960361efb25fd9e308f068ad6bf00a1758d7ea7f513de11"
+          "amount": 342315,
+          "tx": "0x9cd97a9f68bf98e463d74382eacbd1397e9135be302fab59ebedbc5e9ca367de"
         },
         {
           "time": "2027-10-25 10:00 JST",
           "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
-          "amount": 300000,
-          "tx": "0x10a72fc18faec90df72e235f183907e90a93c41aeeda8649e1bd8bfb34dc2195"
+          "amount": 342315,
+          "tx": "0x374febf95d10c37c9344eac9ecbe102c3a9cf59ebeb5fd99a1e47d2676034729"
         },
         {
           "time": "2027-11-25 10:00 JST",
           "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
-          "amount": 300000,
-          "tx": "0x2839e751d7cb4596421e110731266c96a2cad7da59ba0ec4f486ae2c1d0c2f53"
+          "amount": 342315,
+          "tx": "0xfb92ac144d55f8c14617b8c85cc7706fdcaa7b15c130f7e129900e422b2a7b92"
         },
         {
           "time": "2027-12-25 10:00 JST",
           "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
-          "amount": 300000,
-          "tx": "0xe446dc542c862fc0ac47def1613d824fcb2ebd3a1a31340e8f4d2c4be1b715a0"
+          "amount": 342315,
+          "tx": "0xcac863b589f15e7f06d327ae0cb51967fb3c909549566d862441ed7affe62afa"
         }
       ],
+      "socialInsurancePayments": {
+        "count": 24,
+        "amount": 1015560
+      },
       "presumed": {
-        "presumedEmploymentReceipts": 3605000,
-        "employmentIncomeDeduction": 1160800,
-        "employmentIncome": 2443200,
+        "presumedEmploymentReceipts": 4112780,
+        "employmentIncomeDeduction": 1262400,
+        "employmentIncome": 2849600,
+        "socialInsurancePaidOnChain": 1015560,
         "incomeTax": {
           "basicDeduction": 880000,
-          "taxableIncome": 1563000,
-          "baseTax": 78150,
-          "reconstructionTax": 1641,
-          "total": 79700
+          "socialInsuranceDeduction": 1015560,
+          "taxableIncome": 954000,
+          "baseTax": 47700,
+          "reconstructionTax": 1001,
+          "total": 48700
         },
         "residentTax": {
           "basicDeduction": 430000,
-          "taxableIncome": 2013000,
+          "socialInsuranceDeduction": 1015560,
+          "taxableIncome": 1404000,
           "adjustmentDeduction": 2500,
-          "incomeLevy": 198800,
+          "incomeLevy": 137900,
           "perCapita": 5000,
-          "total": 203800
+          "total": 142900
         }
       },
       "excludedByStatement": [
         {
-          "tx": "0x76d57271c354a3ff56612f6e05ea0e75d9f170a8106c474e12d10defb91aaeae",
+          "tx": "0x832dd912dc5bae307e7659b016e98892fe7fa28105e73e38bfc69b7642d8ac2f",
           "amount": 5000,
           "reason": "Refund for a returned purchase (Y Supermarket, bought 2027-07-12)",
           "verifiedOnChain": true,
@@ -124,97 +131,112 @@
         }
       ],
       "final": {
-        "presumedEmploymentReceipts": 3600000,
-        "employmentIncomeDeduction": 1160000,
-        "employmentIncome": 2440000,
+        "presumedEmploymentReceipts": 4107780,
+        "employmentIncomeDeduction": 1260800,
+        "employmentIncome": 2843200,
+        "socialInsurancePaidOnChain": 1015560,
         "incomeTax": {
           "basicDeduction": 880000,
-          "taxableIncome": 1560000,
-          "baseTax": 78000,
-          "reconstructionTax": 1638,
-          "total": 79600
+          "socialInsuranceDeduction": 1015560,
+          "taxableIncome": 947000,
+          "baseTax": 47350,
+          "reconstructionTax": 994,
+          "total": 48300
         },
         "residentTax": {
           "basicDeduction": 430000,
-          "taxableIncome": 2010000,
+          "socialInsuranceDeduction": 1015560,
+          "taxableIncome": 1397000,
           "adjustmentDeduction": 2500,
-          "incomeLevy": 198500,
+          "incomeLevy": 137200,
           "perCapita": 5000,
-          "total": 203500
+          "total": 142200
         }
       },
       "monthlyRunningView": [
         {
           "monthEnd": "2027-01",
-          "receiptsSoFar": 300000,
+          "receiptsSoFar": 342315,
+          "premiumsSoFar": 84630,
           "incomeTaxIfYearEndedNow": 0,
           "residentTaxIfYearEndedNow": 0
         },
         {
           "monthEnd": "2027-02",
-          "receiptsSoFar": 600000,
+          "receiptsSoFar": 684630,
+          "premiumsSoFar": 169260,
           "incomeTaxIfYearEndedNow": 0,
           "residentTaxIfYearEndedNow": 0
         },
         {
           "monthEnd": "2027-03",
-          "receiptsSoFar": 900000,
+          "receiptsSoFar": 1026945,
+          "premiumsSoFar": 253890,
           "incomeTaxIfYearEndedNow": 0,
           "residentTaxIfYearEndedNow": 0
         },
         {
           "monthEnd": "2027-04",
-          "receiptsSoFar": 1200000,
+          "receiptsSoFar": 1369260,
+          "premiumsSoFar": 338520,
           "incomeTaxIfYearEndedNow": 0,
-          "residentTaxIfYearEndedNow": 14500
+          "residentTaxIfYearEndedNow": 5000
         },
         {
           "monthEnd": "2027-05",
-          "receiptsSoFar": 1500000,
+          "receiptsSoFar": 1711575,
+          "premiumsSoFar": 423150,
           "incomeTaxIfYearEndedNow": 0,
-          "residentTaxIfYearEndedNow": 44500
+          "residentTaxIfYearEndedNow": 23300
         },
         {
           "monthEnd": "2027-06",
-          "receiptsSoFar": 1800000,
-          "incomeTaxIfYearEndedNow": 10200,
-          "residentTaxIfYearEndedNow": 74500
+          "receiptsSoFar": 2053890,
+          "premiumsSoFar": 507780,
+          "incomeTaxIfYearEndedNow": 0,
+          "residentTaxIfYearEndedNow": 44300
         },
         {
           "monthEnd": "2027-07",
-          "receiptsSoFar": 2100000,
-          "incomeTaxIfYearEndedNow": 26000,
-          "residentTaxIfYearEndedNow": 98500
+          "receiptsSoFar": 2396205,
+          "premiumsSoFar": 592410,
+          "incomeTaxIfYearEndedNow": 6300,
+          "residentTaxIfYearEndedNow": 59900
         },
         {
           "monthEnd": "2027-08",
-          "receiptsSoFar": 2400000,
-          "incomeTaxIfYearEndedNow": 36700,
-          "residentTaxIfYearEndedNow": 119500
+          "receiptsSoFar": 2738520,
+          "premiumsSoFar": 677040,
+          "incomeTaxIfYearEndedNow": 14100,
+          "residentTaxIfYearEndedNow": 75300
         },
         {
           "monthEnd": "2027-09",
-          "receiptsSoFar": 2700000,
-          "incomeTaxIfYearEndedNow": 47400,
-          "residentTaxIfYearEndedNow": 140500
+          "receiptsSoFar": 3080835,
+          "premiumsSoFar": 761670,
+          "incomeTaxIfYearEndedNow": 22100,
+          "residentTaxIfYearEndedNow": 90900
         },
         {
           "monthEnd": "2027-10",
-          "receiptsSoFar": 3000000,
-          "incomeTaxIfYearEndedNow": 58100,
-          "residentTaxIfYearEndedNow": 161500
+          "receiptsSoFar": 3423150,
+          "premiumsSoFar": 846300,
+          "incomeTaxIfYearEndedNow": 29900,
+          "residentTaxIfYearEndedNow": 106200
         },
         {
           "monthEnd": "2027-11",
-          "receiptsSoFar": 3300000,
-          "incomeTaxIfYearEndedNow": 68900,
-          "residentTaxIfYearEndedNow": 182500
+          "receiptsSoFar": 3765465,
+          "premiumsSoFar": 930930,
+          "incomeTaxIfYearEndedNow": 38700,
+          "residentTaxIfYearEndedNow": 123500
         },
         {
           "monthEnd": "2027-12",
-          "receiptsSoFar": 3600000,
-          "incomeTaxIfYearEndedNow": 79600,
-          "residentTaxIfYearEndedNow": 203500
+          "receiptsSoFar": 4107780,
+          "premiumsSoFar": 1015560,
+          "incomeTaxIfYearEndedNow": 48300,
+          "residentTaxIfYearEndedNow": 142200
         }
       ]
     },
@@ -226,12 +248,18 @@
         }
       },
       "corporateReceipts": [],
+      "socialInsurancePayments": {
+        "count": 0,
+        "amount": 0
+      },
       "presumed": {
         "presumedEmploymentReceipts": 0,
         "employmentIncomeDeduction": 650000,
         "employmentIncome": 0,
+        "socialInsurancePaidOnChain": 0,
         "incomeTax": {
           "basicDeduction": 950000,
+          "socialInsuranceDeduction": 0,
           "taxableIncome": 0,
           "baseTax": 0,
           "reconstructionTax": 0,
@@ -239,6 +267,7 @@
         },
         "residentTax": {
           "basicDeduction": 430000,
+          "socialInsuranceDeduction": 0,
           "taxableIncome": 0,
           "adjustmentDeduction": 0,
           "incomeLevy": 0,
@@ -251,8 +280,10 @@
         "presumedEmploymentReceipts": 0,
         "employmentIncomeDeduction": 650000,
         "employmentIncome": 0,
+        "socialInsurancePaidOnChain": 0,
         "incomeTax": {
           "basicDeduction": 950000,
+          "socialInsuranceDeduction": 0,
           "taxableIncome": 0,
           "baseTax": 0,
           "reconstructionTax": 0,
@@ -260,6 +291,7 @@
         },
         "residentTax": {
           "basicDeduction": 430000,
+          "socialInsuranceDeduction": 0,
           "taxableIncome": 0,
           "adjustmentDeduction": 0,
           "incomeLevy": 0,
@@ -271,72 +303,84 @@
         {
           "monthEnd": "2027-01",
           "receiptsSoFar": 0,
+          "premiumsSoFar": 0,
           "incomeTaxIfYearEndedNow": 0,
           "residentTaxIfYearEndedNow": 0
         },
         {
           "monthEnd": "2027-02",
           "receiptsSoFar": 0,
+          "premiumsSoFar": 0,
           "incomeTaxIfYearEndedNow": 0,
           "residentTaxIfYearEndedNow": 0
         },
         {
           "monthEnd": "2027-03",
           "receiptsSoFar": 0,
+          "premiumsSoFar": 0,
           "incomeTaxIfYearEndedNow": 0,
           "residentTaxIfYearEndedNow": 0
         },
         {
           "monthEnd": "2027-04",
           "receiptsSoFar": 0,
+          "premiumsSoFar": 0,
           "incomeTaxIfYearEndedNow": 0,
           "residentTaxIfYearEndedNow": 0
         },
         {
           "monthEnd": "2027-05",
           "receiptsSoFar": 0,
+          "premiumsSoFar": 0,
           "incomeTaxIfYearEndedNow": 0,
           "residentTaxIfYearEndedNow": 0
         },
         {
           "monthEnd": "2027-06",
           "receiptsSoFar": 0,
+          "premiumsSoFar": 0,
           "incomeTaxIfYearEndedNow": 0,
           "residentTaxIfYearEndedNow": 0
         },
         {
           "monthEnd": "2027-07",
           "receiptsSoFar": 0,
+          "premiumsSoFar": 0,
           "incomeTaxIfYearEndedNow": 0,
           "residentTaxIfYearEndedNow": 0
         },
         {
           "monthEnd": "2027-08",
           "receiptsSoFar": 0,
+          "premiumsSoFar": 0,
           "incomeTaxIfYearEndedNow": 0,
           "residentTaxIfYearEndedNow": 0
         },
         {
           "monthEnd": "2027-09",
           "receiptsSoFar": 0,
+          "premiumsSoFar": 0,
           "incomeTaxIfYearEndedNow": 0,
           "residentTaxIfYearEndedNow": 0
         },
         {
           "monthEnd": "2027-10",
           "receiptsSoFar": 0,
+          "premiumsSoFar": 0,
           "incomeTaxIfYearEndedNow": 0,
           "residentTaxIfYearEndedNow": 0
         },
         {
           "monthEnd": "2027-11",
           "receiptsSoFar": 0,
+          "premiumsSoFar": 0,
           "incomeTaxIfYearEndedNow": 0,
           "residentTaxIfYearEndedNow": 0
         },
         {
           "monthEnd": "2027-12",
           "receiptsSoFar": 0,
+          "premiumsSoFar": 0,
           "incomeTaxIfYearEndedNow": 0,
           "residentTaxIfYearEndedNow": 0
         }

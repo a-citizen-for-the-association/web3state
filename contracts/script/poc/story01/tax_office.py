@@ -61,23 +61,23 @@ def basic_deduction(table, total_income):
             return b["amount"]
 
 
-def income_tax(salary_inc):
+def income_tax(salary_inc, social_insurance=0):
     it = RULES["incomeTax"]
     basic = basic_deduction(it["basicDeduction"], salary_inc)
-    taxable = max(salary_inc - basic, 0) // 1000 * 1000
+    taxable = max(salary_inc - basic - social_insurance, 0) // 1000 * 1000
     for b in it["brackets"]:
         if b["upTo"] is None or taxable <= b["upTo"]:
             base_tax = taxable * b["rate"] // 100 - b["sub"]
             break
     reconstruction = base_tax * it["reconstructionPermille"] // 1000
     total = (base_tax + reconstruction) // 100 * 100
-    return {"basicDeduction": basic, "taxableIncome": taxable, "baseTax": base_tax, "reconstructionTax": reconstruction, "total": total}
+    return {"basicDeduction": basic, "socialInsuranceDeduction": social_insurance, "taxableIncome": taxable, "baseTax": base_tax, "reconstructionTax": reconstruction, "total": total}
 
 
-def resident_tax(salary_inc):
+def resident_tax(salary_inc, social_insurance=0):
     rt = RULES["residentTax"]
     basic = basic_deduction(rt["basicDeduction"], salary_inc)
-    taxable = max(salary_inc - basic, 0) // 1000 * 1000
+    taxable = max(salary_inc - basic - social_insurance, 0) // 1000 * 1000
     diff = rt["personalDeductionDifference"]
     if taxable <= 2_000_000:
         adj = min(diff, taxable) * 5 // 100
@@ -85,15 +85,17 @@ def resident_tax(salary_inc):
         adj = max((diff - (taxable - 2_000_000)) * 5 // 100, rt["adjustmentMinimum"])
     income_levy = max(taxable * rt["incomeLevyPercent"] // 100 - adj, 0) // 100 * 100
     per_capita = rt["perCapita"] if salary_inc > rt["nonTaxableIncomeUpTo"] else 0
-    return {"basicDeduction": basic, "taxableIncome": taxable, "adjustmentDeduction": adj, "incomeLevy": income_levy, "perCapita": per_capita, "total": income_levy + per_capita}
+    return {"basicDeduction": basic, "socialInsuranceDeduction": social_insurance, "taxableIncome": taxable, "adjustmentDeduction": adj, "incomeLevy": income_levy, "perCapita": per_capita, "total": income_levy + per_capita}
 
 
-def compute(gross):
+def compute(gross, social_insurance=0):
     inc, ded = salary_income(gross)
-    return {"presumedEmploymentReceipts": gross, "employmentIncomeDeduction": ded, "employmentIncome": inc, "incomeTax": income_tax(inc), "residentTax": resident_tax(inc)}
+    return {"presumedEmploymentReceipts": gross, "employmentIncomeDeduction": ded, "employmentIncome": inc,
+            "socialInsurancePaidOnChain": social_insurance,
+            "incomeTax": income_tax(inc, social_insurance), "residentTax": resident_tax(inc, social_insurance)}
 
 
-def monthly_view(receipts, excluded):
+def monthly_view(receipts, excluded, premiums):
     """What anyone could know at each month end: receipts so far and the tax on them if the
     year ended then (a lower bound of the year's tax)."""
     skip = {e["tx"] for e in excluded}
@@ -101,8 +103,9 @@ def monthly_view(receipts, excluded):
     for m in range(1, 13):
         end = ts_of(2027 + m // 12, m % 12 + 1, 1)
         so_far = sum(t["amount"] for t in receipts if t["ts"] < end and t["tx"] not in skip)
-        c = compute(so_far)
-        rows.append({"monthEnd": f"2027-{m:02d}", "receiptsSoFar": so_far, "incomeTaxIfYearEndedNow": c["incomeTax"]["total"], "residentTaxIfYearEndedNow": c["residentTax"]["total"]})
+        si = sum(t["amount"] for t in premiums if t["ts"] < end)
+        c = compute(so_far, si)
+        rows.append({"monthEnd": f"2027-{m:02d}", "receiptsSoFar": so_far, "premiumsSoFar": si, "incomeTaxIfYearEndedNow": c["incomeTax"]["total"], "residentTaxIfYearEndedNow": c["residentTax"]["total"]})
     return rows
 
 
@@ -119,6 +122,8 @@ def assess(out):
         return "/".join(sorted(kinds.get(a, {"Unregistered"})))
 
     residents = [a for a, k in kinds.items() if "Resident" in k]
+    si_treasuries = {pub["treasuryPension"].lower(), pub["treasuryHealthInsurance"].lower()}
+    premiums = {r: [t for t in year_tx if t["from"] == r and t["to"] in si_treasuries] for r in residents}
     inflows = {r: defaultdict(lambda: {"count": 0, "amount": 0}) for r in residents}
     corp_receipts = {r: [] for r in residents}
     for t in year_tx:
@@ -147,10 +152,11 @@ def assess(out):
         result["assessments"][r] = {
             "inflowsByCounterpartyKind": {k: v for k, v in inflows[r].items()},
             "corporateReceipts": [{"time": jst(t["ts"]), "from": t["from"], "amount": t["amount"], "tx": t["tx"]} for t in corp_receipts[r]],
-            "presumed": compute(gross),
+            "socialInsurancePayments": {"count": len(premiums[r]), "amount": sum(t["amount"] for t in premiums[r])},
+            "presumed": compute(gross, sum(t["amount"] for t in premiums[r])),
             "excludedByStatement": excluded,
-            "final": compute(final_gross),
-            "monthlyRunningView": monthly_view(corp_receipts[r], excluded),
+            "final": compute(final_gross, sum(t["amount"] for t in premiums[r])),
+            "monthlyRunningView": monthly_view(corp_receipts[r], excluded, premiums[r]),
         }
     json.dump(result, open(os.path.join(out, "assessment.json"), "w"), indent=2, ensure_ascii=False)
     write_md(out, result)
@@ -165,13 +171,14 @@ def write_md(out, res):
         for label in ("presumed", "final"):
             c = a[label]
             lines += ["", f"**{label}:** receipts {c['presumedEmploymentReceipts']:,} → employment income {c['employmentIncome']:,}; "
+                      f"social insurance paid on chain {c['socialInsurancePaidOnChain']:,} (deducted); "
                       f"income tax {c['incomeTax']['total']:,}; resident tax {c['residentTax']['total']:,}"]
         for e in a["excludedByStatement"]:
             lines.append(f"- excluded by the resident's statement: {e['amount']:,} ({e['reason']}; tx {e['tx']}, verified on chain)")
         if a["presumed"]["presumedEmploymentReceipts"]:
-            lines += ["", "| Month end | Receipts so far | Income tax if the year ended now | Resident tax if the year ended now |", "|---|---|---|---|"]
+            lines += ["", "| Month end | Receipts so far | Premiums so far | Income tax if the year ended now | Resident tax if the year ended now |", "|---|---|---|---|---|"]
             for m in a["monthlyRunningView"]:
-                lines.append(f"| {m['monthEnd']} | {m['receiptsSoFar']:,} | {m['incomeTaxIfYearEndedNow']:,} | {m['residentTaxIfYearEndedNow']:,} |")
+                lines.append(f"| {m['monthEnd']} | {m['receiptsSoFar']:,} | {m['premiumsSoFar']:,} | {m['incomeTaxIfYearEndedNow']:,} | {m['residentTaxIfYearEndedNow']:,} |")
         lines.append("")
     open(os.path.join(out, "assessment.md"), "w").write("\n".join(lines))
 

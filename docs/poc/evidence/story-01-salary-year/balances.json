@@ -17,11 +17,11 @@
   },
   "companyX": {
     "address": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
-    "balance": 400000
+    "balance": 892220
   },
   "residentA": {
     "address": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
-    "balance": 1461900
+    "balance": 1046720
   },
   "landlordB": {
     "address": "0x976ea74026e726554db657fa54763abd0c3a0aa9",
@@ -39,12 +39,28 @@
     "address": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720",
     "balance": 0
   },
+  "pensionController": {
+    "address": "0xbcd4042de499d14e55001ccbb24a551f3b954096",
+    "balance": 0
+  },
+  "healthInsurer": {
+    "address": "0x71be63f3384f5fb98995898a86b02fb2426c5788",
+    "balance": 0
+  },
   "treasuryIncomeTax": {
     "address": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
-    "balance": 79600
+    "balance": 48300
   },
   "treasuryResidentTax": {
     "address": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
-    "balance": 203500
+    "balance": 142200
+  },
+  "treasuryPension": {
+    "address": "0x0165878A594ca255338adfa4d48449f69242Eb8F",
+    "balance": 658800
+  },
+  "treasuryHealthInsurance": {
+    "address": "0xa513E6E4b8f2a923D98304ec87F64353C4D5C853",
+    "balance": 356760
   }
 }

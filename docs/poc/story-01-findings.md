@@ -1,12 +1,12 @@
 # Story 01 findings: an employee's year, tax computed from public data
 
-**Status:** first run done; deepened with today's intermediaries (2026-12-05). Evidence: [`evidence/story-01-salary-year/`](evidence/story-01-salary-year/README.md). Direction: [`story-direction.md`](story-direction.md), step 1.
+**Status:** run 2 done, with social insurance; deepened with today's intermediaries (2026-12-05). The figures below are from run 2. Evidence: [`evidence/story-01-salary-year/`](evidence/story-01-salary-year/README.md). Direction: [`story-direction.md`](story-direction.md), step 1.
 
-User decisions for this run: **no withholding** (the employer pays gross), and **(a)**: receipts from registered corporations are presumed income; the resident explains exceptions. The run was kept simple on purpose (one employer, rent, shopping, one refund). This list does not draw conclusions. It collects every difference and insight found, for the dialogue that builds the story.
+User decisions for this run: **no withholding** (the employer pays gross); **(a)**: receipts from registered corporations are presumed income, and the resident explains exceptions; the state computes and notifies, and the resident checks and objects; and **social insurance works the same way** (pension spec, Issue 3(a)): the employer's former half of the premiums is part of pay, and A pays the whole premium monthly from A's own address. The run was kept simple on purpose (one employer, rent, shopping, one refund). This list does not draw conclusions. It collects every difference and insight found, for the dialogue that builds the story.
 
 Each item is marked **[O]** (observed in the run, backed by the evidence files) or **[C]** (consideration: inferred from the run, not tested).
 
-**How to read:** part A shows today's version of the same year with every intermediary; section 0 lists the paradigm shifts that follow from it (P1–P32, by area); sections 1–11 are the procedural findings of the first version (items 1–59). Part A and section 0 were added after the user pointed out that the first version missed the most important one: **banks drop out of ordinary people's money flows** (see "Why this was missed" in [`story-direction.md`](story-direction.md)).
+**How to read:** part A shows today's version of the same year with every intermediary; section 0 lists the paradigm shifts that follow from it (P1–P38, by area); sections 1–11 are the procedural findings of the first version (items 1–59). Part A and section 0 were added after the user pointed out that the first version missed the most important one: **banks drop out of ordinary people's money flows** (see "Why this was missed" in [`story-direction.md`](story-direction.md)).
 
 ## A. Today's version of the same year: every intermediary
 
@@ -21,15 +21,16 @@ Before comparing, this is how A's year works in today's Japan. The run removed a
 | Refund ×1 | Card network reversal (chargeback rules) | Included in the above | 1 voluntary transfer by the shop |
 | Opening cash | ATM network, cash transport, printing and minting of cash | Social cost of cash, spread across banks and shops | 1 exchange (mint) |
 | Income tax and resident tax | Tax-payment slips printed and mailed; banks, convenience stores or Pay-easy collect; the city's designated bank (指定金融機関); matching | Collection fees paid by the tax body per slip, plus printing, mailing and matching staff. Paid by the public | 2 direct transfers to treasuries |
+| Social insurance ×12 | The employer deducts the employee's half, adds its own half and remits monthly to the pension service and the health insurer; annual remuneration and change reports; enrolment and leaving notices | Staff time or outsourcing. Paid by the employer | 24 direct transfers from A |
 | Statistics and certificates | Wage surveys; income or tax certificates issued at city counters | Survey and counter costs. Paid by the public | Readable from the chain |
 
-On chain, the year's 75 transfers used 3,706,125 gas in total. On today's low-cost chains that is roughly a yen or less per transfer, so on the order of 100 yen for the whole year, depending on the chain. All cost figures in this table are rough orders of magnitude from general knowledge, to be sourced before the paper (see "Sources to verify").
+On chain, the year's 99 transfers used 4,904,289 gas in total. On today's low-cost chains that is roughly a yen or less per transfer, so on the order of 100 yen for the whole year, depending on the chain. All cost figures in this table are rough orders of magnitude from general knowledge, to be sourced before the paper (see "Sources to verify").
 
 ## 0. Paradigm shifts
 
 ### 0.1 Banks drop out of the flow
 
-P1. [O] No bank took part in any of the year's 75 transfers: salary, rent, shopping, refund or tax. Each salary transfer cost 48,511 gas, paid to the chain (its validators or operator), not to a bank (`gasUsed` in `actions.jsonl`).
+P1. [O] No bank took part in any of the year's 99 transfers: salary, premiums, rent, shopping, refund or tax. Each salary transfer cost 48,511 gas, paid to the chain (its validators or operator), not to a bank (`gasUsed` in `actions.jsonl`).
 P2. [C] **Fee revenue moves from banks to the chain.** Today companies pay banks for every payroll and supplier transfer (often a few hundred yen per transfer to another bank). Municipalities also pay banks for collecting taxes and for acting as their designated bank (指定金融機関); banks have been raising these fees and some have withdrawn from the role. Here the employer paid salary and the treasury received tax directly. The cost per transfer becomes the chain fee: roughly a yen or less on today's low-cost chains, depending on the chain chosen.
 P3. [C] **Bigger than fees: deposits.** The salary account is the base of a bank's cheap, stable retail deposits, which fund its loans, and net interest income is the main revenue of Japanese banks. If salaries land in wallets instead, retail deposits leave banks, their funding shrinks, and so does the credit they can create. Central-bank digital currency debates raise the same concern; holding limits have been proposed for a digital euro for this reason.
 P4. [C] **Where the money ends up depends on the stablecoin's reserves.** If reserves are bank deposits (Japan's trust-type stablecoins must hold demand deposits), the money stays in banks, but as large deposits from a few issuers; banks lose the customer, not the funds. If reserves are government bonds, money shifts from bank credit to government finance. Either way, the interest on the reserves goes to the issuer, not to the holder (stablecoins generally pay no interest), so today's deposit margin moves from banks to stablecoin issuers. **Who may issue, and what backs it, becomes a central policy question for web3state.**
@@ -54,7 +55,7 @@ P14. [C] Part of today's card fees goes to international brands abroad. Direct p
 ### 0.3 The employer stops being the state's administrative arm
 
 P15. [O] Employer X did nothing for the state all year. [C] Japan routes tax through employers: withholding, resident tax deducted from pay (特別徴収), year-end adjustment. Social insurance and employment data follow the same route. Most employees therefore never file a tax return. Ending withholding ends this model, and **the state deals with each person directly**.
-P16. [C] **Tax becomes visible.** A paid 283,100 out of their own wallet at once, instead of losing it silently from each payslip. This is likely to raise taxpayers' scrutiny of public spending and their political engagement, and also resentment and resistance to tax. It is a political shift, not only an administrative one.
+P16. [C] **Tax becomes visible.** A paid 190,500 in tax at once and 84,630 in premiums every month (1,206,060 a year, about 29% of gross pay), all out of their own wallet, instead of losing it silently from each payslip. This is likely to raise taxpayers' scrutiny of public spending and their political engagement, and also resentment and resistance to tax. It is a political shift, not only an administrative one.
 P17. [C] **Privacy turns around.** Today the employer collects family details for withholding and year-end adjustment: dependants, a spouse's income, insurance. In web3state the employer no longer needs them. Today salary is hidden from the public but family details are exposed to the employer. Here salary is visible at the address level, but family details stay hidden from the employer.
 
 ### 0.4 Professions and services built on today's flow
@@ -93,7 +94,16 @@ P31. [C] **Where the payment economy's money goes is decided in three places:**
 
 P32. [O] Y's refund was a voluntary transfer; there is no chargeback. [C] Payments cannot be reversed, so protection moves from the payment networks to the shop's goodwill, the law and the courts. A fraud victim cannot reverse a payment. Suspension (ADR 0032) helps against key theft, but not against being cheated.
 
-### 0.10 People, group by group
+### 0.10 Social insurance leaves the employer too (run 2)
+
+P33. [O] A made 24 premium transfers (pension 658,800, health insurance 356,760). Each transfer is the contribution record (pension spec), so records cannot be lost. The tax office deducted the premiums automatically (1,015,560). For employees the largest deduction needs no paperwork, which revises item 11.
+P34. [O] **The design interacts with today's tax rules in a way only the run showed.** The employer's cost is the same in both worlds (4,107,780), but A's taxes are 15,900 lower (`comparison.md`). The employer's former half is now pay, so the employment income deduction also applies to it (+100,800). [C] Across all employees this lowers tax revenue. The design must choose: accept it, exclude that part from employment income, or adjust the deduction.
+P35. [O] A now sees the full cost of their employment (4,107,780) and the full premium (1,015,560). Today the employer's half is invisible to the employee. [C] The true cost of labour becomes visible. Premiums of about a quarter of gross pay, paid from A's own wallet, strengthen P16.
+P36. [C] **The premium base is an open design point.** Once the employer's half is folded into pay, computing premiums on the new pay would raise them, a circular effect. This run kept the base at 300,000 to compare like for like.
+P37. [C] **The employer's social-insurance paperwork disappears:** monthly deduction and remittance, the annual remuneration report (算定基礎届), change reports (月額変更届), and enrolment and leaving notices. The last can be read from the mint and burn of the employee ID (`EmployeeID`). Whether someone is covered, which depends on working hours, stays off the chain.
+P38. [C] **Unpaid premiums are more dangerous than unpaid tax.** Premiums fall due every month, and missing them can leave a gap in health cover and in access to medical care. Withholding guarantees payment today. Without it, reminders or automatic payment are needed.
+
+### 0.11 People, group by group
 
 | Group | Gains | Losses or new burdens |
 |---|---|---|
@@ -129,17 +139,17 @@ P32. [O] Y's refund was a voluntary transfer; there is no chargeback. [C] Paymen
 ## 2. Resident tax and year-end adjustment
 
 6. [O] The resident tax was fixed right after the year ended. The city did not have to wait for employers' salary reports (給与支払報告書, due 31 January today). A paid on 2028-01-15, about half a month after the year. Today resident tax is assessed in June of the following year and paid from June onwards, 6–17 months after the income was earned.
-7. [O] The month-by-month view shows, at any month end, the tax on the income earned so far. For example, at the end of June 2027 the figures are income tax 10,200 and resident tax 74,500. Someone leaving their job in June would know exactly what they owe.
+7. [O] The month-by-month view shows, at any month end, the tax on the income earned so far. For example, at the end of June 2027 the figures are income tax 0 and resident tax 44,300. Someone leaving their job in June would know exactly what they owe.
 8. [C] This removes the root cause of the familiar problem of a heavy resident-tax bill in the year after leaving a job or losing income, as long as payment follows soon after. It also makes monthly pay-as-you-go possible.
 9. [C] Income tax and resident tax came from the same data at the same moment. Today they run through separate channels: the tax office (withholding slips, tax returns) and the city (employers' salary reports). The duplicated reporting disappears.
 10. [O] The employer did nothing tax-related all year. No withholding calculation, no monthly remittance of withheld tax, no year-end adjustment, no withholding slip (源泉徴収票), no salary report to each city.
-11. [C] The real job of today's year-end adjustment is applying deductions (life insurance, dependants, housing loans). The run had none. That data is not on the chain, so deductions still need statements to the tax office, or tokenized insurance and loans (BACKLOG). The paperwork moves from the employer to the resident and the tax office. It does not disappear until that data is on the chain.
+11. [C] The real job of today's year-end adjustment is applying deductions (life insurance, dependants, housing loans). (Run 2: social-insurance premiums, the largest deduction for employees, are on the chain and were deducted automatically; see P33.) The run had no other deductions. That data is not on the chain, so deductions still need statements to the tax office, or tokenized insurance and loans (BACKLOG). The paperwork moves from the employer to the resident and the tax office. It does not disappear until that data is on the chain.
 12. [C] For a simple employee, the tax return (確定申告) disappears. The tax office sends the result and the resident objects only if it is wrong, so filing becomes "assessed by default".
 
 ## 3. Employee A
 
-13. [O] A received the full 300,000 every month, so A had more money to spend during the year than with withholding.
-14. [O] A paid 283,100 at once in January, about 0.94 months of salary. A could afford it here because A's spending was modest (1,745,000 balance before paying).
+13. [O] A received the full 342,315 every month, so A had more money to spend during the year than with withholding.
+14. [O] A paid 190,500 in tax at once in January, about 0.56 months of gross pay. A could afford it here because A's spending was modest (1,237,220 balance before paying).
 15. [C] Without withholding, saving for tax becomes A's own responsibility. Today withholding works as forced saving. People with little savings risk being unable to pay.
 16. [O] A made one statement (the refund). It is a small new burden, but it pointed at a real transaction, so the tax office could check it on the chain without paper receipts.
 17. [C] A can check their own tax at any time, and can prove that the employer actually paid the salary. Evidence in unpaid-wage disputes is on the chain.
@@ -176,13 +186,13 @@ P32. [O] Y's refund was a voluntary transfer; there is no chargeback. [C] Paymen
 36. [C] Corporate receipts that are not income: refunds, insurance payouts, loans, sales of used goods to a company, expense reimbursements, and cash exchange through a licensed exchanger that is a registered corporation. The exchanger case would make every cash exchange look like income. The registry's existing exempt mark (ADR 0031) would let the tax office exclude those senders.
 37. [C] The type of income (salary, business, miscellaneous) cannot be told from the transfer. It matters because the employment income deduction (給与所得控除) applies only to salary. A freelancer paid by companies would wrongly get it.
 38. [C] Income not from corporations is not captured: rent or fees from individuals, income from abroad, and cash.
-39. [O] The effect was tiny. The 5,000 refund changed income tax by 100 yen and resident tax by 300 yen. [C] A de minimis threshold could save both sides the trouble of a statement.
+39. [O] The effect was tiny. The 5,000 refund changed income tax by 400 yen and resident tax by 700 yen. [C] A de minimis threshold could save both sides the trouble of a statement.
 
 ## 8. The implementation
 
 40. [O] No new contract was needed. The tax office is an off-chain application, consistent with ADR 0004 and "off-chain if possible".
 41. [O] The kind of each account was rebuilt from registry events. This was enough.
-42. [O] 92 transactions for a whole year ran in about 30 seconds on a local chain.
+42. [O] 120 transactions for a whole year ran in about 30 seconds on a local chain.
 43. [C] The tax rules are data (`tax_rules.json`). Publishing the rules and the code would make "tax computation as public code": anyone could verify any assessment.
 
 ## 9. New good mechanisms that become possible (candidates, not decisions)
@@ -209,7 +219,7 @@ P32. [O] Y's refund was a voluntary transfer; there is no chargeback. [C] Paymen
 
 ## 11. Not covered by this run (for the next steps)
 
-- Social insurance (pension, health). Without withholding, how are premiums paid and deducted?
+- Employment insurance and long-term-care insurance; how the premium base is defined (P36); the tax effect of folding the employer's half into pay (P34).
 - Changing jobs, several employers, side jobs, bonuses.
 - Moving to another city during the year (today the city of residence on 1 January taxes the year).
 - Dependants and family.
@@ -222,13 +232,13 @@ P32. [O] Y's refund was a voluntary transfer; there is no chargeback. [C] Paymen
 
 # ストーリー01の気づき: 会社員の1年と、公開データからの税額計算(日本語)
 
-**状況:** 1回目の実行を完了し、今の仲介者を含めて掘り下げた(2026-12-05)。エビデンス: [`evidence/story-01-salary-year/`](evidence/story-01-salary-year/README.md)。方向性: [`story-direction.md`](story-direction.md)の第1段階。
+**状況:** 社会保険を含めた2回目の実行を完了し、今の仲介者を含めて掘り下げた(2026-12-05)。以下の数字は2回目の実行のもの。エビデンス: [`evidence/story-01-salary-year/`](evidence/story-01-salary-year/README.md)。方向性: [`story-direction.md`](story-direction.md)の第1段階。
 
-この実行でのユーザーの決定は2つです。**源泉徴収なし**(会社は額面で払う)と、**(a)**: 登録法人からの入金は所得と推定し、例外は本人が説明する。実行内容は、あえて単純にしました(勤務先1社、家賃、買い物、返金1回)。この一覧では結論を出しません。ストーリーを対話で組み立てるために、見つかった違いと気づきをすべて集めています。
+この実行でのユーザーの決定は次のとおりです。**源泉徴収なし**(会社は額面で払う)。**(a)**: 登録法人からの入金は所得と推定し、例外は本人が説明する。国が計算して通知し、本人が確認・異議を出す。そして、**社会保険も同じ仕組みにする**(年金の仕様、論点3(a)): これまで会社が負担していた保険料の半分は給与に含め、Aが毎月、保険料の全額を自分のアドレスから払う。実行内容は、あえて単純にしました(勤務先1社、家賃、買い物、返金1回)。この一覧では結論を出しません。ストーリーを対話で組み立てるために、見つかった違いと気づきをすべて集めています。
 
 各項目には、**[観察]**(実行で確認でき、エビデンスで裏付けられるもの)か、**[考察]**(実行から推し量ったもので、試してはいないもの)の印を付けています。
 
-**読み方:** A部は、今の社会で同じ1年を過ごした場合を、すべての仲介者を含めて示します。第0節は、そこから生まれるパラダイムシフトを分野ごとに挙げます(P1〜P32)。第1〜11節は、最初の版の手続き面の気づきです(項目1〜59)。A部と第0節は、最初の版では最も重要な点が漏れていたと、ユーザーから指摘を受けて追加しました。その点とは、**普通の人のお金の流れから銀行が外れる**ことです(漏れた原因は[`story-direction.md`](story-direction.md)の「見落としの原因」を参照)。
+**読み方:** A部は、今の社会で同じ1年を過ごした場合を、すべての仲介者を含めて示します。第0節は、そこから生まれるパラダイムシフトを分野ごとに挙げます(P1〜P38)。第1〜11節は、最初の版の手続き面の気づきです(項目1〜59)。A部と第0節は、最初の版では最も重要な点が漏れていたと、ユーザーから指摘を受けて追加しました。その点とは、**普通の人のお金の流れから銀行が外れる**ことです(漏れた原因は[`story-direction.md`](story-direction.md)の「見落としの原因」を参照)。
 
 ## A. 今の社会で同じ1年を過ごすと: 間に入るすべての仲介者
 
@@ -243,15 +253,16 @@ P32. [O] Y's refund was a voluntary transfer; there is no chargeback. [C] Paymen
 | 返金 ×1 | カード会社の取り消し(チャージバックのルール) | 上に含まれる | 店による任意の送金1回 |
 | 手持ちの現金 | ATM網、現金の輸送、紙幣の印刷と硬貨の製造 | 現金の社会的コスト(銀行と店が分担) | 交換(発行)1回 |
 | 所得税と住民税 | 納付書の印刷と郵送。銀行・コンビニ・Pay-easyでの収納。市の指定金融機関。照合 | 収納1件ごとに税を集める側が払う手数料、印刷、郵送、照合の人員。公費で負担 | 公金口座への直接の送金2回 |
+| 社会保険 ×12 | 会社が本人負担分を天引きし、会社負担分を足して、毎月、年金機構と健康保険の保険者に納付。算定基礎届と月額変更届。資格の取得・喪失の届出 | 担当者の時間か外注費。会社が負担 | Aからの直接の送金24回 |
 | 統計と証明書 | 賃金の調査。市の窓口での所得証明書・課税証明書の発行 | 調査と窓口の費用。公費で負担 | チェーンから読める |
 
-チェーン上では、1年間の送金75件で使ったガスは合計3,706,125でした。今の低コストなチェーンなら1件あたり1円程度かそれ以下なので、選ぶチェーンにもよりますが、1年分で100円程度の規模です。この表の費用はすべて一般的な知識に基づくおおよその桁で、論文の前に出典を確かめる必要があります(「確認すべき出典」を参照)。
+チェーン上では、1年間の送金99件で使ったガスは合計4,904,289でした。今の低コストなチェーンなら1件あたり1円程度かそれ以下なので、選ぶチェーンにもよりますが、1年分で100円程度の規模です。この表の費用はすべて一般的な知識に基づくおおよその桁で、論文の前に出典を確かめる必要があります(「確認すべき出典」を参照)。
 
 ## 0. パラダイムシフト
 
 ### 0.1 お金の流れから銀行が外れる
 
-P1. [観察] 1年間の送金75件(給与、家賃、買い物、返金、納税)のどれにも、銀行は関わりませんでした。給与の送金1回にかかったガスは48,511で、手数料は銀行ではなくチェーン(バリデーターや運営者)に払われました(`actions.jsonl` の `gasUsed`)。
+P1. [観察] 1年間の送金99件(給与、保険料、家賃、買い物、返金、納税)のどれにも、銀行は関わりませんでした。給与の送金1回にかかったガスは48,511で、手数料は銀行ではなくチェーン(バリデーターや運営者)に払われました(`actions.jsonl` の `gasUsed`)。
 P2. [考察] **手数料収入が、銀行からチェーンへ移ります。** 今、企業は給与や取引先への振込のたびに銀行へ手数料を払っています(他行宛てでは1件数百円のことが多い)。市区町村も、税の収納や指定金融機関の業務に対して銀行へ手数料を払っています。この手数料は引き上げが続き、指定金融機関から撤退する銀行も出ています。今回は、会社は給与を直接払い、公金口座は税を直接受け取りました。1件あたりのコストはチェーンの手数料になり、選ぶチェーンにもよりますが、今の低コストなチェーンなら1円程度かそれ以下です。
 P3. [考察] **手数料より大きいのは預金です。** 給与口座は、銀行にとって安くて安定した個人預金の基盤です。その預金で貸出をまかない、日本の銀行の主な収益は預金と貸出の利ざやです。給与が銀行ではなくウォレットに入れば、個人預金が銀行から出ていき、資金の調達が細り、銀行が生み出せる信用も縮みます。中央銀行デジタル通貨の議論でも同じ懸念があり、デジタルユーロではこの理由から保有上限が提案されています。
 P4. [考察] **お金の行き先は、ステーブルコインの裏付け資産で決まります。** 裏付けが銀行預金なら(日本の信託型ステーブルコインは要求払預金で保有する必要がある)、お金は銀行に残りますが、少数の発行体からの大口預金という形になります。銀行が失うのは資金ではなく顧客です。裏付けが国債なら、お金は銀行の信用から国の財政へ移ります。どちらの場合も、裏付け資産の利息は保有者ではなく発行体が受け取るので(ステーブルコインは一般に利息を払わない)、今の預金の利ざやは銀行からステーブルコインの発行体へ移ります。**誰が発行してよいか、何で裏付けるかが、web3stateの中心的な政策課題になります。**
@@ -276,7 +287,7 @@ P14. [考察] 今のカード手数料の一部は、海外の国際ブランド
 ### 0.3 会社が国の事務の代行役でなくなる
 
 P15. [観察] 勤務先Xは、1年間、国のために何もしませんでした。[考察] 日本は、源泉徴収、給与からの住民税の天引き(特別徴収)、年末調整と、税を会社経由で集めています。社会保険や雇用のデータも同じ経路です。そのため、ほとんどの会社員は確定申告をしたことがありません。源泉徴収をやめると、この仕組みが終わり、**国が一人ひとりと直接向き合う**ことになります。
-P16. [考察] **税が目に見えるようになります。** Aは、給与明細から黙って引かれるのではなく、自分のウォレットから283,100円を一度に払いました。これにより、納税者が公金の使い道を厳しく見るようになり、政治への関わりも強まると考えられます。一方で、税への反発や抵抗も生まれえます。これは事務の変化にとどまらない、政治の変化です。
+P16. [考察] **税が目に見えるようになります。** Aは、給与明細から黙って引かれるのではなく、税190,500円を一度に、保険料84,630円を毎月(年1,206,060円、額面の約29%)、すべて自分のウォレットから払いました。これにより、納税者が公金の使い道を厳しく見るようになり、政治への関わりも強まると考えられます。一方で、税への反発や抵抗も生まれえます。これは事務の変化にとどまらない、政治の変化です。
 P17. [考察] **プライバシーが反転します。** 今、会社は源泉徴収と年末調整のために、家族の情報を集めています(扶養家族、配偶者の収入、保険)。web3stateでは、会社はそれを必要としません。今は「給与は世間から隠れているが、家族の情報は会社に知られている」。ここでは「給与はアドレス単位で見えるが、家族の情報は会社に知られない」。
 
 ### 0.4 今の流れの上に成り立つ専門職とサービス
@@ -315,7 +326,16 @@ P31. [考察] **決済のお金がどこへ行くかは、3か所で決まりま
 
 P32. [観察] Yの返金は任意の送金で、チャージバックはありません。[考察] 支払いを取り消せないので、保護の担い手は、決済網から、店の誠意、法律、裁判所へ移ります。詐欺の被害者は支払いを取り消せません。停止(ADR 0032)は鍵の盗難には役立ちますが、だまされた場合には役立ちません。
 
-### 0.10 層ごとの人々
+### 0.10 社会保険も会社から離れる(2回目の実行)
+
+P33. [観察] Aは保険料を24回送金しました(厚生年金658,800円、健康保険356,760円)。送金そのものが納付記録なので(年金の仕様)、記録が消えることはありません。税務署は保険料を自動で控除しました(1,015,560円)。会社員にとって最大の控除が書類なしで済み、項目11が修正されます。
+P34. [観察] **設計が今の税のルールとかみ合う点が、実行して初めて分かりました。** 会社の負担はどちらの世界でも同じ(4,107,780円)ですが、Aの税は15,900円少なくなりました(`comparison.md`)。会社負担分が給与に含まれるようになったので、そこにも給与所得控除が適用されるためです(+100,800円)。[考察] 会社員全体では税収が減ります。設計として、そのまま受け入れるか、その部分を給与収入から除くか、控除を調整するかを選ぶ必要があります。
+P35. [観察] Aには、雇用にかかる費用の全体(4,107,780円)と、保険料の全額(1,015,560円)が見えるようになりました。今は、会社負担分は従業員に見えません。[考察] 労働の本当のコストが見えるようになります。額面の約4分の1にあたる保険料を自分のウォレットから払うことで、P16がさらに強まります。
+P36. [考察] **保険料をどの額にかけるかは、未決の設計点です。** 会社負担分を給与に含めると、新しい給与に保険料をかければ保険料が上がり、堂々巡りになります。今回は、同じ条件で比べるために、基準を30万円のままにしました。
+P37. [考察] **会社の社会保険の事務がなくなります。** 毎月の天引きと納付、算定基礎届、月額変更届、資格の取得・喪失の届出です。資格の取得・喪失は、社員証(`EmployeeID`)の発行と取り消しから読み取れます。加入するかどうかは勤務時間で決まるので、その判定はチェーンの外に残ります。
+P38. [考察] **保険料の未納は、税の未納より危険です。** 保険料は毎月かかり、払い漏れると健康保険が途切れて、医療を受けられなくなるおそれがあります。今は源泉徴収で支払いが保証されていますが、それがなくなれば督促か自動の支払いが必要です。
+
+### 0.11 層ごとの人々
 
 | 層 | 得るもの | 失うもの・新しい負担 |
 |---|---|---|
@@ -351,17 +371,17 @@ P32. [観察] Yの返金は任意の送金で、チャージバックはあり�
 ## 2. 住民税と年末調整
 
 6. [観察] 住民税は、年が明けた時点で確定しました。市は、会社からの給与支払報告書(今は1月31日が期限)を待つ必要がありません。Aは2028-01-15、年の終わりから約半月後に払いました。今は、住民税は翌年6月に決まって6月から払うので、所得を得てから6〜17か月後になります。
-7. [観察] 月ごとの表で、どの月末でも「その時点までの所得にかかる税額」が分かります。たとえば2027年6月末の時点では、所得税10,200円、住民税74,500円です。6月に退職する人は、いくら払えばよいかが正確に分かります。
+7. [観察] 月ごとの表で、どの月末でも「その時点までの所得にかかる税額」が分かります。たとえば2027年6月末の時点では、所得税0円、住民税44,300円です。6月に退職する人は、いくら払えばよいかが正確に分かります。
 8. [考察] これで「退職した翌年や収入が減った年に、重い住民税が来る」という問題の根本原因がなくなります。ただし、納付がすぐ後に続くことが条件です。月ごとに払う方式も可能になります。
 9. [考察] 所得税と住民税が、同じデータから同じ時点で計算されました。今は、税務署(源泉徴収票・確定申告)と市(給与支払報告書)の別々の経路です。この二重の報告がなくなります。
 10. [観察] 会社は1年間、税に関することを何もしませんでした。源泉徴収の計算、毎月の納付、年末調整、源泉徴収票の作成、各市への給与支払報告書の提出が、どれも要りません。
-11. [考察] 今の年末調整の本当の役割は、控除(生命保険料、扶養、住宅ローン)を反映することです。今回の実行には控除がありませんでした。そうした情報はチェーン上にないので、控除には税務署への申出か、保険やローンのトークン化(BACKLOG)が必要です。書類の手間は、会社から「本人と税務署の間」へ移るだけです。情報がチェーンに載るまでは、なくなりません。
+11. [考察] 今の年末調整の本当の役割は、控除(生命保険料、扶養、住宅ローン)を反映することです。(2回目の実行: 会社員にとって最大の控除である社会保険料はチェーン上にあり、自動で控除されました。P33を参照。)今回の実行には、ほかの控除はありませんでした。そうした情報はチェーン上にないので、控除には税務署への申出か、保険やローンのトークン化(BACKLOG)が必要です。書類の手間は、会社から「本人と税務署の間」へ移るだけです。情報がチェーンに載るまでは、なくなりません。
 12. [考察] 単純な会社員なら、確定申告がなくなります。税務署が結果を送り、本人は間違っているときだけ異議を出す。つまり「初めから決まっている申告」になります。
 
 ## 3. 会社員A
 
-13. [観察] Aは毎月30万円をそのまま受け取ったので、源泉徴収がある場合より、年の途中で使えるお金が多くなりました。
-14. [観察] Aは1月に283,100円を一度に払いました。給与の約0.94か月分です。今回は支出が控えめだったので払えました(納税前の残高は1,745,000円)。
+13. [観察] Aは毎月342,315円をそのまま受け取ったので、源泉徴収がある場合より、年の途中で使えるお金が多くなりました。
+14. [観察] Aは1月に税190,500円を一度に払いました。額面の約0.56か月分です。今回は支出が控えめだったので払えました(納税前の残高は1,237,220円)。
 15. [考察] 源泉徴収がないと、税のために貯めておくのはA自身の責任になります。今は源泉徴収が強制的な貯金の役割を果たしています。貯金が少ない人は払えないおそれがあります。
 16. [観察] Aは1回だけ申出(返金)をしました。小さな新しい負担ですが、実在する取引を指しているので、税務署は紙の領収書なしでチェーン上で確認できました。
 17. [考察] Aはいつでも自分の税額を確かめられ、会社が本当に給与を払ったことも証明できます。未払い賃金の争いでも、証拠はチェーン上にあります。
@@ -398,13 +418,13 @@ P32. [観察] Yの返金は任意の送金で、チャージバックはあり�
 36. [考察] 法人からの入金でも所得でないものには、返金、保険金、借入金、会社への中古品の売却、経費の立替精算、そして登録法人である交換業者を通じた現金の交換があります。交換業者の場合は、現金を交換するたびに所得に見えてしまいます。登録簿にすでにある免除の印(ADR 0031)を使えば、税務署はその送金元を除外できます。
 37. [考察] 所得の種類(給与・事業・雑)は、送金からは分かりません。給与所得控除は給与にしか使えないので、この違いは重要です。会社から報酬を受けるフリーランスに、誤って給与所得控除が適用されてしまいます。
 38. [考察] 法人以外からの所得は拾えません。個人からの家賃や報酬、海外からの所得、現金がこれに当たります。
-39. [観察] 影響はごく小さく、5,000円の返金で変わったのは所得税100円、住民税300円でした。[考察] 少額なら申出を不要にする基準を設ければ、双方の手間が省けます。
+39. [観察] 影響はごく小さく、5,000円の返金で変わったのは所得税400円、住民税700円でした。[考察] 少額なら申出を不要にする基準を設ければ、双方の手間が省けます。
 
 ## 8. 実装について
 
 40. [観察] 新しいコントラクトは要りませんでした。税務署はチェーン外のアプリで、ADR 0004と「できるだけオフチェーン」の方針に合っています。
 41. [観察] 各アドレスの種類は、登録簿のイベントから組み立て直せました。これで足ります。
-42. [観察] 1年分の92件の取引は、ローカルのチェーンで約30秒で実行できました。
+42. [観察] 1年分の120件の取引は、ローカルのチェーンで約30秒で実行できました。
 43. [考察] 税率表はデータ(`tax_rules.json`)です。税率表と計算コードを公開すれば「税額計算を公開コードにする」ことができ、誰でもどの税額でも検証できます。
 
 ## 9. 新しく作れる良い仕組み(候補であり、決定ではない)
@@ -431,7 +451,7 @@ P32. [観察] Yの返金は任意の送金で、チャージバックはあり�
 
 ## 11. 今回の範囲外(次の段階のために)
 
-- 社会保険(年金・健康保険)。源泉徴収がない場合、保険料はどう払い、どう控除するのか。
+- 雇用保険と介護保険。保険料をどの額にかけるか(P36)。会社負担分を給与に含めることの税への影響(P34)。
 - 転職、複数の勤務先、副業、賞与。
 - 年の途中での転居(今は1月1日に住んでいる市がその年の分を課税する)。
 - 扶養家族。

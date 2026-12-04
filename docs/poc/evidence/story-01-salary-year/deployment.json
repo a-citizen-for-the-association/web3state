@@ -5,7 +5,9 @@
     "corporateRegistration": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
     "jpy": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
     "treasuryIncomeTax": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
-    "treasuryResidentTax": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707"
+    "treasuryResidentTax": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+    "treasuryPension": "0x0165878A594ca255338adfa4d48449f69242Eb8F",
+    "treasuryHealthInsurance": "0xa513E6E4b8f2a923D98304ec87F64353C4D5C853"
   },
   "actors": {
     "soumusho": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
@@ -17,6 +19,8 @@
     "landlordB": "0x976ea74026e726554db657fa54763abd0c3a0aa9",
     "supermarketY": "0x14dc79964da2c08b23698b3d3cc7ca32193d9955",
     "ntaController": "0x23618e81e3f5cdf7f54c3d65f7fbc0abf5b21e8f",
-    "cityTreasurer": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+    "cityTreasurer": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720",
+    "pensionController": "0xbcd4042de499d14e55001ccbb24a551f3b954096",
+    "healthInsurer": "0x71be63f3384f5fb98995898a86b02fb2426c5788"
   }
 }

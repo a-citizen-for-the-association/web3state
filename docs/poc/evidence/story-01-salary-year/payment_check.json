@@ -1,27 +1,27 @@
 {
   "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc": {
     "incomeTax": {
-      "due": 79600,
-      "paid": 79600,
+      "due": 48300,
+      "paid": 48300,
       "settled": true
     },
     "residentTax": {
-      "due": 203500,
-      "paid": 203500,
+      "due": 142200,
+      "paid": 142200,
       "settled": true
     },
     "payments": [
       {
         "time": "2028-01-15 12:00 JST",
         "to": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
-        "amount": 79600,
-        "tx": "0x96d99a4c7916ec4738c03b7806740737e5d42e333d05c7dcbf728fd6e9d3c38a"
+        "amount": 48300,
+        "tx": "0x7703962a2f605f61c042c84f0b68d7bb8bfe7166309a0314a54a458bd25ab4ef"
       },
       {
         "time": "2028-01-15 12:05 JST",
         "to": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
-        "amount": 203500,
-        "tx": "0xd0d31dd6fcfb078d6e86c4232e37dc143347fb3f6703590ab5034b3ac173b9fe"
+        "amount": 142200,
+        "tx": "0x38359407418ec1bd482e08d9564b3106c576fe86ad653c45fad4a0935e205d92"
       }
     ]
   },

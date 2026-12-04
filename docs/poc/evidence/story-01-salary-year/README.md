@@ -7,35 +7,39 @@
 | Item | Value |
 |---|---|
 | Year | 2027 (chain clock in JST) |
-| Employee A | Single, one employer, gross salary 300,000 yen on the 25th of each month, **no withholding** |
+| Employee A | Single, in their 30s, one employer. Gross pay 342,315 yen on the 25th of each month: a salary of 300,000 plus the employer's former half of the social-insurance premiums (42,315). **No withholding** |
+| Social insurance | Each month A pays the whole premium from A's own address: Employees' Pension 54,900 and health insurance 29,730 (pension spec, Issue 3(a)) |
 | A's spending | Rent 80,000 to individual landlord B on the 27th; shopping 25,000 at Y Supermarket on the 5th/12th/19th/26th |
 | One irregular event | 2027-07-13: Y refunds 5,000 for a returned item |
-| Before the year | A exchanges 300,000 cash for the stablecoin (mint); employer X's customer receipts are simplified as one mint of 4,000,000 |
+| Before the year | A exchanges 300,000 cash for the stablecoin (mint); employer X's customer receipts are simplified as one mint of 5,000,000 |
 | Tax computation | After the year, from public chain data only, under decision (a): receipts from registered corporations are presumed income; the resident explains exceptions |
-| Payment | 2028-01-15: A pays income tax and resident tax to the two `PublicTreasury` addresses |
-| Rules | 2025 (令和7年分) income-tax and resident-tax rules, applied to 2027 for illustration; no social insurance ([`tax_rules.json`](../../../../contracts/script/poc/story01/tax_rules.json)) |
+| Payment | 2028-01-15: A pays income tax and resident tax to the two tax `PublicTreasury` addresses |
+| Comparison | The same year in today's Japan (300,000 salary, the employee's half of premiums deducted, withholding, year-end adjustment, resident tax deducted a year later) is computed with the same rules |
+| Rules | 2025 (令和7年分) income-tax and resident-tax rules and 2025 premium rates (pension 18.3%, health 9.91%, combined), applied to 2027 for illustration; employment and long-term-care insurance not modelled ([`tax_rules.json`](../../../../contracts/script/poc/story01/tax_rules.json)) |
 
 ## Files
 
 | File | Who produces it | What it shows |
 |---|---|---|
 | `deployment.json` | Driver | Contract addresses (public in the design via well-known URIs) and the test actors' addresses |
-| `actions.jsonl` | Driver | Every transaction each actor sent (92), with time and hash. **The tax office does not read this file.** |
+| `actions.jsonl` | Driver | Every transaction each actor sent (120, of which 99 transfers), with time, hash and gas used. **The tax office does not read this file.** |
 | `claim_residentA.json` | A (off-chain) | A's statement that the 5,000 refund is not income, pointing at its transaction hash |
 | `assessment.json` / `.md` | Tax office / city | Receipts by counterparty kind, presumed and final tax, the verified exclusion, and a month-by-month running view, all rebuilt from chain logs |
 | `payment_check.json` | Tax office / city | Payments found on chain against the amounts due |
 | `balances.json` | Anyone | Final balances read from the chain |
+| `comparison.json` / `.md` | Computed | A's year in today's Japan vs the run |
 
 ## Key results
 
 | | Presumed (all corporate receipts) | Final (after A's statement) |
 |---|---|---|
-| Receipts treated as employment income | 3,605,000 | 3,600,000 |
-| Employment income | 2,443,200 | 2,440,000 |
-| Income tax (incl. reconstruction tax) | 79,700 | **79,600** |
-| Resident tax | 203,800 | **203,500** |
+| Receipts treated as employment income | 4,112,780 | 4,107,780 |
+| Social insurance paid on chain (deducted automatically) | 1,015,560 | 1,015,560 |
+| Employment income | 2,849,600 | 2,843,200 |
+| Income tax (incl. reconstruction tax) | 48,700 | **48,300** |
+| Resident tax | 142,900 | **142,200** |
 
-Both taxes were paid on 2028-01-15 and matched on chain (`payment_check.json`). A's balance afterwards: 1,461,900. Landlord B received 960,000 from a resident; under decision (a) this was not presumed income, so B's assessment is 0.
+Both taxes were paid on 2028-01-15 and matched on chain (`payment_check.json`). A's balance afterwards: 1,046,720. Compared with today's Japan (`comparison.md`), the employer's cost is the same, but A's taxes are 15,900 lower, because the employment income deduction also applies to the employer's former half that is now part of pay. Landlord B received 960,000 from a resident; under decision (a) this was not presumed income, so B's assessment is 0.
 
 ---
 
@@ -48,32 +52,36 @@ Both taxes were paid on 2028-01-15 and matched on chain (`payment_check.json`). 
 | 項目 | 内容 |
 |---|---|
 | 年 | 2027年(チェーンの時刻は日本時間) |
-| 会社員A | 単身、勤務先は1社。毎月25日に額面30万円の給与。**源泉徴収なし** |
+| 会社員A | 30代の単身、勤務先は1社。毎月25日に額面342,315円: 給与30万円と、これまで会社が負担していた社会保険料の半分(42,315円)。**源泉徴収なし** |
+| 社会保険 | Aが毎月、保険料の全額を自分のアドレスから払う: 厚生年金54,900円、健康保険29,730円(年金の仕様、論点3(a)) |
 | Aの支出 | 毎月27日に個人の大家Bへ家賃8万円。毎月5日・12日・19日・26日にYスーパーで2.5万円の買い物 |
 | 例外的な出来事 | 2027-07-13: 返品により、YがAに5,000円を返金 |
-| 年の始まる前 | Aが手持ちの現金30万円をステーブルコインに交換(発行)。勤務先Xの売上は、400万円の発行1回で簡略化 |
+| 年の始まる前 | Aが手持ちの現金30万円をステーブルコインに交換(発行)。勤務先Xの売上は、500万円の発行1回で簡略化 |
 | 税額計算 | 年が明けてから、公開されたチェーンのデータだけで計算。決定(a)に従い、登録法人からの入金は所得と推定し、例外は本人が説明する |
-| 納税 | 2028-01-15: Aが所得税と住民税を、2つの `PublicTreasury` のアドレスへ払う |
-| 税制 | 2025年分(令和7年分)の所得税・住民税の規定を、例として2027年に適用。社会保険は扱わない([`tax_rules.json`](../../../../contracts/script/poc/story01/tax_rules.json)) |
+| 納税 | 2028-01-15: Aが所得税と住民税を、2つの税の `PublicTreasury` のアドレスへ払う |
+| 比較 | 今の日本で同じ1年を過ごした場合(給与30万円、保険料の本人負担分の天引き、源泉徴収、年末調整、1年遅れの住民税の天引き)を、同じルールで計算 |
+| 税制 | 2025年分(令和7年分)の所得税・住民税の規定と2025年度の保険料率(労使合計で厚生年金18.3%、健康保険9.91%)を、例として2027年に適用。雇用保険と介護保険は扱わない([`tax_rules.json`](../../../../contracts/script/poc/story01/tax_rules.json)) |
 
 ## ファイル
 
 | ファイル | 作成者 | 内容 |
 |---|---|---|
 | `deployment.json` | 実行スクリプト | コントラクトのアドレス(設計上は well-known URI で公開されるもの)と、テスト用の登場人物のアドレス |
-| `actions.jsonl` | 実行スクリプト | 各登場人物が送った全取引(92件)の時刻とハッシュ。**税務署はこのファイルを読まない** |
+| `actions.jsonl` | 実行スクリプト | 各登場人物が送った全取引(120件、うち送金99件)の時刻、ハッシュ、使ったガス。**税務署はこのファイルを読まない** |
 | `claim_residentA.json` | A(チェーン外) | 5,000円の返金は所得ではない、というAの申出。その取引ハッシュを指している |
 | `assessment.json` / `.md` | 税務署・市 | 相手の種類別の入金、推定の税額と確定の税額、確認済みの除外、月ごとの累計。すべてチェーンのログから組み立てたもの |
 | `payment_check.json` | 税務署・市 | チェーン上で見つかった納付と、納めるべき額の照合 |
 | `balances.json` | 誰でも | チェーンから読んだ最終残高 |
+| `comparison.json` / `.md` | 計算 | 今の日本でのAの1年と、実行結果の比較 |
 
 ## 主な結果
 
 | | 推定(法人からの入金すべて) | 確定(Aの申出の後) |
 |---|---|---|
-| 給与収入とみなした額 | 3,605,000 | 3,600,000 |
-| 給与所得 | 2,443,200 | 2,440,000 |
-| 所得税(復興特別所得税を含む) | 79,700 | **79,600** |
-| 住民税 | 203,800 | **203,500** |
+| 給与収入とみなした額 | 4,112,780 | 4,107,780 |
+| チェーン上で払った社会保険料(自動で控除) | 1,015,560 | 1,015,560 |
+| 給与所得 | 2,849,600 | 2,843,200 |
+| 所得税(復興特別所得税を含む) | 48,700 | **48,300** |
+| 住民税 | 142,900 | **142,200** |
 
-どちらの税も2028-01-15に納付され、チェーン上で照合できました(`payment_check.json`)。納税後のAの残高は1,461,900円です。大家Bは住民から96万円を受け取りましたが、決定(a)では所得と推定されないため、Bの税額は0円です。
+どちらの税も2028-01-15に納付され、チェーン上で照合できました(`payment_check.json`)。納税後のAの残高は1,046,720円です。今の日本と比べると(`comparison.md`)、会社の負担は同じですが、Aの税は15,900円少なくなりました。給与に含まれるようになった会社負担分にも、給与所得控除が適用されるためです。大家Bは住民から96万円を受け取りましたが、決定(a)では所得と推定されないため、Bの税額は0円です。

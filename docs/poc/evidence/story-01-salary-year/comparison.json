@@ -1,0 +1,30 @@
+[
+  {
+    "world": "today",
+    "employerAnnualCost": 4107780,
+    "grossPayToA": 3600000,
+    "premiumsPaidByA": 507780,
+    "employmentIncomeDeduction": 1160000,
+    "employmentIncome": 2440000,
+    "incomeTaxableBase": 1052000,
+    "incomeTax": 53700,
+    "residentTax": 152700,
+    "takeHomeAfterPremiumsAndTaxes": 2885820,
+    "incomeTaxPaid": "withheld monthly 2027; settled by the year-end adjustment (Dec 2027)",
+    "residentTaxPaid": "deducted from pay Jun 2028 - May 2029"
+  },
+  {
+    "world": "web3state (run)",
+    "employerAnnualCost": 4107780,
+    "grossPayToA": 4107780,
+    "premiumsPaidByA": 1015560,
+    "employmentIncomeDeduction": 1260800,
+    "employmentIncome": 2843200,
+    "incomeTaxableBase": 947000,
+    "incomeTax": 48300,
+    "residentTax": 142200,
+    "takeHomeAfterPremiumsAndTaxes": 2901720,
+    "incomeTaxPaid": "paid 2028-01-15",
+    "residentTaxPaid": "paid 2028-01-15"
+  }
+]

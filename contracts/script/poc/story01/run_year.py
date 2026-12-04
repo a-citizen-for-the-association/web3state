@@ -21,17 +21,24 @@ from chain import RPC, jst, keccak, rpc, ts_of
 CONTRACTS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 
 # Story parameters (yen). Gross salary, no withholding (user decision, 2026-12-05).
-SALARY = 300_000
+# Social insurance (user decision, 2026-12-05; pension spec Issue 3(a)): the employer's former half
+# of the premiums is part of pay, and A pays the whole premium monthly from A's own address.
+_SI = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tax_rules.json")))["socialInsurance"]
+BASE = _SI["standardMonthlyRemuneration"]
+PENSION_PREMIUM = BASE * _SI["pensionPermyriad"] // 10000  # whole premium, paid by A
+HEALTH_PREMIUM = BASE * _SI["healthPermyriad"] // 10000
+EMPLOYER_HALF = PENSION_PREMIUM // 2 + HEALTH_PREMIUM // 2
+SALARY = BASE + EMPLOYER_HALF  # gross pay including the employer's former half
 RENT = 80_000
 SHOPPING = 25_000
 REFUND = 5_000
 A_OPENING_CASH = 300_000  # A exchanges cash on hand for the stablecoin before the year
-X_REVENUE = 4_000_000  # the company's customer receipts, simplified as one mint
+X_REVENUE = 5_000_000  # the company's customer receipts, simplified as one mint
 CAP = 100_000  # ADR 0031: registered -> unregistered cap per period
 CAP_PERIOD = 30 * 24 * 3600
 SUSPENSION_WINDOW = 14 * 24 * 3600
 
-ROLES = ["soumusho", "city", "bureau", "issuer", "companyX", "residentA", "landlordB", "supermarketY", "ntaController", "cityTreasurer"]
+ROLES = ["soumusho", "city", "bureau", "issuer", "companyX", "residentA", "landlordB", "supermarketY", "ntaController", "cityTreasurer", "pensionController", "healthInsurer"]
 
 
 class Actors:
@@ -79,6 +86,8 @@ def setup(run, a):
     d["jpy"] = run.deploy(t + 30, "src/core/RegisteredJPY.sol:RegisteredJPY", a.addr["issuer"], d["registry"])
     d["treasuryIncomeTax"] = run.deploy(t + 40, "src/public/PublicTreasury.sol:PublicTreasury", d["registry"], d["jpy"], a.addr["ntaController"])
     d["treasuryResidentTax"] = run.deploy(t + 50, "src/public/PublicTreasury.sol:PublicTreasury", d["registry"], d["jpy"], a.addr["cityTreasurer"])
+    d["treasuryPension"] = run.deploy(t + 60, "src/public/PublicTreasury.sol:PublicTreasury", d["registry"], d["jpy"], a.addr["pensionController"])
+    d["treasuryHealthInsurance"] = run.deploy(t + 70, "src/public/PublicTreasury.sol:PublicTreasury", d["registry"], d["jpy"], a.addr["healthInsurer"])
 
     reg = d["registry"]
     t += 100
@@ -87,6 +96,8 @@ def setup(run, a):
     run.send(t + 20, "soumusho", reg, "setRegistrar(address,bytes32)", a.addr["soumusho"], keccak("PublicContract"), note="Soumusho registers public contracts")
     run.send(t + 30, "soumusho", reg, "register(address)", d["treasuryIncomeTax"], note="National income-tax treasury registered")
     run.send(t + 40, "soumusho", reg, "register(address)", d["treasuryResidentTax"], note="City resident-tax treasury registered")
+    run.send(t + 50, "soumusho", reg, "register(address)", d["treasuryPension"], note="Employees' Pension treasury registered")
+    run.send(t + 60, "soumusho", reg, "register(address)", d["treasuryHealthInsurance"], note="Health-insurance treasury registered")
 
     t += 200
     for i, who in enumerate(["residentA", "landlordB"]):
@@ -107,6 +118,8 @@ def schedule():
         for day in (5, 12, 19, 26):
             ev.append((ts_of(2027, m, day, 18), "residentA", "supermarketY", SHOPPING, f"shopping {m}/{day}"))
         ev.append((ts_of(2027, m, 25, 10), "companyX", "residentA", SALARY, f"salary for {m}月"))
+        ev.append((ts_of(2027, m, 25, 12), "residentA", "treasuryPension", PENSION_PREMIUM, f"pension premium for {m}月"))
+        ev.append((ts_of(2027, m, 25, 12, 5), "residentA", "treasuryHealthInsurance", HEALTH_PREMIUM, f"health-insurance premium for {m}月"))
         ev.append((ts_of(2027, m, 27, 9), "residentA", "landlordB", RENT, f"rent for {m % 12 + 1}月"))
     ev.append((ts_of(2027, 7, 13, 15), "supermarketY", "residentA", REFUND, "refund: returned item bought 7/12"))
     return sorted(ev)
@@ -118,7 +131,7 @@ def year(run, a, d):
         if who == "issuer":
             run.send(ts, "issuer", d["jpy"], "mint(address,uint256)", a.addr[to], amount, note=note)
         else:
-            r = run.send(ts, who, d["jpy"], "transfer(address,uint256)", a.addr[to], amount, note=note)
+            r = run.send(ts, who, d["jpy"], "transfer(address,uint256)", d.get(to) or a.addr[to], amount, note=note)
             if note.startswith("refund"):
                 refund_tx = r["transactionHash"]
     # A's own off-chain statement to the tax office: this corporate receipt is not income.

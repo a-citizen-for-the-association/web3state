@@ -3,7 +3,7 @@
   "year": 2027,
   "notIncome": [
     {
-      "tx": "0x76d57271c354a3ff56612f6e05ea0e75d9f170a8106c474e12d10defb91aaeae",
+      "tx": "0x832dd912dc5bae307e7659b016e98892fe7fa28105e73e38bfc69b7642d8ac2f",
       "amount": 5000,
       "reason": "Refund for a returned purchase (Y Supermarket, bought 2027-07-12)"
     }
