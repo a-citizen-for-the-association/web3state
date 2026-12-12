@@ -71,7 +71,7 @@ Event: `Anchored(caller, hash, kind, previousId, data)`. `previousId` links a co
 
 - **Registered → unregistered:** allowed only while the sender's cumulative total sent to unregistered addresses in the current period (e.g. a month), plus the amount, stays within the cap held in the registry. Splitting into small payments does not help.
 - **VIP-flagged sender:** cap zero; it cannot send to unregistered addresses at all.
-- **Banks and licensed exchangers:** exempt from the cap, but may send JPY to an unregistered address **only when exchanging the recipient's own foreign currency or cash**, after an off-chain identity check (e.g. passport) and with records. Forwarding JPY to an unregistered address on behalf of a registered customer is prohibited, because it would bypass a VIP's zero cap; violations are punished up to licence revocation. The Bank of Japan issues and redeems only to and from banks' registered addresses, against their reserve accounts.
+- **Banks and licensed exchangers:** exempt from the cap, but may send JPY to an unregistered address **only when exchanging the recipient's own foreign currency or cash**, after an off-chain identity check (e.g. passport) and with records. Forwarding JPY to an unregistered address on behalf of a registered customer is prohibited, because it would bypass a VIP's zero cap; violations are punished up to licence revocation. The Bank of Japan issues and redeems only to and from banks' registered addresses, against their reserve accounts. They record each identified person's cumulative exchanges into unregistered addresses; above a threshold per period (a legal parameter) the exchange needs a declaration and a report, but is not blocked. Unregistered addresses have no holding cap, and their total is published as an indicator ([ADR 0035](../../decisions/0035-digital-yen-held-abroad.md)).
 - **Public treasuries** pay only registered addresses (the payee check in `PublicTreasury.pay`, [treasury spec](../treasury/README.md), R2.1).
 - **Suspended sender:** nothing can leave except by the heavy path (R3.1).
 - **Everything else is free:** registered → registered, unregistered → registered and unregistered → unregistered. These transfers are public and checked afterwards.
@@ -183,7 +183,7 @@ An address that loses its registration is **no longer frozen** (ADR 0031): whoev
 
 - **登録済み → 未登録:** 送り手が今の期間(例: 1か月)に未登録のアドレスへ送った累計に金額を足しても、レジストリにある上限を超えない場合だけ認める。小分けにしても意味がない。
 - **要人の印の付いた送り手:** 上限は0。未登録のアドレスには一切送れない。
-- **銀行と免許を受けた両替業者:** 上限の対象外だが、未登録のアドレスに円を送れるのは**受取人本人の外貨や現金を両替する場合だけ**で、オフチェーンの本人確認(例: パスポート)と記録を要する。登録済みの客に代わって未登録のアドレスへ円を転送することは、要人の上限0の回避になるので禁止する。違反は免許取消しまでの罰則の対象。日本銀行は、銀行の登録済みのアドレスに対してだけ、その当座預金と引き換えに発行・償還する。
+- **銀行と免許を受けた両替業者:** 上限の対象外だが、未登録のアドレスに円を送れるのは**受取人本人の外貨や現金を両替する場合だけ**で、オフチェーンの本人確認(例: パスポート)と記録を要する。登録済みの客に代わって未登録のアドレスへ円を転送することは、要人の上限0の回避になるので禁止する。違反は免許取消しまでの罰則の対象。日本銀行は、銀行の登録済みのアドレスに対してだけ、その当座預金と引き換えに発行・償還する。銀行と両替業者は、本人確認した人ごとに、未登録のアドレスへの両替の累計を記録する。期間ごとの基準額(法律で定める値)を超えたら申告と報告を求めるが、止めはしない。未登録のアドレスに保有上限はなく、その総額は指標として公表する([ADR 0035](../../decisions/0035-digital-yen-held-abroad.md))。
 - **国庫**は登録済みのアドレスにだけ支払う(`PublicTreasury.pay`の支払先の確認、[歳出・予算の仕様](../treasury/README.md)、R2.1)。
 - **停止中の送り手:** 重い手続き以外では何も出せない(R3.1)。
 - **それ以外は自由:** 登録済み → 登録済み、未登録 → 登録済み、未登録 → 未登録。これらの送金は公開されており、後から確認する。
