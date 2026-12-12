@@ -1,7 +1,7 @@
 # 0036. Yen cash is not kept in its current form; offline and disaster substitutes, and today's elderly adopting the chain, are out of scope
 
 **Date:** 2026-12-12
-**Status:** Accepted. Follows [ADR 0033](0033-digital-yen-two-tier-cbdc.md) (the digital yen) and [ADR 0035](0035-digital-yen-held-abroad.md).
+**Status:** Accepted; structural accessibility decided the same day (see the end of Consequences). Follows [ADR 0033](0033-digital-yen-two-tier-cbdc.md) (the digital yen) and [ADR 0035](0035-digital-yen-held-abroad.md).
 
 ## Context
 
@@ -34,14 +34,22 @@ The user decided (2026-12-12):
   - banks no longer have a yen cash counter or ATM role (P9, P42);
   - A's opening "cash" exchange is a simplification of an initial balance;
   - the open question of who pays for the second tier shrinks to exchange, wallets and foreign currency.
-- **Still open: structural accessibility.** People who cannot operate a wallet in any generation, for example because of dementia, some disabilities or young age, are not a transition problem. Guardians, agents and custodial wallets may be needed. This is recorded in the backlog; whether it is in scope is for the user to decide.
+- **Structural accessibility: in scope, at a later stage, as "delegation and allowance"** (decided 2026-12-12). People who cannot operate a wallet in any generation, for example because of dementia, some disabilities or young age, are not a transition problem. The user asked how cash handles this today. Today these people do not manage money themselves either:
+  - adult guardianship (後見・保佐・補助, 任意後見), the social welfare councils' daily-life support, and families using agent cards manage accounts on their behalf;
+  - parents manage children's property;
+  - **cash serves as an allowance:** the amount handed over is the limit. Children increasingly use IC cards such as Suica.
+  Today's known failures are guardians' embezzlement (including professional guardians), found late; fraud targeting people with dementia (banks cap ATM transfers for the elderly); and accounts frozen once dementia is known. In web3state, both roles map onto existing patterns:
+  - **the delegate:** a family-court guardianship decision is issued as a credential (the [ADR 0007](0007-diploma-credential.md)/[0008](0008-license-credential.md) shape), giving the guardian authority to operate the ward's wallet. Every action is public, so embezzlement is no longer found years later;
+  - **the allowance:** a capped sub-wallet for the person (a smart-account feature offered by wallet providers, not a state contract), used through a tap card like Suica;
+  - **fraud:** the cap on sending to unregistered addresses ([ADR 0031](0031-registered-address-transfer-rule.md)) is the first barrier, and the guardian can set a lower cap per person.
+  The state builds only the guardianship credential. What remains is a difference of degree: cash needs no device, while a card can be lost or unreadable, as Suica can today.
 
 ---
 
 # 0036. 円の現金は今の形では残さない。オフラインや災害時の代替と、今の高齢者がチェーンを使い始めることは対象外(日本語)
 
 **日付:** 2026-12-12
-**ステータス:** Accepted。[ADR 0033](0033-digital-yen-two-tier-cbdc.md)(デジタル円)と[ADR 0035](0035-digital-yen-held-abroad.md)に続く。
+**ステータス:** Accepted。構造的に使えない人の問題も同日に決定(結果の最後を参照)。[ADR 0033](0033-digital-yen-two-tier-cbdc.md)(デジタル円)と[ADR 0035](0035-digital-yen-held-abroad.md)に続く。
 
 ## 背景
 
@@ -74,4 +82,12 @@ The user decided (2026-12-12):
   - 銀行の、円の現金の窓口やATMの役割はなくなる(P9、P42)
   - Aの最初の「現金」の交換は、最初の残高を簡略化したものである
   - 二層目の費用を誰が払うかという問いは、両替、ウォレット、外貨に縮む
-- **まだ決まっていないこと: 構造的に使えない人。** 認知症、一部の障害、幼さなどの理由で、どの世代にもウォレットを操作できない人はいる。これは移行の問題ではない。後見人、代理人、預かり型のウォレットが必要になりうる。BACKLOGに記録し、対象に含めるかはユーザーが決める。
+- **構造的に使えない人: 対象に含め、後の段階で「代理と小遣い」として扱う**(2026-12-12に決定)。認知症、一部の障害、幼さなどの理由で、どの世代にもウォレットを操作できない人はいる。これは移行の問題ではない。ユーザーは、今の現金ではどう対処しているかを問うた。今も、この人たちは自分でお金を管理していない:
+  - 成年後見制度(後見・保佐・補助、任意後見)、社会福祉協議会の日常生活自立支援事業、代理人カードを使う家族が、本人に代わって口座を管理する。
+  - 子どもの財産は親が管理する。
+  - **現金は小遣いの役割を果たす:** 渡した額が、そのまま上限になる。子どもはSuicaのようなICカードも使うようになっている。
+  今の仕組みのよく知られた失敗は、後見人の横領(専門職の後見人も含む)の発覚の遅れ、認知症の人を狙う詐欺(銀行は高齢者のATMでの振込に上限をかけている)、認知症が分かったときの口座の凍結である。web3stateでは、どちらの役割も既存の型に置き換えられる:
+  - **代わりに管理する人:** 家庭裁判所の後見の決定をクレデンシャルとして発行し([ADR 0007](0007-diploma-credential.md)/[0008](0008-license-credential.md)の形)、後見人に本人のウォレットを操作する権限を与える。操作はすべて公開されるので、横領が何年も後に発覚することはなくなる。
+  - **小遣い:** 上限をかけた本人用の子ウォレット(国のコントラクトではなく、ウォレットの事業者が提供するスマートアカウントの機能)を、Suicaのようにかざすだけのカードで使う。
+  - **詐欺:** 未登録のアドレスへの送金の上限([ADR 0031](0031-registered-address-transfer-rule.md))が最初の防波堤になり、後見人は本人ごとにさらに低い上限をかけられる。
+  国が作るのは後見のクレデンシャルだけである。残るのは程度の違いで、現金は道具を要しないが、カードはなくしたり読めなかったりしうる。これは今のSuicaと同じ程度の問題である。

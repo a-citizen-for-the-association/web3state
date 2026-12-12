@@ -131,7 +131,7 @@ P40. **Thesis.** In web3state, the mechanism that automatically gathers deposits
 | Banks and their staff | Possible new roles: handing out the digital yen (second tier), wallets, lenders using public data | Fees, deposits and the information monopoly lost |
 | Card companies, payroll vendors, tax and social-insurance professionals, credit bureaus, guarantee companies, collection agents | Pivots toward individuals and public-data services | Core value shrinks |
 | Public back-office staff | Work moves to disputes and rule maintenance | Collection and matching work disappears |
-| People not on the chain | Not in this run | Today's elderly learning wallets is out of scope (a transition problem, [ADR 0036](../decisions/0036-no-yen-cash.md)). Open: people who cannot operate a wallet in any generation (dementia, some disabilities, children) |
+| People not on the chain | Not in this run | Today's elderly learning wallets is out of scope (a transition problem, [ADR 0036](../decisions/0036-no-yen-cash.md)). People who cannot operate a wallet in any generation (dementia, some disabilities, children): in scope later as delegation (guardianship credential, public actions) and allowance (capped sub-wallet, tap card) |
 
 ### 0.13 Banks in the two-tier digital yen (2026-12-12)
 
@@ -402,7 +402,7 @@ P40. **命題。** web3stateでは、給与を通じて銀行に預金が自動�
 | 銀行とその職員 | 新しい役割の可能性: デジタル円を配る役(二層目)、ウォレット、公開データを使う貸し手 | 手数料、預金、情報の独占を失う |
 | カード会社、給与計算業者、税理士・社労士、信用情報機関、保証会社、収納代行 | 個人向けや公開データのサービスへの転換 | 中心の価値が縮む |
 | 公的部門の裏方の職員 | 仕事が争いへの対応とルールの維持へ移る | 収納と照合の仕事がなくなる |
-| チェーンを使えない人々 | 今回の実行には含まれない | 今の高齢者がウォレットを覚えることは対象外(移行の問題、[ADR 0036](../decisions/0036-no-yen-cash.md))。未決: どの世代にもウォレットを操作できない人(認知症、一部の障害、子ども) |
+| チェーンを使えない人々 | 今回の実行には含まれない | 今の高齢者がウォレットを覚えることは対象外(移行の問題、[ADR 0036](../decisions/0036-no-yen-cash.md))。どの世代にもウォレットを操作できない人(認知症、一部の障害、子ども): 後の段階で、代理(後見のクレデンシャル、操作は公開)と小遣い(上限付きの子ウォレット、かざすカード)として扱う |
 
 ### 0.13 二層構造のデジタル円での銀行(2026-12-12)
 
