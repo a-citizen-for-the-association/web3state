@@ -46,6 +46,7 @@ This directory records significant, hard-to-reverse decisions, in the order they
 | [0031](0031-registered-address-transfer-rule.md) | Transfer rule for registered addresses: one address per resident and corporation; cumulative cap on sending to unregistered addresses; zero for VIPs | Accepted (provisional) |
 | [0032](0032-consistency-review-decisions.md) | Cross-feature consistency review: decisions | Accepted |
 | [0033](0033-digital-yen-two-tier-cbdc.md) | The payment rail is the digital yen: a Bank of Japan retail CBDC in two tiers, not private stablecoins | Accepted |
+| [0034](0034-layered-chain-premise.md) | Chain premise: a globally shared security layer with a national rule layer on top; no national L1 | Accepted |
 
 ---
 

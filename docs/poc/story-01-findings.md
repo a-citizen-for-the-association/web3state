@@ -8,7 +8,7 @@ User decisions for this run: **no withholding** (the employer pays gross); **(a)
 
 Each item is marked **[O]** (observed in the run, backed by the evidence files) or **[C]** (consideration: inferred from the run, not tested).
 
-**How to read:** part A shows today's version of the same year with every intermediary; section 0 lists the paradigm shifts that follow from it (P1–P40, by area); sections 1–11 are the procedural findings of the first version (items 1–59). Part A and section 0 were added after the user pointed out that the first version missed the most important one: **banks drop out of ordinary people's money flows** (see "Why this was missed" in [`story-direction.md`](story-direction.md)).
+**How to read:** part A shows today's version of the same year with every intermediary; section 0 lists the paradigm shifts that follow from it (P1–P43, by area); sections 1–11 are the procedural findings of the first version (items 1–59). Part A and section 0 were added after the user pointed out that the first version missed the most important one: **banks drop out of ordinary people's money flows** (see "Why this was missed" in [`story-direction.md`](story-direction.md)).
 
 ## A. Today's version of the same year: every intermediary
 
@@ -30,17 +30,17 @@ On chain, the year's 99 transfers used 4,904,289 gas in total. On today's low-co
 
 ## 0. Paradigm shifts
 
-### 0.1 Banks drop out of the flow
+### 0.1 Banks drop out of each payment (they stay at the gate: see 0.13)
 
-P1. [O] No bank took part in any of the year's 99 transfers: salary, premiums, rent, shopping, refund or tax. Each salary transfer cost 48,511 gas, paid to the chain (its validators or operator), not to a bank (`gasUsed` in `actions.jsonl`).
+P1. [O] No bank took part in any of the year's 99 transfers: salary, premiums, rent, shopping, refund or tax. Each salary transfer cost 48,511 gas, paid to the chain (its validators or operator), not to a bank (`gasUsed` in `actions.jsonl`). *Note (2026-12-12): the run simplified two exchanges as mints: A's opening 300,000 in cash and employer X's 5,000,000 of customer receipts. In the two-tier model both pass through a bank or a licensed exchanger (0.13). "No bank took part" holds for the 99 payments, not for money entering the chain.*
 P2. [C] **Fee revenue moves from banks to the chain.** Today companies pay banks for every payroll and supplier transfer (often a few hundred yen per transfer to another bank). Municipalities also pay banks for collecting taxes and for acting as their designated bank (指定金融機関); banks have been raising these fees and some have withdrawn from the role. Here the employer paid salary and the treasury received tax directly. The cost per transfer becomes the chain fee: roughly a yen or less on today's low-cost chains, depending on the chain chosen.
 P3. [C] **Bigger than fees: deposits.** The salary account is the base of a bank's cheap, stable retail deposits, which fund its loans, and net interest income is the main revenue of Japanese banks. If salaries land in wallets instead, retail deposits leave banks, their funding shrinks, and so does the credit they can create. Central-bank digital currency debates raise the same concern; holding limits have been proposed for a digital euro for this reason.
 P4. [C] **Where the money ends up: on the central bank's balance sheet.** The digital yen is the Bank of Japan's liability. When people turn deposits into digital yen, their bank pays the Bank of Japan out of its reserve account, so banks lose the funds as well as the customer, one for one. They must replace that funding: borrow from the Bank of Japan, raise money from investors, or pay interest to win deposits back. The digital yen pays no interest, so the margin on it is the Bank of Japan's seigniorage, which flows to the national treasury (国庫納付金), not to banks or private issuers. *(The first version assumed private stablecoins, where the outcome depended on their reserves; that question no longer arises.)*
 P5. [C] **The main bank's information monopoly ends.** Today the bank that receives the salary sees the person's cash flow and uses it for lending (housing loans) and cross-selling (cards, funds, insurance). Here anyone shown the address can see the income (items 18, 48). Any lender can compete, and credit assessment can use public data.
-P6. [C] **Identity checks move from banks to the state.** Banks today carry the cost of identity checks and anti-money-laundering on account opening. Here identity is the municipality's `ResidentLink`. Banks' compliance cost falls, and so does their role as gatekeeper.
-P7. [C] **Payment revenue may flow abroad.** Chain fees go to whoever runs the chain. If it is run from abroad, the revenue of the national payment infrastructure leaves the country. The choice of chain becomes economic policy, not only technology ([`architecture/blockchain.md`](../architecture/blockchain.md)).
+P6. [C] **Identity checks move from banks to the state.** Banks today carry the cost of identity checks and anti-money-laundering on account opening. Here identity is the municipality's `ResidentLink`. Banks' compliance cost falls, and so does their role as gatekeeper. What banks must still check is open (P43).
+P7. [C] **Once the money is legal tender, the choice of chain becomes a question about the currency.** Paying chain fees is inherent in using a chain; compared with today's bank fees they are far lower (P2). What matters is who sets the chain's rules and how fees behave: on a global chain used directly, Japan cannot set its rules and fees can spike with worldwide congestion. A national L1 would fix both but let the state control the record it is meant to be watched by. The premise is therefore a globally shared security layer with a national rule layer on top: an L2 on Ethereum or a Polkadot parachain ([ADR 0034](../decisions/0034-layered-chain-premise.md)). *(Rewritten 2026-12-12; the first version said fee revenue "flows abroad", which overstated a cost inherent in the premise.)*
 P8. [C] **Payday can disappear.** When a transfer costs almost nothing, wages can be paid daily or continuously; monthly pay is partly a product of batch bank transfers. Combined with the running tax figure (item 7), tax could be settled per payment.
-P9. [C] **Industries around bank payments shrink:** the interbank clearing network (全銀システム), payroll outsourcing, ATMs and cash logistics, branch networks, salary-advance services, and bank jobs. Companies' accounting work of matching bank statements to invoices is automated by the chain.
+P9. [C] **Industries around bank payments shrink:** the interbank clearing network (全銀システム), payroll outsourcing, ATMs and cash logistics (ATMs may survive as exchange points, P42), branch networks, salary-advance services, and bank jobs. Companies' accounting work of matching bank statements to invoices is automated by the chain.
 P10. [C] **New risks:** the digital yen cannot fail the way a private issuer can, so issuer risk and deposit insurance stop mattering for it. The new risk is a **digital bank run**: with no holding cap, deposits can move into digital yen instantly, so a run on a bank is faster than today. Monetary policy that works through bank lending may weaken, and the Bank of Japan must supply base money more directly (P40).
 P11. [C] **Today's precursors:** Japan has allowed salary payment to licensed fund-transfer accounts since April 2023 (給与のデジタル払い), yen stablecoins began to be issued in 2025, and the Bank of Japan has run a CBDC pilot since April 2023. web3state skips the private options and makes the central bank's own digital money the default.
 
@@ -132,6 +132,29 @@ P40. **Thesis.** In web3state, the mechanism that automatically gathers deposits
 | Card companies, payroll vendors, tax and social-insurance professionals, credit bureaus, guarantee companies, collection agents | Pivots toward individuals and public-data services | Core value shrinks |
 | Public back-office staff | Work moves to disputes and rule maintenance | Collection and matching work disappears |
 | People not on the chain (the digitally excluded, some elderly) | Not in this run | A two-tier society is a risk; check in step 3 |
+
+### 0.13 Banks in the two-tier digital yen (2026-12-12)
+
+In the two-tier model, **banks drop out of each payment but stay at the gate where money enters and leaves.** This section gathers what was spread over P1–P11, P25, P26 and P40.
+
+P41. [C] **What banks lose:**
+- fees on each transfer (P2);
+- cheap retail deposits from salary accounts, and with them funding and lending capacity (P3, P4);
+- the main bank's view of customers' cash flow (P5);
+- interbank clearing, much branch work, and payroll and collection services (P9).
+
+P42. [C] **What banks keep or gain:**
+- **the gate between the tiers:** only banks obtain digital yen from the Bank of Japan and return it, against their reserve accounts. Every yen in a wallet came through a bank, directly or through a licensed exchanger that a bank supplies;
+- **cash in and out:** exchanging cash and digital yen at counters and ATMs, so ATMs may survive as exchange points (this corrects P9);
+- **interest-bearing deposits:** the digital yen pays no interest, so people who want interest deposit it in a bank, and banks compete on the rate;
+- **lending,** including the large-value domain where supervised credit creation may remain (P40), with credit assessment that can use public chain data (P5);
+- **wallets and services** (P26), in competition with non-bank providers.
+
+P43. [C] **Open points:**
+- **Identity checks and anti-money-laundering.** Real two-tier CBDC designs put these on the intermediaries. In web3state, identity is `ResidentLink` and flows are public (P6). What banks must still check, for example the source of a large cash exchange, is not decided.
+- **Funding when deposits leave.** Banks can borrow from the Bank of Japan (against what collateral, at what rate?), raise money from investors, or pay interest. This is the base of P40 and is not designed yet.
+- **A digital bank run** (P10). With no holding cap, what stops a run on one bank, and can the Bank of Japan lend as the last resort fast enough?
+- **Who pays for the second tier.** Today banks bear the cost of distributing banknotes and recover it through deposit income. Without that income, who pays for counters, ATMs and exchange?
 
 ## Sources to verify (before the paper)
 
@@ -256,7 +279,7 @@ P40. **Thesis.** In web3state, the mechanism that automatically gathers deposits
 
 各項目には、**[観察]**(実行で確認でき、エビデンスで裏付けられるもの)か、**[考察]**(実行から推し量ったもので、試してはいないもの)の印を付けています。
 
-**読み方:** A部は、今の社会で同じ1年を過ごした場合を、すべての仲介者を含めて示します。第0節は、そこから生まれるパラダイムシフトを分野ごとに挙げます(P1〜P40)。第1〜11節は、最初の版の手続き面の気づきです(項目1〜59)。A部と第0節は、最初の版では最も重要な点が漏れていたと、ユーザーから指摘を受けて追加しました。その点とは、**普通の人のお金の流れから銀行が外れる**ことです(漏れた原因は[`story-direction.md`](story-direction.md)の「見落としの原因」を参照)。
+**読み方:** A部は、今の社会で同じ1年を過ごした場合を、すべての仲介者を含めて示します。第0節は、そこから生まれるパラダイムシフトを分野ごとに挙げます(P1〜P43)。第1〜11節は、最初の版の手続き面の気づきです(項目1〜59)。A部と第0節は、最初の版では最も重要な点が漏れていたと、ユーザーから指摘を受けて追加しました。その点とは、**普通の人のお金の流れから銀行が外れる**ことです(漏れた原因は[`story-direction.md`](story-direction.md)の「見落としの原因」を参照)。
 
 ## A. 今の社会で同じ1年を過ごすと: 間に入るすべての仲介者
 
@@ -278,17 +301,17 @@ P40. **Thesis.** In web3state, the mechanism that automatically gathers deposits
 
 ## 0. パラダイムシフト
 
-### 0.1 お金の流れから銀行が外れる
+### 0.1 個々の支払いから銀行が外れる(入口には残る: 0.13を参照)
 
-P1. [観察] 1年間の送金99件(給与、保険料、家賃、買い物、返金、納税)のどれにも、銀行は関わりませんでした。給与の送金1回にかかったガスは48,511で、手数料は銀行ではなくチェーン(バリデーターや運営者)に払われました(`actions.jsonl` の `gasUsed`)。
+P1. [観察] 1年間の送金99件(給与、保険料、家賃、買い物、返金、納税)のどれにも、銀行は関わりませんでした。給与の送金1回にかかったガスは48,511で、手数料は銀行ではなくチェーン(バリデーターや運営者)に払われました(`actions.jsonl` の `gasUsed`)。*注記(2026-12-12): 実行では、2つの両替を発行(mint)として簡略化した。Aの最初の現金30万円と、勤務先Xの売上500万円である。二層構造では、どちらも銀行か免許を受けた両替業者を通る(0.13)。「銀行は関わらなかった」が当てはまるのは99件の支払いであり、チェーンへのお金の入口ではない。*
 P2. [考察] **手数料収入が、銀行からチェーンへ移ります。** 今、企業は給与や取引先への振込のたびに銀行へ手数料を払っています(他行宛てでは1件数百円のことが多い)。市区町村も、税の収納や指定金融機関の業務に対して銀行へ手数料を払っています。この手数料は引き上げが続き、指定金融機関から撤退する銀行も出ています。今回は、会社は給与を直接払い、公金口座は税を直接受け取りました。1件あたりのコストはチェーンの手数料になり、選ぶチェーンにもよりますが、今の低コストなチェーンなら1円程度かそれ以下です。
 P3. [考察] **手数料より大きいのは預金です。** 給与口座は、銀行にとって安くて安定した個人預金の基盤です。その預金で貸出をまかない、日本の銀行の主な収益は預金と貸出の利ざやです。給与が銀行ではなくウォレットに入れば、個人預金が銀行から出ていき、資金の調達が細り、銀行が生み出せる信用も縮みます。中央銀行デジタル通貨の議論でも同じ懸念があり、デジタルユーロではこの理由から保有上限が提案されています。
 P4. [考察] **お金の行き先は、中央銀行のバランスシートです。** デジタル円は日本銀行の負債です。人が預金をデジタル円に替えると、その銀行は日本銀行の当座預金から支払うので、銀行は顧客だけでなく資金も同じ額だけ失います。銀行はその資金を埋める必要があります。日本銀行から借りる、投資家から集める、利子を払って預金を取り戻す、のいずれかです。デジタル円には利子が付かないので、その利ざやは日本銀行の通貨発行益になり、銀行や民間の発行体ではなく国庫に入ります(国庫納付金)。*(最初の版は民間のステーブルコインを前提にしており、結果は裏付け資産次第だった。その問いはもう生じない。)*
 P5. [考察] **メインバンクの情報の独占が終わります。** 今は、給与を受け取る銀行がその人のお金の流れを見て、貸出(住宅ローン)や他の商品(カード、投資信託、保険)の販売に使っています。ここでは、アドレスを示された人なら誰でも収入が分かります(項目18、48)。どの貸し手でも競争に加われ、審査に公開データを使えます。
-P6. [考察] **本人確認が、銀行から国へ移ります。** 今は、口座開設時の本人確認とマネーロンダリング対策の費用を銀行が負っています。ここでは、本人確認は市区町村の `ResidentLink` です。銀行の管理コストは下がりますが、門番としての役割もなくなります。
-P7. [考察] **決済の収益が海外へ流れるおそれがあります。** チェーンの手数料は、チェーンを運営する者に入ります。海外で運営されていれば、国の決済インフラの収益が国外へ出ていきます。チェーンの選択は、技術だけでなく経済政策の問題になります([`architecture/blockchain.md`](../architecture/blockchain.md))。
+P6. [考察] **本人確認が、銀行から国へ移ります。** 今は、口座開設時の本人確認とマネーロンダリング対策の費用を銀行が負っています。ここでは、本人確認は市区町村の `ResidentLink` です。銀行の管理コストは下がりますが、門番としての役割もなくなります。それでも銀行が確かめるべきことは未決です(P43)。
+P7. [考察] **お金が法定通貨になると、チェーンの選択は通貨の問題になります。** チェーンを使う以上、手数料を払うのは前提で、今の銀行の手数料と比べればずっと安くなります(P2)。問題は、誰がチェーンのルールを決め、手数料がどう振る舞うかです。世界規模のチェーンを直接使うと、日本はルールを決められず、世界のどこかの混雑で手数料が跳ね上がりえます。国独自のL1なら両方を解決できますが、見張られるはずの国家が記録を握ることになります。そこで前提は、世界で共有する安全性の層の上に国のルールの層を置く構造とします。実装はEthereumのL2か、Polkadotのパラチェーンです([ADR 0034](../decisions/0034-layered-chain-premise.md))。*(2026-12-12に書き直した。最初の版は手数料の収入が「海外へ流れる」と書いており、前提に含まれる費用を大きく見せていた。)*
 P8. [考察] **給料日がなくなりえます。** 送金にほとんど費用がかからなければ、給与を毎日、あるいは連続的に払えます。月1回の給与は、銀行の一括振込の産物という面もあります。その時点の税額の表示(項目7)と組み合わせれば、支払いのたびに税を精算することもできます。
-P9. [考察] **銀行の決済まわりの産業が縮みます。** 全銀システム、給与計算の代行、ATMと現金の輸送、支店網、給与前払いサービス、銀行の雇用です。企業の経理での、入金と請求の照合作業(消込)も、チェーンで自動化されます。
+P9. [考察] **銀行の決済まわりの産業が縮みます。** 全銀システム、給与計算の代行、ATMと現金の輸送(ATMは交換の場所として残りうる、P42)、支店網、給与前払いサービス、銀行の雇用です。企業の経理での、入金と請求の照合作業(消込)も、チェーンで自動化されます。
 P10. [考察] **新しいリスク:** デジタル円は民間の発行体のようには破綻しないので、発行体のリスクも預金保険も、デジタル円については問題になりません。新しいリスクは**デジタルな取り付け騒ぎ**です。保有上限がないので、預金は一瞬でデジタル円に移せ、銀行への取り付けは今より速く起こりえます。銀行の貸出を通じて効く金融政策が弱まるおそれがあり、日本銀行はより直接に元のお金を供給する必要があります(P40)。
 P11. [考察] **今の世界での前触れ:** 日本では2023年4月から、資金移動業者の口座への給与の支払い(給与のデジタル払い)が認められ、2025年には円建てステーブルコインの発行が始まりました。日本銀行は2023年4月からCBDCのパイロット実験を行っています。web3stateは、民間の選択肢を飛ばして、中央銀行自身のデジタルなお金を標準にします。
 
@@ -380,6 +403,29 @@ P40. **命題。** web3stateでは、給与を通じて銀行に預金が自動�
 | カード会社、給与計算業者、税理士・社労士、信用情報機関、保証会社、収納代行 | 個人向けや公開データのサービスへの転換 | 中心の価値が縮む |
 | 公的部門の裏方の職員 | 仕事が争いへの対応とルールの維持へ移る | 収納と照合の仕事がなくなる |
 | チェーンを使えない人々(デジタルから取り残された人、一部の高齢者) | 今回の実行には含まれない | 二層の社会になるリスク。第3段階で確かめる |
+
+### 0.13 二層構造のデジタル円での銀行(2026-12-12)
+
+二層構造では、**銀行は個々の支払いからは外れますが、お金が出入りする入口には残ります。** この節は、P1〜P11、P25、P26、P40に散らばっていた内容をまとめたものです。
+
+P41. [考察] **銀行が失うもの:**
+- 送金1件ごとの手数料(P2)
+- 給与口座から集まる安い個人預金と、それに支えられた資金調達と貸出の力(P3、P4)
+- メインバンクとして顧客のお金の流れを見る立場(P5)
+- 銀行間の決済、支店の仕事の多く、給与振込や収納の業務(P9)
+
+P42. [考察] **銀行に残るもの・得るもの:**
+- **二層の間の入口:** 日本銀行からデジタル円を受け取り、返せるのは銀行だけで、当座預金と引き換えに行う。ウォレットの中のデジタル円は、直接にせよ、銀行から供給を受けた免許を受けた両替業者を通じてにせよ、すべて銀行を通ってきたもの
+- **現金の出し入れ:** 窓口やATMで現金とデジタル円を交換する。ATMは交換の場所として残りうる(P9を訂正)
+- **利子の付く預金:** デジタル円には利子が付かないので、利子が欲しい人は銀行に預け、銀行は金利で競う
+- **貸出:** 監督された信用創造が残りうる巨額の取引の領域を含む(P40)。審査には公開されたチェーンのデータを使える(P5)
+- **ウォレットとサービス**(P26): 銀行以外の提供者と競う
+
+P43. [考察] **未決の論点:**
+- **本人確認とマネーロンダリング対策。** 現実の二層構造のCBDCの設計では、これは仲介機関が担う。web3stateでは本人確認は`ResidentLink`で、お金の流れは公開されている(P6)。それでも銀行が確かめるべきこと(例: 大口の現金両替の出所)は決まっていない。
+- **預金が出ていったときの資金調達。** 銀行は、日本銀行から借りる(担保は何か、金利はいくらか)、投資家から集める、利子を払う、のいずれかをとれる。これはP40の土台だが、まだ設計していない。
+- **デジタルな取り付け騒ぎ**(P10)。保有上限がないとき、1つの銀行への取り付けを何が止めるのか。日本銀行は最後の貸し手として十分速く貸せるのか。
+- **二層目の費用を誰が払うか。** 今は、銀行が日本銀行券を配る費用を負い、預金の収益で回収している。その収益がなくなったとき、窓口、ATM、両替の費用は誰が払うのか。
 
 ## 確認すべき出典(論文の前に)
 

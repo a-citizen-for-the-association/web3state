@@ -11,6 +11,8 @@ See also: [ADR 0002](../decisions/0002-initial-stack-and-structure.md).
 | Polkadot Hub (EVM-compatible via PolkaVM / `pallet-revive`, testnet) | Secondary candidate, to validate cross-chain portability of the contracts | Not yet validated |
 | Polkadot Hub (mainnet) | Mainnet candidate | Deferred decision |
 
+**Premise for the paper ([ADR 0034](../decisions/0034-layered-chain-premise.md), 2026-12-12):** a globally shared security layer with a national rule layer on top. The two implementations compared are an **L2 on Ethereum** and a **Polkadot parachain**, both run by Japan. A national L1 is excluded. The rows above are the deployment targets for development; Polkadot Hub is where contracts can be tested on Polkadot, while a parachain is the candidate for the national layer.
+
 **Decision on which chain to use for mainnet is explicitly deferred** (see [`docs/PROJECT_STATUS.md`](../PROJECT_STATUS.md)). The goal for now is to keep the contract codebase chain-agnostic so that choice can be made later without a rewrite.
 
 ## How chain selection is meant to work
@@ -37,6 +39,8 @@ This assumption (same bytecode, no chain-specific Solidity) has **not yet been v
 ## 候補チェーン
 
 上記の英語版の表を参照してください。
+
+**論文の前提([ADR 0034](../decisions/0034-layered-chain-premise.md)、2026-12-12):** 世界で共有する安全性の層の上に、国のルールの層を置く。比べる2つの実装は、日本が運営する**EthereumのL2**と**Polkadotのパラチェーン**である。国独自のL1は除外する。上の表は開発のためのデプロイ先であり、Polkadot HubはPolkadot上でコントラクトを試す場所、パラチェーンは国の層の候補である。
 
 **メインネットでどのチェーンを使うかは意図的に保留しています**([`docs/PROJECT_STATUS.md`](../PROJECT_STATUS.md) 参照)。現段階の目標は、後からの書き換えなしにその選択ができるよう、コントラクトのコードベースをチェーンに依存しない形に保つことです。
 
