@@ -1,6 +1,6 @@
 # VIP / politician asset disclosure (要人の資産公開)
 
-**Status: 🟢 Spec drafted.** Screened with the on-chain value test and resolved through discussion with the user; see [`discussion-log.md`](discussion-log.md) for the reasoning and [ADR 0021](../../decisions/0021-vip-asset-disclosure.md) for the formal decision. No contract code written yet. Builds on the certified-address stablecoin ([ADR 0020](../../decisions/0020-certified-address-stablecoin.md)), which this discussion produced; its transfer rule is now [ADR 0031](../../decisions/0031-registered-address-transfer-rule.md). Updated for the cross-feature consistency review ([ADR 0032](../../decisions/0032-consistency-review-decisions.md)).
+**Status: 🟢 Spec drafted.** Screened with the on-chain value test and resolved through discussion with the user; see [`discussion-log.md`](discussion-log.md) for the reasoning and [ADR 0021](../../decisions/0021-vip-asset-disclosure.md) for the formal decision. No contract code written yet. Builds on the registered-address digital yen ([ADR 0020](../../decisions/0020-certified-address-stablecoin.md)), which this discussion produced; its transfer rule is now [ADR 0031](../../decisions/0031-registered-address-transfer-rule.md). Updated for the cross-feature consistency review ([ADR 0032](../../decisions/0032-consistency-review-decisions.md)).
 
 ## Summary
 
@@ -21,7 +21,7 @@ National and local legislators, heads of government (governors, mayors), ministe
 - Off-chain asset declarations are published online.
 
 **Offline:**
-- **Declarations:** off-chain assets, including ordinary deposits (excluded under today's law); any holdings of non-JPY tokens or foreign stablecoins (which also trigger enhanced monitoring, [ADR 0020](../../decisions/0020-certified-address-stablecoin.md)).
+- **Declarations:** off-chain assets, including ordinary deposits (excluded under today's law); any holdings of other money tokens (foreign or private stablecoins, bank deposit tokens) or other tokens (which also trigger enhanced monitoring, [ADR 0020](../../decisions/0020-certified-address-stablecoin.md), [ADR 0033](../../decisions/0033-digital-yen-two-tier-cbdc.md)).
 - **Thorough checking** of the declarations. Real estate and shares are now visible from the VIP's address ([ADRs 0029](../../decisions/0029-real-estate-registry-model.md), [0030](../../decisions/0030-securities-model.md)); apart from cash, nearly all assets are intended to be on-chain eventually, which shrinks what must be checked.
 - **Penalty:** an omitted declaration is punished severely, e.g. **permanent exclusion from politics**.
 - **Analysis applications** over the public chain data: balances, income and spending over time, and who the payees are.
@@ -43,7 +43,7 @@ National and local legislators, heads of government (governors, mayors), ministe
 
 # 要人の資産公開(日本語)
 
-**ステータス: 🟢 設計確定。** オンチェーン価値テストで選別し、ユーザーとの議論で解決した。理由は[`discussion-log.md`](discussion-log.md)、正式な決定は[ADR 0021](../../decisions/0021-vip-asset-disclosure.md)を参照。コントラクトコードはまだない。この議論から生まれた登録済みのアドレス制のステーブルコイン([ADR 0020](../../decisions/0020-certified-address-stablecoin.md))を土台とする。その送金ルールは今は[ADR 0031](../../decisions/0031-registered-address-transfer-rule.md)にある。機能間の整合性レビュー([ADR 0032](../../decisions/0032-consistency-review-decisions.md))に合わせて更新した。
+**ステータス: 🟢 設計確定。** オンチェーン価値テストで選別し、ユーザーとの議論で解決した。理由は[`discussion-log.md`](discussion-log.md)、正式な決定は[ADR 0021](../../decisions/0021-vip-asset-disclosure.md)を参照。コントラクトコードはまだない。この議論から生まれた登録済みのアドレス制のデジタル円([ADR 0020](../../decisions/0020-certified-address-stablecoin.md))を土台とする。その送金ルールは今は[ADR 0031](../../decisions/0031-registered-address-transfer-rule.md)にある。機能間の整合性レビュー([ADR 0032](../../decisions/0032-consistency-review-decisions.md))に合わせて更新した。
 
 ## 概要
 
@@ -64,7 +64,7 @@ National and local legislators, heads of government (governors, mayors), ministe
 - オフチェーンの資産の申告をオンラインで公表する。
 
 **オフライン:**
-- **申告:** オフチェーンの資産。普通預金(現行法では除外されている)を含む。円以外のトークンや外国のステーブルコインの保有(これらは監視強化の対象にもなる、[ADR 0020](../../decisions/0020-certified-address-stablecoin.md))。
+- **申告:** オフチェーンの資産。普通預金(現行法では除外されている)を含む。ほかのお金のトークン(外国や民間のステーブルコイン、銀行の預金トークン)やその他のトークンの保有(これらは監視強化の対象にもなる、[ADR 0020](../../decisions/0020-certified-address-stablecoin.md)、[ADR 0033](../../decisions/0033-digital-yen-two-tier-cbdc.md))。
 - 申告の**徹底した確認**。不動産と株式は今では要人のアドレスから見える([ADR 0029](../../decisions/0029-real-estate-registry-model.md)、[0030](../../decisions/0030-securities-model.md))。現金を除き、ほぼすべての資産はいずれオンチェーンにするつもりであり、確認すべき範囲は小さくなっていく。
 - **罰則:** 申告漏れには厳罰を科す。たとえば**政治の世界からの永久追放**。
 - 公開されたチェーンのデータに対する**分析アプリケーション**: 残高、収入、支出の推移と、支払先が誰か。

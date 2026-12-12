@@ -25,7 +25,7 @@
 - `EmployeeID` mint and burn ([ADR 0010](../../decisions/0010-employee-id-credential.md)), including the burn of every issued `EmployeeID` before an employer's dissolution (consistency review R3.5, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)); salaries ([ADR 0020](../../decisions/0020-certified-address-stablecoin.md)).
 - Benefits: `pay()` to the recipient's `ResidentLink` address with the shared social-security budget code.
 - Training fees: transfers from the trainee to the registered provider.
-- Hashes in the shared `AnchorRegistry`: the employer's statement of the reason for leaving, anchored by the employer itself from its registered address as kind `LeavingStatement`; Hello Work's decisions, anchored as kind `ApprovalDocument` ([ADR 0017](../../decisions/0017-executive-document-anchoring-v1.md); consistency review R4.2, [ADR 0032](../../decisions/0032-consistency-review-decisions.md); kind list in the [certified-stablecoin spec](../certified-stablecoin/README.md)).
+- Hashes in the shared `AnchorRegistry`: the employer's statement of the reason for leaving, anchored by the employer itself from its registered address as kind `LeavingStatement`; Hello Work's decisions, anchored as kind `ApprovalDocument` ([ADR 0017](../../decisions/0017-executive-document-anchoring-v1.md); consistency review R4.2, [ADR 0032](../../decisions/0032-consistency-review-decisions.md); kind list in the [digital-yen spec](../certified-stablecoin/README.md)).
 
 **Online:**
 - Monthly totals per kind of benefit (as in ADR 0025).
@@ -43,7 +43,7 @@
 3. **The reason for leaving** is a judgement: the employer anchors its own statement (kind `LeavingStatement`) and Hello Work anchors its decision (kind `ApprovalDocument`), each by hash (consistency review R4.2, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)); disputes are settled off-chain.
 4. **Benefits** use the shared social-security budget code (ADR 0025). The amount depends on wages before leaving, which are on-chain, so the person can recompute it.
 5. **Working while receiving** is checked with consent, during the receipt period only. For the job-seeker's benefit, any salary inflow or new `EmployeeID` is flagged. For the childcare-leave benefit, only employer pay above the legal limit during leave is flagged (Round 2 adjustment). The person still reports; the chain checks the report.
-6. **Training benefit:** fees must be paid in the JPY stablecoin to the registered provider's address; cash-paid fees are not eligible. Money flowing back from the provider to the trainee is flagged off-chain.
+6. **Training benefit:** fees must be paid in the digital yen to the registered provider's address; cash-paid fees are not eligible. Money flowing back from the provider to the trainee is flagged off-chain.
 
 ## Known limits
 
@@ -80,7 +80,7 @@
 - `EmployeeID`のmintとburn([ADR 0010](../../decisions/0010-employee-id-credential.md))。雇用主の解散の前に、発行済みのすべての`EmployeeID`をburnすることを含む(整合性レビューR3.5、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。給与([ADR 0020](../../decisions/0020-certified-address-stablecoin.md))。
 - 給付: 受給者の`ResidentLink`アドレスへの`pay()`。社会保障の共通予算コードを使う。
 - 受講料: 受講者から登録済みの提供者への送金。
-- 共有の`AnchorRegistry`のハッシュ: 雇用主による離職理由の申し立ては、雇用主自身が登録済みのアドレスから種類`LeavingStatement`でアンカーする。ハローワークの決定は種類`ApprovalDocument`でアンカーする([ADR 0017](../../decisions/0017-executive-document-anchoring-v1.md)。整合性レビューR4.2、[ADR 0032](../../decisions/0032-consistency-review-decisions.md)。種類の一覧は[認定ステーブルコインの仕様](../certified-stablecoin/README.md))。
+- 共有の`AnchorRegistry`のハッシュ: 雇用主による離職理由の申し立ては、雇用主自身が登録済みのアドレスから種類`LeavingStatement`でアンカーする。ハローワークの決定は種類`ApprovalDocument`でアンカーする([ADR 0017](../../decisions/0017-executive-document-anchoring-v1.md)。整合性レビューR4.2、[ADR 0032](../../decisions/0032-consistency-review-decisions.md)。種類の一覧は[デジタル円の仕様](../certified-stablecoin/README.md))。
 
 **オンライン:**
 - 給付の種類ごとの毎月の合計(ADR 0025と同じ)。
@@ -98,7 +98,7 @@
 3. **離職理由**は判断の問題である。雇用主は自らの申し立てを(種類`LeavingStatement`)、ハローワークはその決定を(種類`ApprovalDocument`)、それぞれハッシュでアンカリングする(整合性レビューR4.2、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。争いはオフチェーンで解決する。
 4. **給付**は社会保障の共通予算コード(ADR 0025)を使う。金額は離職前の給与で決まり、それはオンチェーンにあるので、本人が再計算できる。
 5. **受給中の就労**は、同意に基づき、受給期間中に限って確認する。基本手当では、給与の入金や新しい`EmployeeID`をすべて検知する。育児休業給付では、休業中に法律の上限を超える雇用主からの給与だけを検知する(Round 2の調整)。本人は引き続き申告し、チェーンがその申告を確かめる。
-6. **教育訓練給付:** 受講料は円建てステーブルコインで登録済みの提供者のアドレスに支払わなければならず、現金で支払った受講料は対象外とする。提供者から受講者に戻るお金はオフチェーンで検知する。
+6. **教育訓練給付:** 受講料はデジタル円で登録済みの提供者のアドレスに支払わなければならず、現金で支払った受講料は対象外とする。提供者から受講者に戻るお金はオフチェーンで検知する。
 
 ## 既知の限界
 

@@ -19,7 +19,7 @@ Shares and member interests of every corporation are **tokens in one `ShareToken
 - Order matching, short selling and margin trading inside exchanges and firms (off-chain; only the settled result is on-chain).
 - Market surveillance (off-chain, by the regulator, using the public record).
 - Voting at shareholders' meetings (backlog).
-- Dividends need no new design: they are stablecoin payments to holders' addresses.
+- Dividends need no new design: they are digital-yen payments to holders' addresses.
 
 ## On-chain / Online / Offline breakdown
 
@@ -28,8 +28,8 @@ Shares and member interests of every corporation are **tokens in one `ShareToken
 **On-chain:**
 - **New: `ShareToken`** (ERC-1155-style; renamed from `ShareRegistry`, consistency review R4.3, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)), one contract run by the Legal Affairs Bureau.
 - **New: `ClearingContract`**, run by the clearing house, for the daily net settlement of listed shares *(spec-time adjustment)*.
-- Registration kinds in `OfficialContractRegistry` (defined in the [canonical registry section](../certified-stablecoin/README.md) of the stablecoin spec): **`ForeignInvestor`** (registered by the FSA; for shares only, consistency review R2.3), and **`FinancialVehicle`** (registered by the FSA) for the `ClearingContract` and for trusts, partnerships and funds (consistency review R1.3; both [ADR 0032](../../decisions/0032-consistency-review-decisions.md)).
-- Existing: `AnchorRegistry` with new kinds `TradeReport` and `CorporateResolution` ([ADR 0028](../../decisions/0028-personal-data-model.md)); corporate records with a new beneficial-owner field ([ADR 0005](../../decisions/0005-corporate-registration-model.md)); the JPY stablecoin.
+- Registration kinds in `OfficialContractRegistry` (defined in the [canonical registry section](../certified-stablecoin/README.md) of the digital-yen spec): **`ForeignInvestor`** (registered by the FSA; for shares only, consistency review R2.3), and **`FinancialVehicle`** (registered by the FSA) for the `ClearingContract` and for trusts, partnerships and funds (consistency review R1.3; both [ADR 0032](../../decisions/0032-consistency-review-decisions.md)).
+- Existing: `AnchorRegistry` with new kinds `TradeReport` and `CorporateResolution` ([ADR 0028](../../decisions/0028-personal-data-model.md)); corporate records with a new beneficial-owner field ([ADR 0005](../../decisions/0005-corporate-registration-model.md)); the digital yen.
 
 **Online:**
 - Applications that follow holdings through the layers: who controls a corporation, foreign-held share of voting rights, a VIP's holdings.
@@ -53,12 +53,12 @@ Shares and member interests of every corporation are **tokens in one `ShareToken
 ### Eligible holders
 
 - `ResidentLink` holders, registered corporations, public bodies, and Japanese nationals abroad (`NationalAbroad`, registered by 外務省; consistency review R2.2, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)).
-- **`ForeignInvestor`:** registered by the Financial Services Agency after an off-chain identity check, either directly or through a licensed foreign custodian that registers **each final holder** (no omnibus accounts). **Kept for shares only:** it can hold shares and the stablecoin needed to pay for them; cannot own land. Other foreign parties get no registration kind; **payments to them above the cap** on sending to unregistered addresses ([ADR 0031](../../decisions/0031-registered-address-transfer-rule.md)) go through licensed exchangers or banks (consistency review R2.3, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)).
+- **`ForeignInvestor`:** registered by the Financial Services Agency after an off-chain identity check, either directly or through a licensed foreign custodian that registers **each final holder** (no omnibus accounts). **Kept for shares only:** it can hold shares and the digital yen needed to pay for them; cannot own land. Other foreign parties get no registration kind; **payments to them above the cap** on sending to unregistered addresses ([ADR 0031](../../decisions/0031-registered-address-transfer-rule.md)) go through licensed exchangers or banks (consistency review R2.3, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)).
 - **Trusts, partnerships and funds:** only at a contract address registered by the FSA as a `FinancialVehicle` (consistency review R1.3), and **their own participants are recorded in `ShareToken` as units** in the same way, so the chain of ownership never stops at a vehicle.
 
 ### Listed shares: off-chain exchange, on-chain record
 
-1. **Authority:** the investor gives their broker authority to move their listed shares (an operator approval in `ShareToken`) and the stablecoin needed to pay (an allowance). Every movement the broker makes is public. Both lapse when the investor's registration ends or the address is suspended (consistency review R3.2).
+1. **Authority:** the investor gives their broker authority to move their listed shares (an operator approval in `ShareToken`) and the digital yen needed to pay (an allowance). Every movement the broker makes is public. Both lapse when the investor's registration ends or the address is suspended (consistency review R3.2).
 2. **Trading:** exchanges match orders off-chain as today. Short selling and margin trading stay inside the off-chain market.
 3. **Daily anchors:** after the close, **each exchange** anchors one Merkle root of its executions, and **each broker** one root of its executions with the client address for each, in `AnchorRegistry` under kind `TradeReport`. A missing day is visible on-chain and is a violation in itself.
 4. **Daily net settlement:** net sellers' shares and net buyers' money go into the **clearing house's `ClearingContract`** (registered by the FSA as a `FinancialVehicle`, consistency review R1.3), which then delivers shares to net buyers' addresses and money to net sellers' addresses *(adjustment: settlement through one clearing contract, so brokers need not pair clients with each other)*. Only net results move; positions opened and closed within the day never reach the chain. **Each delivery fails on its own and is retried**, so one failing delivery does not fail the batch (consistency review R3.8, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)).
@@ -73,7 +73,7 @@ Unlisted shares: dealings are bilateral and off-chain; the holder transfers the 
 
 ### Borrowed-name shares
 
-The chain cannot see that a holder holds for someone else. Handled by **off-chain investigation and severe penalties**, helped by the stablecoin flows that show who actually paid for the shares.
+The chain cannot see that a holder holds for someone else. Handled by **off-chain investigation and severe penalties**, helped by the digital yen flows that show who actually paid for the shares.
 
 ### VIPs
 
@@ -117,7 +117,7 @@ A VIP's shares, and the corporations they control through shares, are visible fr
 - 取引所と証券会社の中での注文の約定、空売り、信用取引(オフチェーン。決済された結果だけがオンチェーン)。
 - 市場の監視(規制当局がオフチェーンで、公開の記録を使って行う)。
 - 株主総会の議決権行使(バックログ)。
-- 配当は新しい設計を要しない: 保有者のアドレスへのステーブルコインの支払い。
+- 配当は新しい設計を要しない: 保有者のアドレスへのデジタル円の支払い。
 
 ## オンチェーン/オンライン/オフラインの内訳
 
@@ -126,8 +126,8 @@ A VIP's shares, and the corporations they control through shares, are visible fr
 **オンチェーン:**
 - **新規: `ShareToken`**(ERC-1155型。`ShareRegistry`から改名。整合性レビューR4.3、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。法務局が運用するコントラクトを1つ。
 - **新規: `ClearingContract`。** 清算機関が運用し、上場株式の毎日の差し引き決済に使う(*仕様作成時の調整*)。
-- `OfficialContractRegistry`の登録の種類(ステーブルコインの仕様の[正本となるレジストリの節](../certified-stablecoin/README.md)で定める): **`ForeignInvestor`**(金融庁が登録。株式のためだけ。整合性レビューR2.3)。`ClearingContract`と信託、組合、ファンドのための**`FinancialVehicle`**(金融庁が登録。整合性レビューR1.3。どちらも[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。
-- 既存: `AnchorRegistry`に新しい種類`TradeReport`と`CorporateResolution`([ADR 0028](../../decisions/0028-personal-data-model.md))。法人の記録に実質的支配者の新しいフィールド([ADR 0005](../../decisions/0005-corporate-registration-model.md))。円建てステーブルコイン。
+- `OfficialContractRegistry`の登録の種類(デジタル円の仕様の[正本となるレジストリの節](../certified-stablecoin/README.md)で定める): **`ForeignInvestor`**(金融庁が登録。株式のためだけ。整合性レビューR2.3)。`ClearingContract`と信託、組合、ファンドのための**`FinancialVehicle`**(金融庁が登録。整合性レビューR1.3。どちらも[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。
+- 既存: `AnchorRegistry`に新しい種類`TradeReport`と`CorporateResolution`([ADR 0028](../../decisions/0028-personal-data-model.md))。法人の記録に実質的支配者の新しいフィールド([ADR 0005](../../decisions/0005-corporate-registration-model.md))。デジタル円。
 
 **オンライン:**
 - 保有を層ごとにたどるアプリケーション: 誰が法人を支配しているか、議決権のうち外国人が持つ割合、要人の保有。
@@ -151,12 +151,12 @@ A VIP's shares, and the corporations they control through shares, are visible fr
 ### 保有資格のある者
 
 - `ResidentLink`の保有者、登録された法人、公的機関、海外に住む日本国籍の人(`NationalAbroad`。外務省が登録。整合性レビューR2.2、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。
-- **`ForeignInvestor`:** 金融庁がオフチェーンの本人確認の後に登録する。直接、または**最終的な保有者を1人ずつ**登録する認可を受けた海外のカストディアンを通じて(オムニバス口座は不可)。**株式のためだけに残す:** 株式と、その代金の支払いに必要なステーブルコインを持てる。土地は所有できない。それ以外の外国の相手には登録の種類を設けない。未登録のアドレスへの送金の上限([ADR 0031](../../decisions/0031-registered-address-transfer-rule.md))を**超える支払い**は、免許を受けた両替業者や銀行を通す(整合性レビューR2.3、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。
+- **`ForeignInvestor`:** 金融庁がオフチェーンの本人確認の後に登録する。直接、または**最終的な保有者を1人ずつ**登録する認可を受けた海外のカストディアンを通じて(オムニバス口座は不可)。**株式のためだけに残す:** 株式と、その代金の支払いに必要なデジタル円を持てる。土地は所有できない。それ以外の外国の相手には登録の種類を設けない。未登録のアドレスへの送金の上限([ADR 0031](../../decisions/0031-registered-address-transfer-rule.md))を**超える支払い**は、免許を受けた両替業者や銀行を通す(整合性レビューR2.3、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。
 - **信託、組合、ファンド:** 金融庁が`FinancialVehicle`として登録したコントラクトのアドレスでのみ持てる(整合性レビューR1.3)。**その参加者も`ShareToken`に持分として同じ方法で記録する。** 所有のつながりが器で止まることはない。
 
 ### 上場株式: オフチェーンの取引所、オンチェーンの記録
 
-1. **権限:** 投資家は、自分の上場株式を動かす権限(`ShareToken`でのオペレーターの承認)と、代金の支払いに必要なステーブルコインの権限(allowance)を証券会社に与える。証券会社による移動はすべて公開される。投資家の登録が外れるかアドレスが停止されたら、どちらも失効する(整合性レビューR3.2)。
+1. **権限:** 投資家は、自分の上場株式を動かす権限(`ShareToken`でのオペレーターの承認)と、代金の支払いに必要なデジタル円の権限(allowance)を証券会社に与える。証券会社による移動はすべて公開される。投資家の登録が外れるかアドレスが停止されたら、どちらも失効する(整合性レビューR3.2)。
 2. **取引:** 取引所は今と同じくオフチェーンで約定させる。空売りと信用取引はオフチェーンの市場の中にとどまる。
 3. **毎日のアンカー:** 取引終了後、**各取引所**は約定のマークルルートを1つ、**各証券会社**は顧客ごとのアドレスを含む約定のルートを1つ、`AnchorRegistry`に種類`TradeReport`でアンカリングする。1日分の欠落はオンチェーンでわかり、それ自体が違反である。
 4. **毎日の差し引き決済:** 差し引きで売った人の株式と、差し引きで買った人の代金を、**清算機関の`ClearingContract`**(金融庁が`FinancialVehicle`として登録。整合性レビューR1.3)に入れ、そこから株式を買った人のアドレスへ、代金を売った人のアドレスへ渡す(*調整: 1つの清算コントラクトを通すので、証券会社が顧客どうしを組み合わせる必要がない*)。動くのは差し引きの結果だけで、1日の中で売り買いした分はチェーンに載らない。**受け渡しは1件ずつ失敗し、再試行する。** 1件の失敗で全体の決済が失敗することはない(整合性レビューR3.8、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。
@@ -171,7 +171,7 @@ A VIP's shares, and the corporations they control through shares, are visible fr
 
 ### 名義株
 
-ある保有者が他人のために持っていることは、チェーンからは見えない。**オフチェーンの捜査と重い罰則**で扱い、誰が実際に株式の代金を払ったかを示すステーブルコインの流れが助けになる。
+ある保有者が他人のために持っていることは、チェーンからは見えない。**オフチェーンの捜査と重い罰則**で扱い、誰が実際に株式の代金を払ったかを示すデジタル円の流れが助けになる。
 
 ### 要人
 

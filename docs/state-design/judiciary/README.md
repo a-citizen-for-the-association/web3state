@@ -8,7 +8,7 @@ The judiciary's core (procedure, deliberation, judging) stays off-chain. Three p
 
 1. **Evidence inventory:** police and prosecutors register each seized item at seizure, append-only, so later alteration and undisclosed evidence become checkable.
 2. **Case records:** courts register each record with its retention class and must register its disposal, so improper destruction (as found in 2022) becomes visible. Judgments are records of this kind, which absorbs the Judicial Infrastructure item "judgment publication".
-3. **Judgment enforcement:** a debtor's on-chain assets are made identifiable to the court and creditor. Seizure itself stays off-chain, and there is no court role in the stablecoin.
+3. **Judgment enforcement:** a debtor's on-chain assets are made identifiable to the court and creditor. Seizure itself stays off-chain, and there is no court role in the digital yen.
 
 ## Scope
 
@@ -28,7 +28,7 @@ The judiciary's core (procedure, deliberation, judging) stays off-chain. Three p
 (See [`docs/operations/README.md`](../../operations/README.md) for the convention.)
 
 **On-chain:**
-- Evidence anchors of kind `Evidence` in the shared, event-only `AnchorRegistry` ([personal data](../personal-data/README.md); kind list in the [certified-stablecoin spec](../certified-stablecoin/README.md)), made by each investigating body (each prefectural police headquarters, each public prosecutors office) from its registered controlling multisig (consistency review R1.4, R4.1, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)).
+- Evidence anchors of kind `Evidence` in the shared, event-only `AnchorRegistry` ([personal data](../personal-data/README.md); kind list in the [digital-yen spec](../certified-stablecoin/README.md)), made by each investigating body (each prefectural police headquarters, each public prosecutors office) from its registered controlling multisig (consistency review R1.4, R4.1, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)).
 - One `CaseRecordRegistry` per court (unchanged).
 - Enforcement: nothing new. It traces payment flows that are already public.
 
@@ -73,7 +73,7 @@ Unchanged: it stays a separate contract because it needs stored state (it must r
 3. The debtor's balance, income (on-chain payroll) and outgoing transfers are traced on-chain. Moving assets to another address leaves a public trail.
 4. Seizure is ordered and carried out off-chain. For example, the employer is ordered to pay part of the salary to the creditor, which the employer does as an ordinary transfer.
 
-**Rejected alternative:** a court-issued on-chain seizure order that the stablecoin itself executes. It would give the court power over every wallet and change the payment rail ([ADR 0004](../../decisions/0004-taxation-payment-rail.md)).
+**Rejected alternative:** a court-issued on-chain seizure order that the digital yen itself executes. It would give the court power over every wallet and change the payment rail ([ADR 0004](../../decisions/0004-taxation-payment-rail.md)).
 
 **Known limit:** assets held off-chain (cash, real estate), or moved through channels that break the trail, are not reached.
 
@@ -89,7 +89,7 @@ Unchanged: it stays a separate contract because it needs stored state (it must r
 
 1. **証拠目録:** 警察と検察は、押収した各証拠を押収の時点で追記専用で登録する。後からの改ざんと開示されていない証拠を確認できるようになる。
 2. **事件記録:** 裁判所は各記録を保存区分とともに登録し、廃棄も登録しなければならない。2022年に判明したような不当な破棄が見えるようになる。判決はこの種の記録であり、司法インフラの項目「判決等の公開」をここに吸収する。
-3. **判決の執行:** 債務者のオンチェーン資産を、裁判所と債権者が特定できるようにする。差押えそのものはオフチェーンで行い、ステーブルコインに裁判所の権限は持たせない。
+3. **判決の執行:** 債務者のオンチェーン資産を、裁判所と債権者が特定できるようにする。差押えそのものはオフチェーンで行い、デジタル円に裁判所の権限は持たせない。
 
 ## スコープ
 
@@ -109,7 +109,7 @@ Unchanged: it stays a separate contract because it needs stored state (it must r
 (区分の考え方は[`docs/operations/README.md`](../../operations/README.md)を参照。)
 
 **オンチェーン:**
-- 共有の、イベントだけの`AnchorRegistry`([個人情報](../personal-data/README.md)。種類の一覧は[認定ステーブルコインの仕様](../certified-stablecoin/README.md))に、種類`Evidence`で記録する証拠のアンカー。各捜査機関(各都道府県警察本部、各検察庁)が登録済みの管理用マルチシグからアンカーする(整合性レビューR1.4、R4.1、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。
+- 共有の、イベントだけの`AnchorRegistry`([個人情報](../personal-data/README.md)。種類の一覧は[デジタル円の仕様](../certified-stablecoin/README.md))に、種類`Evidence`で記録する証拠のアンカー。各捜査機関(各都道府県警察本部、各検察庁)が登録済みの管理用マルチシグからアンカーする(整合性レビューR1.4、R4.1、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。
 - 裁判所ごとに1つの`CaseRecordRegistry`(変更なし)。
 - 執行: 新しいものはない。すでに公開されている支払いの流れをたどる。
 
@@ -154,6 +154,6 @@ Unchanged: it stays a separate contract because it needs stored state (it must r
 3. 債務者の残高、収入(オンチェーンの給与)、送金先をオンチェーンでたどる。資産を別のアドレスに移しても公開の痕跡が残る。
 4. 差押えはオフチェーンで命じられ、実行される。たとえば、雇用主が給与の一部を債権者に支払うよう命じられ、通常の送金として支払う。
 
-**採用しなかった案:** 裁判所が発するオンチェーンの差押え命令を、ステーブルコイン自体が実行する案。裁判所にすべてのウォレットに対する権限を与え、決済レール([ADR 0004](../../decisions/0004-taxation-payment-rail.md))を変えることになる。
+**採用しなかった案:** 裁判所が発するオンチェーンの差押え命令を、デジタル円自体が実行する案。裁判所にすべてのウォレットに対する権限を与え、決済レール([ADR 0004](../../decisions/0004-taxation-payment-rail.md))を変えることになる。
 
 **既知の限界:** オフチェーンで保有する資産(現金、不動産)や、痕跡を断つ経路で移された資産には届かない。

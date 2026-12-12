@@ -1,8 +1,8 @@
 """Story 01: the tax office and the city, working only from public chain data.
 
 Inputs it is allowed to use:
-  - the public chain (JSON-RPC logs of the registry and the stablecoin),
-  - the published addresses of the registry, the stablecoin and the tax treasuries
+  - the public chain (JSON-RPC logs of the registry and the digital yen),
+  - the published addresses of the registry, the digital yen and the tax treasuries
     (deployment.json "contracts"; in the design these come from the well-known URIs),
   - the resident's own off-chain statement (claim_residentA.json), under decision (a):
     receipts from registered corporations are presumed income; the resident explains exceptions.

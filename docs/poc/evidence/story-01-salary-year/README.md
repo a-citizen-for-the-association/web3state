@@ -11,7 +11,7 @@
 | Social insurance | Each month A pays the whole premium from A's own address: Employees' Pension 54,900 and health insurance 29,730 (pension spec, Issue 3(a)) |
 | A's spending | Rent 80,000 to individual landlord B on the 27th; shopping 25,000 at Y Supermarket on the 5th/12th/19th/26th |
 | One irregular event | 2027-07-13: Y refunds 5,000 for a returned item |
-| Before the year | A exchanges 300,000 cash for the stablecoin (mint); employer X's customer receipts are simplified as one mint of 5,000,000 |
+| Before the year | A exchanges 300,000 cash for the digital yen (mint); employer X's customer receipts are simplified as one mint of 5,000,000 |
 | Tax computation | After the year, from public chain data only, under decision (a): receipts from registered corporations are presumed income; the resident explains exceptions |
 | Payment | 2028-01-15: A pays income tax and resident tax to the two tax `PublicTreasury` addresses |
 | Comparison | The same year in today's Japan (300,000 salary, the employee's half of premiums deducted, withholding, year-end adjustment, resident tax deducted a year later) is computed with the same rules |
@@ -56,7 +56,7 @@ Both taxes were paid on 2028-01-15 and matched on chain (`payment_check.json`). 
 | 社会保険 | Aが毎月、保険料の全額を自分のアドレスから払う: 厚生年金54,900円、健康保険29,730円(年金の仕様、論点3(a)) |
 | Aの支出 | 毎月27日に個人の大家Bへ家賃8万円。毎月5日・12日・19日・26日にYスーパーで2.5万円の買い物 |
 | 例外的な出来事 | 2027-07-13: 返品により、YがAに5,000円を返金 |
-| 年の始まる前 | Aが手持ちの現金30万円をステーブルコインに交換(発行)。勤務先Xの売上は、500万円の発行1回で簡略化 |
+| 年の始まる前 | Aが手持ちの現金30万円をデジタル円に交換(発行)。勤務先Xの売上は、500万円の発行1回で簡略化 |
 | 税額計算 | 年が明けてから、公開されたチェーンのデータだけで計算。決定(a)に従い、登録法人からの入金は所得と推定し、例外は本人が説明する |
 | 納税 | 2028-01-15: Aが所得税と住民税を、2つの税の `PublicTreasury` のアドレスへ払う |
 | 比較 | 今の日本で同じ1年を過ごした場合(給与30万円、保険料の本人負担分の天引き、源泉徴収、年末調整、1年遅れの住民税の天引き)を、同じルールで計算 |

@@ -7,8 +7,8 @@ import {IOfficialContractRegistry} from "../interfaces/IOfficialContractRegistry
 import {IPoliticalFund} from "../interfaces/IPoliticalFund.sol";
 
 /// @title PublicTreasury
-/// @notice One per public body per account (provisional implementation). Receives any
-///         stablecoin; pays only registered addresses, with a free budget code and a tag.
+/// @notice One per public body per account (provisional implementation). Receives the
+///         digital yen; pays only registered addresses, with a free budget code and a tag.
 ///         Failed payments in a batch stay owed and can be retried; party grants go through
 ///         `grant()` so they are accounted income of the PoliticalFund.
 /// @dev Spec: docs/state-design/treasury/README.md; ADRs 0019, 0031, 0032 (R1.6, R2.1, R3.8, R5.7).

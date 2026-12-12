@@ -10,7 +10,7 @@ Ground rule: the fact that an address can become known is mentioned briefly, **n
 
 ## Story outline (the user's questions)
 
-1. **An ordinary company employee receives salary in the stablecoin.** Next, **the tax office computes the tax due from that data**. Then **the employee pays the tax.** Personal data stays private, but the flow of salary receipts and the tax paid on it are public on-chain. Compared with today, what additional good mechanisms can be built, and what bad points arise?
+1. **An ordinary company employee receives salary in the stablecoin.** *(The money is the digital yen, a Bank of Japan CBDC in two tiers, [ADR 0033](../decisions/0033-digital-yen-two-tier-cbdc.md); the user's original wording is kept.)* Next, **the tax office computes the tax due from that data**. Then **the employee pays the tax.** Personal data stays private, but the flow of salary receipts and the tax paid on it are public on-chain. Compared with today, what additional good mechanisms can be built, and what bad points arise?
 2. **An ordinary person goes shopping.** Instead of handing all personal data to companies as today, a new service shares only partial information both ways using NFTs and similar means. What changes compared with today's mechanisms?
 3. **Other people:** what if the person is not a company employee but a **public servant**? A **politician** or another special occupation? The **poor**? The **wealthy**?
 4. **Other countries:** if other countries had the same mechanism, what would happen **at the national level**? At the **people's level**, what new businesses and forms of mutual cooperation become possible?
@@ -52,7 +52,7 @@ Added 2026-12-05, after the step-1 findings missed the most important shift (ban
 
 ## ストーリーの骨子(ユーザーの問い)
 
-1. **普通に働く会社員が、給与所得をステーブルコインで受け取る。** 次に、**そのデータをもとに税務署が納税額を計算する。** 次に、**会社員が納税する。** 個人情報は公開しないが、給与所得の受け取りの流れと、それに対する納税額はチェーン上で公開される。今と比べて、追加でどのような良い仕組みが作れるのか、またはどのようなダメな点が生じるのか。
+1. **普通に働く会社員が、給与所得をステーブルコインで受け取る。** *(お金はデジタル円、つまり日本銀行が発行し二層構造で流通させるCBDCである。[ADR 0033](../decisions/0033-digital-yen-two-tier-cbdc.md)。ユーザーの元の言葉を残す。)* 次に、**そのデータをもとに税務署が納税額を計算する。** 次に、**会社員が納税する。** 個人情報は公開しないが、給与所得の受け取りの流れと、それに対する納税額はチェーン上で公開される。今と比べて、追加でどのような良い仕組みが作れるのか、またはどのようなダメな点が生じるのか。
 2. **一般人が買い物をする。** 今のように企業に全ての個人情報を渡すのではなく、NFTなどを使って部分的に相互に情報を共有する新しいサービスが考案されたとして、今の世界の仕組みと何が変わるのか。
 3. **ほかの人々:** 会社員ではなく**公務員**だったらどうか。**政治家**のような特殊な職業ならどうか。**貧困層**は。**富裕層**は。
 4. **ほかの国:** 世界のほかの国にも同じ仕組みがあったら、**国家レベル**ではどのようなことが起こるか。**民衆レベル**では、どのような新しいビジネスや相互協力ができるのか。

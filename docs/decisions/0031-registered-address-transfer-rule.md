@@ -1,7 +1,7 @@
 # 0031. Transfer rule for registered addresses: one address per resident and corporation; a cumulative cap on sending to unregistered addresses; zero for VIPs; check the rest afterwards
 
 **Date:** 2026-11-21
-**Status:** Accepted (provisional: to be revisited if the proofs of concept show problems). Supersedes the transfer rule of [ADR 0020](0020-certified-address-stablecoin.md) ("transfers revert unless both sender and recipient are certified").
+**Status:** Accepted (provisional: to be revisited if the proofs of concept show problems). Supersedes the transfer rule of [ADR 0020](0020-certified-address-stablecoin.md) ("transfers revert unless both sender and recipient are certified"). **The money is redefined by [ADR 0033](0033-digital-yen-two-tier-cbdc.md):** the digital yen (a Bank of Japan retail CBDC in two tiers), not a private stablecoin; "stablecoin" here reads as the digital yen.
 
 ## Context
 
@@ -39,7 +39,7 @@ Point 2 cannot hold without point 3: anyone can create addresses for free, so if
 # 0031. 登録済みアドレスの送金ルール: 住民と法人はアドレス1つ。未登録アドレスへの送金は合計額で上限。要人は0。それ以外は後から確認する(日本語)
 
 **日付:** 2026-11-21
-**ステータス:** Accepted(暫定: 実証実験で問題が出たら再考する)。[ADR 0020](0020-certified-address-stablecoin.md)の送金ルール(「送り手と受け手の両方が認定されていなければrevertする」)を上書きする。
+**ステータス:** Accepted(暫定: 実証実験で問題が出たら再考する)。[ADR 0020](0020-certified-address-stablecoin.md)の送金ルール(「送り手と受け手の両方が認定されていなければrevertする」)を上書きする。 **お金は[ADR 0033](0033-digital-yen-two-tier-cbdc.md)で定義し直した:** 民間のステーブルコインではなく、デジタル円(日本銀行が発行し二層構造で流通させるリテールCBDC)。ここでの「ステーブルコイン」はデジタル円と読み替える。
 
 ## 背景
 

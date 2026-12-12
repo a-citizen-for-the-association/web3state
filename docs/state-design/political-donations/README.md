@@ -23,7 +23,7 @@ Every political organization (party, political fund-raising body, legislator's f
 (See [`docs/operations/README.md`](../../operations/README.md) for the convention.)
 
 **On-chain:**
-- `OfficialContractRegistry`, defined in its [canonical section](../certified-stablecoin/README.md#officialcontractregistry-canonical-definition): this design uses its list of genuine official contracts (`ResidentLink`, corporate-registration and `PublicTreasury` contracts), the accepted stablecoin(s) and the legal cap parameters.
+- `OfficialContractRegistry`, defined in its [canonical section](../certified-stablecoin/README.md#officialcontractregistry-canonical-definition): this design uses its list of genuine official contracts (`ResidentLink`, corporate-registration and `PublicTreasury` contracts), the accepted money token (the digital yen) and the legal cap parameters.
 - `PoliticalOrgRegistration` NFTs: organization name, type, representative/treasurer names, affiliated legislator name (for fund-management bodies). Public, per ADR 0012's open-information principle for VIPs.
 - `PoliticalFund` contracts: every contribution (donor address, which identity contract, category, amount, year) and every expenditure.
 
@@ -40,8 +40,8 @@ Every political organization (party, political fund-raising body, legislator's f
 
 ### `OfficialContractRegistry` (one, operated by 総務省)
 
-- Defined once in the [canonical registry section](../certified-stablecoin/README.md#officialcontractregistry-canonical-definition) of the stablecoin spec (consistency review R1.2, ([ADR 0032](../../decisions/0032-consistency-review-decisions.md))). This design uses lookup A, `kindOf(contract)`, to recognise the identity contracts (`ResidentLink`, `CorporateRegistration`) and `PublicTreasury` contracts. Entries are added and removed only by 総務省's controlling address, and every change emits an event.
-- Also holds the list of accepted stablecoin(s) and the cap parameters (per donor type × recipient type × category), since these are legal parameters that change by law, not per organization.
+- Defined once in the [canonical registry section](../certified-stablecoin/README.md#officialcontractregistry-canonical-definition) of the digital-yen spec (consistency review R1.2, ([ADR 0032](../../decisions/0032-consistency-review-decisions.md))). This design uses lookup A, `kindOf(contract)`, to recognise the identity contracts (`ResidentLink`, `CorporateRegistration`) and `PublicTreasury` contracts. Entries are added and removed only by 総務省's controlling address, and every change emits an event.
+- Also holds the accepted money token (the digital yen) and the cap parameters (per donor type × recipient type × category), since these are legal parameters that change by law, not per organization.
 - It is the trust anchor for **automated** contract-to-contract checks. The root of trust is still off-chain (ADR 0003): 総務省 only mirrors attestations that already exist.
 - Reusable by later features that need the same automated check.
 
@@ -60,7 +60,7 @@ Every political organization (party, political fund-raising body, legislator's f
   2. `identityContract.balanceOf(msg.sender) > 0`. For `ResidentLink` the donor is a resident; for `CorporateRegistration` the donor is the corporation's own address, which holds its registration NFT.
   3. If the donor is a corporation, this organization's type must be `Party`.
   4. The donor's running total to **this** organization, for this year and category, plus `amount`, must not exceed the cap.
-  5. `transferFrom` the accepted stablecoin, increase `accountedBalance`, and emit `Contribution(donor, identityContract, category, amount, year)`.
+  5. `transferFrom` the digital yen, increase `accountedBalance`, and emit `Contribution(donor, identityContract, category, amount, year)`.
   - **`PublicGrant`** (e.g. party grants): callable only when `registry.kindOf(msg.sender) == PublicTreasury` (via `PublicTreasury.grant()`), in place of steps 1–4; no cap applies (consistency review R2.1, ([ADR 0032](../../decisions/0032-consistency-review-decisions.md))).
 - **Categories:** `Donation`, `PartyTicket`, `MembershipFee`, `Other`, `PublicGrant`. Every inflow uses the same entry point whatever it is called (Issue 5). Caps are set per category, except `PublicGrant`.
 - **Year:** the Japanese calendar year derived from `block.timestamp` (UTC+9). This is the second justified on-chain date exception after the voting period.
@@ -117,7 +117,7 @@ Every donor address is either a `ResidentLink` holder, verified in person by a m
 (規約は[`docs/operations/README.md`](../../operations/README.md)を参照。)
 
 **オンチェーン:**
-- `OfficialContractRegistry`。定義は[正本の節](../certified-stablecoin/README.md#officialcontractregistry-正本の定義)にある: この設計は、本物の公式のコントラクト(`ResidentLink`、法人登記、`PublicTreasury`のコントラクト)の一覧、受け入れるステーブルコイン、法定の上限値を使う。
+- `OfficialContractRegistry`。定義は[正本の節](../certified-stablecoin/README.md#officialcontractregistry-正本の定義)にある: この設計は、本物の公式のコントラクト(`ResidentLink`、法人登記、`PublicTreasury`のコントラクト)の一覧、受け入れるお金のトークン(デジタル円)、法定の上限値を使う。
 - `PoliticalOrgRegistration` NFT: 団体名、種別、代表者・会計責任者の氏名、関係する議員の氏名(資金管理団体の場合)。ADR 0012の「要人の情報は公開」という原則に従い公開する。
 - `PoliticalFund`コントラクト: すべての収入(献金者アドレス、どの本人確認コントラクトか、区分、金額、年)とすべての支出。
 
@@ -134,8 +134,8 @@ Every donor address is either a `ResidentLink` holder, verified in person by a m
 
 ### `OfficialContractRegistry`(1つ、総務省が運用)
 
-- 定義はステーブルコインの仕様の[レジストリの正本の節](../certified-stablecoin/README.md#officialcontractregistry-正本の定義)に1か所だけ置く(整合性レビューR1.2、([ADR 0032](../../decisions/0032-consistency-review-decisions.md)))。この設計は照会A`kindOf(contract)`で、本人確認コントラクト(`ResidentLink`、`CorporateRegistration`)と`PublicTreasury`のコントラクトを見分ける。エントリーの追加・削除は総務省の管理アドレスだけが行え、変更のたびにイベントを発行する。
-- 受け入れるステーブルコインの一覧と上限値(献金者の種別 × 受取団体の種別 × 区分)も保持する。これらは団体ごとではなく、法律で変わる法定のパラメータだからである。
+- 定義はデジタル円の仕様の[レジストリの正本の節](../certified-stablecoin/README.md#officialcontractregistry-正本の定義)に1か所だけ置く(整合性レビューR1.2、([ADR 0032](../../decisions/0032-consistency-review-decisions.md)))。この設計は照会A`kindOf(contract)`で、本人確認コントラクト(`ResidentLink`、`CorporateRegistration`)と`PublicTreasury`のコントラクトを見分ける。エントリーの追加・削除は総務省の管理アドレスだけが行え、変更のたびにイベントを発行する。
+- 受け入れるお金のトークン(デジタル円)と上限値(献金者の種別 × 受取団体の種別 × 区分)も保持する。これらは団体ごとではなく、法律で変わる法定のパラメータだからである。
 - コントラクト間の**自動**検証のための信頼の起点となる。信頼の根は引き続きオフチェーンにある(ADR 0003)。総務省はすでに存在する証明を写すだけである。
 - 同じ自動検証を必要とする今後の機能でも再利用できる。
 
@@ -154,7 +154,7 @@ Every donor address is either a `ResidentLink` holder, verified in person by a m
   2. `identityContract.balanceOf(msg.sender) > 0`であること。`ResidentLink`なら献金者は住民であり、`CorporateRegistration`なら献金者は登記NFTを保有する法人自身のアドレスである。
   3. 献金者が法人なら、この団体の種別が`Party`であること。
   4. **この**団体への、その年・その区分の献金者の累計に`amount`を足しても上限を超えないこと。
-  5. 受け入れ対象のステーブルコインを`transferFrom`し、`accountedBalance`を増やし、`Contribution(donor, identityContract, category, amount, year)`を発行する。
+  5. 受け入れ対象のデジタル円を`transferFrom`し、`accountedBalance`を増やし、`Contribution(donor, identityContract, category, amount, year)`を発行する。
   - **`PublicGrant`**(例: 政党交付金): `registry.kindOf(msg.sender) == PublicTreasury`の場合だけ(`PublicTreasury.grant()`経由で)呼べ、1〜4の代わりとなる。上限はかからない(整合性レビューR2.1、([ADR 0032](../../decisions/0032-consistency-review-decisions.md)))。
 - **区分:** `Donation`、`PartyTicket`、`MembershipFee`、`Other`、`PublicGrant`。名目を問わず、すべての収入が同じ入口を通る(論点5)。上限は`PublicGrant`を除き区分ごとに設定する。
 - **年:** `block.timestamp`から求めた日本の暦年(UTC+9)。投票期間に続く、2つ目の正当化されたオンチェーン日付の例外である。

@@ -4,7 +4,7 @@
 
 ## Summary
 
-Every public body (ministries, prefectures, municipalities, other public bodies) holds its money in its own `PublicTreasury` contracts, one per account. Taxes and transfers come in; every payment goes out as a plain stablecoin transfer, tagged with a budget code, and only to a registered address. Because the payment is on-chain, anyone can follow the money past the first recipient, whether an individual, a corporation or a subcontractor. No special re-delegation mechanism is needed. Money may leave the chain for legitimately secret uses, but only through a tagged, public exit, so the amount of secret spending is always known.
+Every public body (ministries, prefectures, municipalities, other public bodies) holds its money in its own `PublicTreasury` contracts, one per account. Taxes and transfers come in; every payment goes out as a plain digital yen transfer, tagged with a budget code, and only to a registered address. Because the payment is on-chain, anyone can follow the money past the first recipient, whether an individual, a corporation or a subcontractor. No special re-delegation mechanism is needed. Money may leave the chain for legitimately secret uses, but only through a tagged, public exit, so the amount of secret spending is always known.
 
 **Design principle (user, Round 3):** whatever can be done off-chain is not put on-chain. The contract does only what needs a chain; budget checks, classification and analysis are done off-chain from public chain data.
 
@@ -42,12 +42,12 @@ Every public body (ministries, prefectures, municipalities, other public bodies)
 ### `PublicTreasury` (one per public body per account)
 
 - **Controller:** the body's accounting officer's multisig (the audited multisig standard is an existing backlog item).
-- **Receiving:** any incoming stablecoin transfer (taxes, transfers from other treasuries, other revenue). No accounting split is needed, because every inflow to public money is welcome.
+- **Receiving:** any incoming digital yen transfer (taxes, transfers from other treasuries, other revenue). No accounting split is needed, because every inflow to public money is welcome.
 - **`pay(to, amount, budgetCode, tag)`:** controller only.
   1. **Payee check (Issue 4):** `to` must be a **registered address of any kind** in `OfficialContractRegistry` (residents, corporations, public contracts, `NationalAbroad`, `ForeignInvestor`, financial vehicles, factory-deployed contracts such as `PoliticalFund`) (consistency review R2.1, ([ADR 0032](../../decisions/0032-consistency-review-decisions.md))). Payments to someone with no registered address (e.g. a lump-sum withdrawal payment) go through a licensed exchanger or bank (R2.3).
   2. **`tag`:** `Normal` or `OffChainExit` (F1). An `OffChainExit` payee must pass the same check; whether it is actually a financial institution is checked off-chain.
   3. **`budgetCode`:** a free code, **not validated on-chain** (Issue 3, option (b)). No budget code may correspond to a single named person (R5.7).
-  4. Transfers the stablecoin and emits `Paid(to, amount, budgetCode, tag)`.
+  4. Transfers the digital yen and emits `Paid(to, amount, budgetCode, tag)`.
   5. **A failed payment** (e.g. the payee's registration has ended) fails on its own, stays owed, and is retried (R3.8).
 - **`grant(fund, amount, budgetCode)`:** controller only. Pays a party grant (政党交付金) into a `PoliticalFund` by approving the amount and calling `fund.contribute(amount, PublicGrant, …)`, so the grant is recorded as accounted income rather than an unaccounted transfer. Emits `Paid(fund, amount, budgetCode, Normal)` (follow-up gap, [consistency review](../../architecture/consistency-review.md)).
 
@@ -61,7 +61,7 @@ Paid with `pay()` to the legislator's own registered (`ResidentLink`) address, w
 
 ### Following the money (Issue 5)
 
-Nothing extra. Every payment is a stablecoin transfer, so a contractor's re-delegation payments, and anything further down the chain, are as visible as the first payment.
+Nothing extra. Every payment is a digital-yen transfer, so a contractor's re-delegation payments, and anything further down the chain, are as visible as the first payment.
 
 ### Secret spending (Issue 5, F1)
 
@@ -82,7 +82,7 @@ Cash or special financial-institution accounts are allowed only where secrecy is
 
 ## 概要
 
-すべての公的機関(省庁、都道府県、市区町村、その他の公的機関)は、勘定ごとに1つずつ持つ自らの`PublicTreasury`コントラクトにお金を置く。税金や移転はここに入り、すべての支払いはここから、予算コードを付けた単純なステーブルコインの送金として、登録済みのアドレスにだけ出ていく。支払いがオンチェーンなので、受取人が個人でも法人でも下請けでも、誰でも最初の受取人より先までお金を追える。再委託のための特別な仕組みは要らない。正当に秘密が必要な用途のためにお金がチェーンの外に出ることはあるが、タグ付きの公開の出口を通る場合に限るので、秘密の支出の額は常に分かる。
+すべての公的機関(省庁、都道府県、市区町村、その他の公的機関)は、勘定ごとに1つずつ持つ自らの`PublicTreasury`コントラクトにお金を置く。税金や移転はここに入り、すべての支払いはここから、予算コードを付けた単純なデジタル円の送金として、登録済みのアドレスにだけ出ていく。支払いがオンチェーンなので、受取人が個人でも法人でも下請けでも、誰でも最初の受取人より先までお金を追える。再委託のための特別な仕組みは要らない。正当に秘密が必要な用途のためにお金がチェーンの外に出ることはあるが、タグ付きの公開の出口を通る場合に限るので、秘密の支出の額は常に分かる。
 
 **設計方針(ユーザー、Round 3):** オフチェーンでできることは、オンチェーン化しない。コントラクトはチェーンが必要なことだけを行い、予算との照合、分類、分析は、公開されたチェーンのデータからオフチェーンで行う。
 
@@ -120,12 +120,12 @@ Cash or special financial-institution accounts are allowed only where secrecy is
 ### `PublicTreasury`(公的機関ごと・勘定ごとに1つ)
 
 - **管理者:** 機関の会計管理者のマルチシグ(監査済みマルチシグ規格は既存のBACKLOG項目)。
-- **受け取り:** 入ってくるすべてのステーブルコインの送金(税金、他の国庫からの移転、その他の収入)。公金への入金はすべて歓迎されるので、計上の区別は要らない。
+- **受け取り:** 入ってくるすべてのデジタル円の送金(税金、他の国庫からの移転、その他の収入)。公金への入金はすべて歓迎されるので、計上の区別は要らない。
 - **`pay(to, amount, budgetCode, tag)`:** 管理者のみ。
   1. **支払先の確認(論点4):** `to`が`OfficialContractRegistry`で**どの種類であれ登録済みのアドレス**であること(住民、法人、公的なコントラクト、`NationalAbroad`、`ForeignInvestor`、金融の器、`PoliticalFund`などファクトリーがデプロイしたコントラクト)(整合性レビューR2.1、([ADR 0032](../../decisions/0032-consistency-review-decisions.md)))。登録済みのアドレスを持たない相手への支払い(例: 脱退一時金)は、免許を受けた両替業者や銀行を通す(R2.3)。
   2. **`tag`:** `Normal`または`OffChainExit`(F1)。`OffChainExit`の支払先も同じ確認を通らなければならない。本当に金融機関かどうかはオフチェーンで確認する。
   3. **`budgetCode`:** 自由なコードで、**オンチェーンでは検証しない**(論点3、選択肢(b))。名前のわかる1人だけに対応する予算コードは作らない(R5.7)。
-  4. ステーブルコインを送金し、`Paid(to, amount, budgetCode, tag)`を発行する。
+  4. デジタル円を送金し、`Paid(to, amount, budgetCode, tag)`を発行する。
   5. **失敗した支払い**(例: 支払先の登録が外れていた)は1件ずつ失敗し、未払いとして残し、再試行する(R3.8)。
 - **`grant(fund, amount, budgetCode)`:** 管理者のみ。金額を承認して`fund.contribute(amount, PublicGrant, …)`を呼び、`PoliticalFund`に政党交付金を払う。交付金は出どころ不明の送金ではなく、正式な収入として記録される。`Paid(fund, amount, budgetCode, Normal)`を発行する(追加の抜け、[整合性レビュー](../../architecture/consistency-review.md))。
 
@@ -139,7 +139,7 @@ Cash or special financial-institution accounts are allowed only where secrecy is
 
 ### お金を追う(論点5)
 
-追加のものはない。すべての支払いはステーブルコインの送金なので、受注者の再委託の支払いも、その先も、最初の支払いと同じように見える。
+追加のものはない。すべての支払いはデジタル円の送金なので、受注者の再委託の支払いも、その先も、最初の支払いと同じように見える。
 
 ### 秘密の支出(論点5、F1)
 

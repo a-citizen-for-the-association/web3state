@@ -6,7 +6,7 @@
 
 A **"don't hold it" law**, backed by the chain. Personal data itself never goes on-chain, not even encrypted. Instead:
 1. **What can be proved is not collected.** Facts such as age, residence or a qualification are proved by credentials the person holds at their own address; a company checks them at the time of use and keeps only the result.
-2. **What cannot be proved is minimised.** Login by signature (no passwords), payment by stablecoin (no card numbers), delivery addresses given only to the carrier, and any other data kept only for a stated purpose and deleted afterwards.
+2. **What cannot be proved is minimised.** Login by signature (no passwords), payment by digital yen (no card numbers), delivery addresses given only to the carrier, and any other data kept only for a stated purpose and deleted afterwards.
 3. **What remains is watched.** Everyone still holding personal data anchors a daily hash of its access log on-chain, so long-running insider theft cannot be hidden by editing logs.
 
 ## Scope
@@ -49,13 +49,13 @@ A **"don't hold it" law**, backed by the chain. Personal data itself never goes 
 
 - `anchor(bytes32 hash, bytes32 kind)`: the caller may be **any registered address** in `OfficialContractRegistry`. This covers sole proprietors (who are `Resident` kind) and public bodies, which anchor from their registered controlling multisigs (consistency review R1.4, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)). Emits `Anchored(caller, hash, kind)`. **Stores nothing** (Round 2 adjustment).
 - **The author of a document anchors it** from its own registered address. The contract does not restrict kinds; which documents must be anchored is law, checked afterwards (consistency review R4.2, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)).
-- `kind = AccessLog` for the daily access-log root. The registry also holds the kinds merged into it, `ApprovalDocument` (formerly `DocumentRegistry`) and `Evidence` (formerly `EvidenceRegistry`), whose events also carry `previousId` and, for evidence, status events (consistency review R4.1, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)). The one kind list is kept with the canonical registry section in the [certified-stablecoin spec](../certified-stablecoin/README.md).
+- `kind = AccessLog` for the daily access-log root. The registry also holds the kinds merged into it, `ApprovalDocument` (formerly `DocumentRegistry`) and `Evidence` (formerly `EvidenceRegistry`), whose events also carry `previousId` and, for evidence, status events (consistency review R4.1, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)). The one kind list is kept with the canonical registry section in the [digital-yen spec](../certified-stablecoin/README.md).
 
 ## Rules (the law)
 
 1. **No collecting what can be proved.** If a fact can be verified from a credential at the person's address, a company must verify it at the time of use. It may keep only the address, which fact was checked, and the block number at which it was true (Round 2 adjustment). Keeping copies of ID documents is prohibited.
 2. **Customer identifier = the person's address; login by signature.** Companies do not store passwords.
-3. **Payment by stablecoin;** companies hold no card numbers (none exist).
+3. **Payment by digital yen;** companies hold no card numbers (none exist).
 4. **Delivery:** the merchant labels the parcel with a **one-time order code, never the buyer's chain address**, and the buyer gives the code and the physical address only to the carrier (consistency review R5.4, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)). Merchants receive physical addresses only where this is impossible (e.g. installation work at home) and delete them afterwards.
 5. **Unavoidable data** (name on a contract, contact details): only for a stated purpose; deleted when it ends; retention periods by law per kind.
 6. **Access logs:** every company, public body and contractor holding personal data anchors one Merkle root of its access log per day in `AnchorRegistry`. **A missing daily anchor is visible on-chain and is a violation in itself** (Round 2 adjustment). The log stays with the holder and must be produced on demand.
@@ -77,7 +77,7 @@ A **"don't hold it" law**, backed by the chain. Personal data itself never goes 
 
 チェーンに裏付けられた**「持たせない」法律**。個人情報そのものは、暗号化しても、オンチェーンに載せない。その代わりに:
 1. **証明できるものは集めない。** 年齢、居住、資格などの事実は、本人が自分のアドレスに持つクレデンシャルで証明する。企業は利用時にそれを確認し、結果だけを保持する。
-2. **証明できないものは最小にする。** ログインは署名で(パスワードなし)、支払いはステーブルコインで(カード番号なし)、配送先の住所は配送業者にだけ渡す。それ以外のデータは示した目的のためだけに持ち、その後は削除する。
+2. **証明できないものは最小にする。** ログインは署名で(パスワードなし)、支払いはデジタル円で(カード番号なし)、配送先の住所は配送業者にだけ渡す。それ以外のデータは示した目的のためだけに持ち、その後は削除する。
 3. **残るものは見張る。** 個人情報をまだ持つ者は、アクセスログのハッシュを毎日オンチェーンにアンカリングする。長期の内部の持ち出しを、ログの書き換えで隠せなくなる。
 
 ## スコープ
@@ -120,13 +120,13 @@ A **"don't hold it" law**, backed by the chain. Personal data itself never goes 
 
 - `anchor(bytes32 hash, bytes32 kind)`: 呼び出し元は`OfficialContractRegistry`の**登録済みのアドレスなら誰でもよい**。個人事業主(種類は`Resident`)と、登録済みの管理用マルチシグからアンカーする公的機関も含む(整合性レビューR1.4、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。`Anchored(caller, hash, kind)`を出す。**何も保存しない**(Round 2の調整)。
 - **文書を作った者が、自分の登録済みアドレスからアンカーする。** コントラクトは種類を制限しない。どの文書をアンカーしなければならないかは法律で定め、後から確認する(整合性レビューR4.2、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。
-- 毎日のアクセスログのルートは`kind = AccessLog`。このレジストリは、統合された種類`ApprovalDocument`(以前の`DocumentRegistry`)と`Evidence`(以前の`EvidenceRegistry`)も持ち、そのイベントは`previousId`を、証拠については状態のイベントも含む(整合性レビューR4.1、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。種類の一覧は1つだけで、[認定ステーブルコインの仕様](../certified-stablecoin/README.md)の正本のレジストリの節に置く。
+- 毎日のアクセスログのルートは`kind = AccessLog`。このレジストリは、統合された種類`ApprovalDocument`(以前の`DocumentRegistry`)と`Evidence`(以前の`EvidenceRegistry`)も持ち、そのイベントは`previousId`を、証拠については状態のイベントも含む(整合性レビューR4.1、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。種類の一覧は1つだけで、[デジタル円の仕様](../certified-stablecoin/README.md)の正本のレジストリの節に置く。
 
 ## ルール(法律)
 
 1. **証明できるものは集めない。** ある事実を本人のアドレスにあるクレデンシャルで確認できるなら、企業は利用時にそれを確認しなければならない。保持してよいのは、アドレス、どの事実を確認したか、それが真だったブロック番号だけである(Round 2の調整)。本人確認書類の写しの保管は禁止する。
 2. **顧客の識別子は本人のアドレス、ログインは署名で。** 企業はパスワードを保存しない。
-3. **支払いはステーブルコインで。** 企業はカード番号を持たない(そもそも存在しない)。
+3. **支払いはデジタル円で。** 企業はカード番号を持たない(そもそも存在しない)。
 4. **配送:** 販売者は荷物に**1回限りの注文コードを付け、購入者のチェーンのアドレスは使わない**。購入者はコードと実際の住所を配送業者にだけ伝える(整合性レビューR5.4、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。販売者が実際の住所を受け取るのは、それができない場合(自宅での設置工事など)だけで、その後は削除する。
 5. **避けられないデータ**(契約上の氏名、連絡先): 示した目的のためだけに持ち、目的が終われば削除する。保存期間はデータの種類ごとに法律で定める。
 6. **アクセスログ:** 個人情報を持つすべての企業、公的機関、委託先は、アクセスログのマークルルートを1日1つ`AnchorRegistry`にアンカリングする。**1日分のアンカーの欠落はオンチェーンでわかり、それ自体が違反となる**(Round 2の調整)。ログは保持者が保管し、求められたら提出しなければならない。

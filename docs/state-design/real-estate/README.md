@@ -29,8 +29,8 @@ This design assumes a state built on web3 from the start; there is no migration 
 
 **On-chain:**
 - **New: `RealEstateToken`**, one contract run by the bureau: the tokens, agent sets, mortgages, settlement and forced transfers.
-- Registration kinds in `OfficialContractRegistry` (defined in the [canonical registry section](../certified-stablecoin/README.md) of the stablecoin spec): **`NationalAbroad`** (registered by 外務省; renamed from `NonResidentOwner` and no longer tied to land; consistency review R2.2, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)), and `RealEstateToken` itself as a **`PublicContract`** registered by 総務省 (consistency review R1.3, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)).
-- Existing: `ResidentLink`, `OfficialContractRegistry`, the JPY stablecoin, `AnchorRegistry` ([ADR 0028](../../decisions/0028-personal-data-model.md)).
+- Registration kinds in `OfficialContractRegistry` (defined in the [canonical registry section](../certified-stablecoin/README.md) of the digital-yen spec): **`NationalAbroad`** (registered by 外務省; renamed from `NonResidentOwner` and no longer tied to land; consistency review R2.2, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)), and `RealEstateToken` itself as a **`PublicContract`** registered by 総務省 (consistency review R1.3, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)).
+- Existing: `ResidentLink`, `OfficialContractRegistry`, the digital yen, `AnchorRegistry` ([ADR 0028](../../decisions/0028-personal-data-model.md)).
 
 **Online:**
 - The bureau's public list of parcels held by corporations, public bodies and VIPs, with the salt for each, so anyone can check it against the token.
@@ -54,7 +54,7 @@ Each token holds:
 - `lien`: the lender's address and the hash of the mortgage contract, if any.
 - `agents`: the addresses of the owner's agents for this token, **in plain view**.
 
-The contract holds the stablecoin during settlement, so 総務省 registers it in `OfficialContractRegistry` as a `PublicContract` (consistency review R1.3, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)).
+The contract holds the digital yen during settlement, so 総務省 registers it in `OfficialContractRegistry` as a `PublicContract` (consistency review R1.3, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)).
 
 ### Agents
 
@@ -75,13 +75,13 @@ The contract holds the stablecoin during settlement, so 総務省 registers it i
 - if `lien` is set, the lender has consented (signature);
 - if `needsApproval` is set, the bureau has approved this transfer.
 
-**Settlement (optional, atomic):** the buyer deposits the price in the stablecoin for a list of tokens and a deadline; the owner's call with an agent's signature moves the tokens and releases the money in one transaction. The buyer can withdraw after the deadline. Transfers without payment (gifts) use `transfer` directly. A co-owned parcel is sold as a list of share tokens in one settlement.
+**Settlement (optional, atomic):** the buyer deposits the price in the digital yen for a list of tokens and a deadline; the owner's call with an agent's signature moves the tokens and releases the money in one transaction. The buyer can withdraw after the deadline. Transfers without payment (gifts) use `transfer` directly. A co-owned parcel is sold as a list of share tokens in one settlement.
 
 ### Eligible owners
 
 - `ResidentLink` holders (Japanese or foreign residents).
 - Registered domestic corporations and public bodies.
-- **`NationalAbroad`:** a Japanese national living abroad, registered by **外務省** after an off-chain check of identity and **Japanese nationality** (e.g. via the passport credential). It is the general kind for nationals abroad, **not tied to land** (consistency review R2.2, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)). A citizen moving abroad switches to it **on the same address** before the `ResidentLink` is burned; on return, the municipality mints the `ResidentLink` again and 外務省 removes the registration. The address can also hold the stablecoin (receive rent and sale proceeds, pay fixed-asset tax).
+- **`NationalAbroad`:** a Japanese national living abroad, registered by **外務省** after an off-chain check of identity and **Japanese nationality** (e.g. via the passport credential). It is the general kind for nationals abroad, **not tied to land** (consistency review R2.2, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)). A citizen moving abroad switches to it **on the same address** before the `ResidentLink` is burned; on return, the municipality mints the `ResidentLink` again and 外務省 removes the registration. The address can also hold the digital yen (receive rent and sale proceeds, pay fixed-asset tax).
 - **Not eligible:** foreign corporations and non-residents without Japanese nationality. **Leases are allowed** to anyone (off-chain).
 - **Losing eligibility** (a foreign heir living abroad; a foreign resident leaving): the token must be sold within a legal period; after that, the court orders a sale and the bureau carries it out as a forced transfer.
 
@@ -117,7 +117,7 @@ The contract holds the stablecoin during settlement, so 総務省 registers it i
 - The foreign-ownership ban can be bypassed through a domestic corporation until the securities design traces ownership.
 - Sale proceeds owed to a foreign heir abroad, and other payments to foreign parties above the cap on sending to unregistered addresses ([ADR 0031](../../decisions/0031-registered-address-transfer-rule.md)), go through licensed exchangers or banks. **Foreign tenants** pay rent from unregistered addresses (transfers into a registered address are not blocked); payments to them stay within the sender's cap or go through licensed exchangers (consistency review R2.3, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)).
 - **A buyer from a published holder** (corporation, public body, VIP) **may be identified:** the published lot number and salt, together with the settlement, reveal the buyer's address and home. Accepted, and left to the proofs of concept (consistency review R5.3, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)).
-- Transfers and settlement amounts are public, as for all stablecoin payments; the parcel is not.
+- Transfers and settlement amounts are public, as for all digital-yen payments; the parcel is not.
 
 ---
 
@@ -152,8 +152,8 @@ The contract holds the stablecoin during settlement, so 総務省 registers it i
 
 **オンチェーン:**
 - **新規: `RealEstateToken`。** 法務局が運用するコントラクトを1つ: トークン、代理人の集合、抵当権、決済、強制的な移転。
-- `OfficialContractRegistry`の登録の種類(ステーブルコインの仕様の[正本となるレジストリの節](../certified-stablecoin/README.md)で定める): **`NationalAbroad`**(外務省が登録。`NonResidentOwner`から改名し、土地と切り離す。整合性レビューR2.2、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。`RealEstateToken`自体は総務省が登録する**`PublicContract`**(整合性レビューR1.3、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。
-- 既存: `ResidentLink`、`OfficialContractRegistry`、円建てステーブルコイン、`AnchorRegistry`([ADR 0028](../../decisions/0028-personal-data-model.md))。
+- `OfficialContractRegistry`の登録の種類(デジタル円の仕様の[正本となるレジストリの節](../certified-stablecoin/README.md)で定める): **`NationalAbroad`**(外務省が登録。`NonResidentOwner`から改名し、土地と切り離す。整合性レビューR2.2、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。`RealEstateToken`自体は総務省が登録する**`PublicContract`**(整合性レビューR1.3、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。
+- 既存: `ResidentLink`、`OfficialContractRegistry`、デジタル円、`AnchorRegistry`([ADR 0028](../../decisions/0028-personal-data-model.md))。
 
 **オンライン:**
 - 法人、公的機関、要人が持つ土地の、法務局による公開の一覧。各土地のソルト付きで、誰でもトークンと照合できる。
@@ -177,7 +177,7 @@ The contract holds the stablecoin during settlement, so 総務省 registers it i
 - `lien`: 抵当権がある場合、貸し手のアドレスと抵当権設定契約のハッシュ。
 - `agents`: このトークンについての所有者の代理人のアドレス。**公開で見える**。
 
-このコントラクトは決済の間ステーブルコインを保持するので、総務省が`OfficialContractRegistry`に`PublicContract`として登録する(整合性レビューR1.3、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。
+このコントラクトは決済の間デジタル円を保持するので、総務省が`OfficialContractRegistry`に`PublicContract`として登録する(整合性レビューR1.3、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。
 
 ### 代理人
 
@@ -198,13 +198,13 @@ The contract holds the stablecoin during settlement, so 総務省 registers it i
 - `lien`がある場合、貸し手が同意している(署名)。
 - `needsApproval`がある場合、法務局がこの移転を承認している。
 
-**決済(任意、アトミック):** 買主がトークンの一覧と期限を指定してステーブルコインで代金を預ける。所有者が代理人の署名つきで呼び出すと、トークンが移り、代金が1つのトランザクションで支払われる。期限を過ぎれば買主は引き出せる。支払いのない移転(贈与)は`transfer`を直接使う。共有の土地は、持分のトークンの一覧として1回の決済で売る。
+**決済(任意、アトミック):** 買主がトークンの一覧と期限を指定してデジタル円で代金を預ける。所有者が代理人の署名つきで呼び出すと、トークンが移り、代金が1つのトランザクションで支払われる。期限を過ぎれば買主は引き出せる。支払いのない移転(贈与)は`transfer`を直接使う。共有の土地は、持分のトークンの一覧として1回の決済で売る。
 
 ### 所有資格のある者
 
 - `ResidentLink`の保有者(日本人と外国人の住民)。
 - 登録された国内法人と公的機関。
-- **`NationalAbroad`:** 海外に住む日本国民。オフチェーンで本人と**日本国籍**を確認したうえで(例: パスポートのクレデンシャル)、**外務省**が登録する。海外の国民のための一般的な種類で、**土地と結びつかない**(整合性レビューR2.2、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。海外に引っ越す国民は、`ResidentLink`がburnされる前に**同じアドレスのまま**これに切り替える。帰国すれば市区町村が再び`ResidentLink`をmintし、外務省が登録を外す。このアドレスはステーブルコインも持てる(賃料や売却代金を受け取り、固定資産税を払う)。
+- **`NationalAbroad`:** 海外に住む日本国民。オフチェーンで本人と**日本国籍**を確認したうえで(例: パスポートのクレデンシャル)、**外務省**が登録する。海外の国民のための一般的な種類で、**土地と結びつかない**(整合性レビューR2.2、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。海外に引っ越す国民は、`ResidentLink`がburnされる前に**同じアドレスのまま**これに切り替える。帰国すれば市区町村が再び`ResidentLink`をmintし、外務省が登録を外す。このアドレスはデジタル円も持てる(賃料や売却代金を受け取り、固定資産税を払う)。
 - **所有資格のない者:** 外国法人、日本国籍を持たない非居住者。**借地は誰にでも認める**(オフチェーン)。
 - **所有資格を失った場合**(海外に住む外国籍の相続人、出国する外国人の住民): 法定期間内にトークンを売らなければならない。過ぎれば裁判所が売却を命じ、法務局が強制的な移転として実行する。
 
@@ -240,4 +240,4 @@ The contract holds the stablecoin during settlement, so 総務省 registers it i
 - 外国人による所有の禁止は、有価証券の設計が所有を追跡するまで、国内法人を通じて回避できる。
 - 海外に住む外国籍の相続人への売却代金など、未登録のアドレスへの送金の上限([ADR 0031](../../decisions/0031-registered-address-transfer-rule.md))を超える外国の相手への支払いは、免許を受けた両替業者や銀行を通す。**外国人の借主**は未登録のアドレスから賃料を払う(登録済みのアドレスへの送金は止められない)。借主への支払いは送り手の上限の範囲内か、免許を受けた両替業者を通す(整合性レビューR2.3、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。
 - **公開される保有者**(法人、公的機関、要人)**から買った人は特定されうる:** 公開される地番とソルトが、決済と合わせて、買主のアドレスと住まいを明かす。受け入れ、実証実験に委ねる(整合性レビューR5.3、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。
-- 移転と決済の金額は、ほかのステーブルコインの支払いと同じく公開される。土地は公開されない。
+- 移転と決済の金額は、ほかのデジタル円の支払いと同じく公開される。土地は公開されない。

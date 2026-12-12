@@ -4,7 +4,7 @@
 
 ## Summary
 
-**No new contract.** A pension contribution is a stablecoin transfer from the insured person's own `ResidentLink` address to the pension `PublicTreasury`, and **that transfer is the contribution record**. It cannot be lost, mis-entered or credited to someone else, so the 2007 "lost pensions" problem disappears structurally. Employees pay their whole Employees' Pension premium themselves; the employer's half becomes part of pay, consistent with the project's direction of eliminating withholding. Benefits are ordinary treasury payments, and stop automatically when a registered death burns the recipient's `ResidentLink`. Anyone can recompute a person's entitlement from public data plus that person's anchored decisions.
+**No new contract.** A pension contribution is a digital-yen transfer from the insured person's own `ResidentLink` address to the pension `PublicTreasury`, and **that transfer is the contribution record**. It cannot be lost, mis-entered or credited to someone else, so the 2007 "lost pensions" problem disappears structurally. Employees pay their whole Employees' Pension premium themselves; the employer's half becomes part of pay, consistent with the project's direction of eliminating withholding. Benefits are ordinary treasury payments, and stop automatically when a registered death burns the recipient's `ResidentLink`. Anyone can recompute a person's entitlement from public data plus that person's anchored decisions.
 
 ## Scope
 
@@ -65,7 +65,7 @@
 
 ## 概要
 
-**新しいコントラクトは作らない。** 年金の保険料は、被保険者自身の`ResidentLink`アドレスから年金の`PublicTreasury`へのステーブルコインの送金であり、**その送金が納付記録である**。消えることも、入力を誤ることも、他人のものとされることもないので、2007年の「消えた年金」は構造的に起こらなくなる。会社員は厚生年金の保険料を全額自分で払い、雇用主負担分は給与の一部になる。これは源泉徴収を廃止するというプロジェクトの方向と一致する。年金給付は通常の歳出の支払いであり、届出済みの死亡で受給者の`ResidentLink`がburnされると自動的に止まる。誰でも、公開データと本人のアンカーされた決定から、その人の年金額を再計算できる。
+**新しいコントラクトは作らない。** 年金の保険料は、被保険者自身の`ResidentLink`アドレスから年金の`PublicTreasury`へのデジタル円の送金であり、**その送金が納付記録である**。消えることも、入力を誤ることも、他人のものとされることもないので、2007年の「消えた年金」は構造的に起こらなくなる。会社員は厚生年金の保険料を全額自分で払い、雇用主負担分は給与の一部になる。これは源泉徴収を廃止するというプロジェクトの方向と一致する。年金給付は通常の歳出の支払いであり、届出済みの死亡で受給者の`ResidentLink`がburnされると自動的に止まる。誰でも、公開データと本人のアンカーされた決定から、その人の年金額を再計算できる。
 
 ## スコープ
 

@@ -26,7 +26,7 @@ Every agency must register, on-chain, the **title and hash** of each approval do
 (See [`docs/operations/README.md`](../../operations/README.md) for the convention.)
 
 **On-chain:**
-- Anchors of kind `ApprovalDocument` in the shared, event-only `AnchorRegistry` ([personal data](../personal-data/README.md); kind list in the [certified-stablecoin spec](../certified-stablecoin/README.md)). Each anchor event carries the title, the document hash, and a reference to the previous version (`previousId`, if any). Nothing is stored in the contract; the block of the event gives its time (consistency review R4.1, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)).
+- Anchors of kind `ApprovalDocument` in the shared, event-only `AnchorRegistry` ([personal data](../personal-data/README.md); kind list in the [digital-yen spec](../certified-stablecoin/README.md)). Each anchor event carries the title, the document hash, and a reference to the previous version (`previousId`, if any). Nothing is stored in the contract; the block of the event gives its time (consistency review R4.1, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)).
 - Each agency's controlling multisig, registered in `OfficialContractRegistry` as a public body's controlling multisig, so that `AnchorRegistry` accepts it (consistency review R1.4, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)).
 
 **Online:**
@@ -92,7 +92,7 @@ If a title itself is sensitive (e.g. it contains a personal name or a classified
 (区分の考え方は[`docs/operations/README.md`](../../operations/README.md)を参照。)
 
 **オンチェーン:**
-- 共有の、イベントだけの`AnchorRegistry`([個人情報](../personal-data/README.md)。種類の一覧は[認定ステーブルコインの仕様](../certified-stablecoin/README.md))に、種類`ApprovalDocument`で記録するアンカー。各アンカーのイベントは、名称、文書のハッシュ、前の版への参照(`previousId`、あれば)を含む。コントラクトには何も保存しない。イベントのブロックが時刻を示す(整合性レビューR4.1、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。
+- 共有の、イベントだけの`AnchorRegistry`([個人情報](../personal-data/README.md)。種類の一覧は[デジタル円の仕様](../certified-stablecoin/README.md))に、種類`ApprovalDocument`で記録するアンカー。各アンカーのイベントは、名称、文書のハッシュ、前の版への参照(`previousId`、あれば)を含む。コントラクトには何も保存しない。イベントのブロックが時刻を示す(整合性レビューR4.1、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。
 - 各機関の管理用マルチシグ。`AnchorRegistry`が受け付けるよう、公的機関の管理用マルチシグとして`OfficialContractRegistry`に登録する(整合性レビューR1.4、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。
 
 **オンライン:**

@@ -6,14 +6,14 @@ import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
 import {IOfficialContractRegistry} from "../interfaces/IOfficialContractRegistry.sol";
 
 /// @title RegisteredJPY
-/// @notice Reference JPY stablecoin for tests, carrying the transfer rule every licensed JPY
-///         stablecoin must implement (provisional implementation; the project does not issue
-///         its own currency).
+/// @notice Reference digital yen for tests: the Bank of Japan's retail CBDC, distributed in two
+///         tiers, carrying the transfer rule set by law (ADR 0033; provisional implementation).
+///         ISSUER_ROLE is the Bank of Japan, which issues and redeems only to and from banks.
 ///
 ///         Rule (ADR 0031):
 ///         - registered -> unregistered: within a cumulative cap per sender per period;
 ///         - VIP sender: cap zero;
-///         - exempt sender (licensed exchanger, issuer): no cap (the "recipient's own currency
+///         - exempt sender (bank, licensed exchanger): no cap (the "recipient's own currency
 ///           only" rule is enforced off-chain by records and licence law);
 ///         - suspended sender: nothing leaves except through the successor-migration contract;
 ///         - everything else is free and checked afterwards.

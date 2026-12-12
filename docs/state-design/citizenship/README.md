@@ -8,7 +8,7 @@
 
 ## Summary
 
-A municipality (example: "City A") deploys its own NFT contract. A resident registers in person at city hall and submits a wallet address; city hall mints them a **non-transferable (soulbound), nationality-neutral** token linking that address to "a person registered as a resident of City A," without putting any personal information on-chain. The municipality separately, off-chain, attests that this contract is its official one, anchored to its `.lg.jp` domain. Anyone can then prove residency by disclosing only their address. The address becomes the resident's one registered address for the JPY stablecoin ([ADR 0031](../../decisions/0031-registered-address-transfer-rule.md)).
+A municipality (example: "City A") deploys its own NFT contract. A resident registers in person at city hall and submits a wallet address; city hall mints them a **non-transferable (soulbound), nationality-neutral** token linking that address to "a person registered as a resident of City A," without putting any personal information on-chain. The municipality separately, off-chain, attests that this contract is its official one, anchored to its `.lg.jp` domain. Anyone can then prove residency by disclosing only their address. The address becomes the resident's one registered address for the digital yen ([ADR 0031](../../decisions/0031-registered-address-transfer-rule.md)).
 
 **Privacy principle:** there is no public link between an address and the person; others learn it only through the person's own act (such as disclosing the address) or legal process (consistency review R5.8, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)).
 
@@ -67,7 +67,7 @@ Resolving "who vouches for City A's contract being the real one" cannot be done 
 
 - Each municipality publishes its contract address(es) and chain ID(s) at a well-known URI under its own `.lg.jp` domain — a restricted TLD that already requires institutional vetting as a legitimate Japanese local government to register. Example convention: `https://<city>.lg.jp/.well-known/web3state-registry.json`.
 - Optionally, this announcement can be signed using the municipality's LGPKI (地方公共団体組織認証基盤) certificate for a cryptographically verifiable attestation, rather than relying on HTTPS/TLS trust alone.
-- **On-chain: `OfficialContractRegistry`**, operated by 総務省 ([ADR 0015](../../decisions/0015-political-donations-model.md)). The original "no on-chain registry in v1" no longer holds: 総務省 allowlists genuine `ResidentLink` contracts there, mirroring each municipality's `.lg.jp` announcement, so other contracts can check automatically; and each municipality writes its residents' `Resident` flag there on mint and burn (consistency review R1.5, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)). The registry is defined once in the [certified-stablecoin spec](../certified-stablecoin/README.md). The root of trust stays off-chain (the `.lg.jp` announcement). The project's frontend may still keep a clearly-labeled, non-authoritative convenience list of known municipality contracts; any verifier should be able to check the primary source directly rather than trust this list blindly.
+- **On-chain: `OfficialContractRegistry`**, operated by 総務省 ([ADR 0015](../../decisions/0015-political-donations-model.md)). The original "no on-chain registry in v1" no longer holds: 総務省 allowlists genuine `ResidentLink` contracts there, mirroring each municipality's `.lg.jp` announcement, so other contracts can check automatically; and each municipality writes its residents' `Resident` flag there on mint and burn (consistency review R1.5, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)). The registry is defined once in the [digital-yen spec](../certified-stablecoin/README.md). The root of trust stays off-chain (the `.lg.jp` announcement). The project's frontend may still keep a clearly-labeled, non-authoritative convenience list of known municipality contracts; any verifier should be able to check the primary source directly rather than trust this list blindly.
 
 ### Lifecycle
 
@@ -84,7 +84,7 @@ Resolving "who vouches for City A's contract being the real one" cannot be done 
 - Re-issuance (lost key, correction) uses the same in-person verification process as initial issuance — no new mechanism needed.
 - **Domestic move:** the new municipality mints first (usually to the same address), after confirming the move-out declaration; the old municipality burns afterwards. The address is never left unregistered during a move (consistency review R3.8, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)).
 - **Emigration:** 外務省 first registers the address as `NationalAbroad`, then the municipality burns, so the address is never unregistered (follow-up gap, [consistency review](../../architecture/consistency-review.md)). A national keeps the address (consistency review R2.2, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)). Any address with no registration left becomes an unregistered address ([ADR 0031](../../decisions/0031-registered-address-transfer-rule.md)).
-- **Key theft:** a theft reported by the owner in person does **not** burn the token. The municipality marks the address **suspended**: nothing can leave it except by the heavy successor path, and a suspended address cannot veto that path. The suspension lapses unless a court approves within a set period (e.g. two weeks) (consistency review R3.1, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)). The heavy path itself is in the [certified-stablecoin spec](../certified-stablecoin/README.md).
+- **Key theft:** a theft reported by the owner in person does **not** burn the token. The municipality marks the address **suspended**: nothing can leave it except by the heavy successor path, and a suspended address cannot veto that path. The suspension lapses unless a court approves within a set period (e.g. two weeks) (consistency review R3.1, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)). The heavy path itself is in the [digital-yen spec](../certified-stablecoin/README.md).
 - **Death:** since a move leaves no gap, an address with no registration left now means death or similar (consistency review R3.8, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)).
 
 ### Deduplication across municipalities
@@ -115,7 +115,7 @@ This token is intentionally minimal: it proves residency-linkage only. Other sta
 
 ## 概要
 
-市区町村(例: 「A市」)が自身のNFTコントラクトをデプロイします。住民は市役所で対面にて登録を行い、ウォレットアドレスを申請します。市役所は、個人情報を一切オンチェーンに載せることなく、そのアドレスを「A市の住民として登録された人物」に紐づける**譲渡不可(Soulbound)・国籍不問**のトークンを発行します。市区町村は別途、オフチェーンで、このコントラクトが自身の公式なものであることを、自らの `.lg.jp` ドメインを根拠に証明します。これにより、誰でも自分のアドレスを開示するだけで住民であることを証明できます。このアドレスは、円建てステーブルコインにおける住民の1つの登録済みアドレスになります([ADR 0031](../../decisions/0031-registered-address-transfer-rule.md))。
+市区町村(例: 「A市」)が自身のNFTコントラクトをデプロイします。住民は市役所で対面にて登録を行い、ウォレットアドレスを申請します。市役所は、個人情報を一切オンチェーンに載せることなく、そのアドレスを「A市の住民として登録された人物」に紐づける**譲渡不可(Soulbound)・国籍不問**のトークンを発行します。市区町村は別途、オフチェーンで、このコントラクトが自身の公式なものであることを、自らの `.lg.jp` ドメインを根拠に証明します。これにより、誰でも自分のアドレスを開示するだけで住民であることを証明できます。このアドレスは、デジタル円における住民の1つの登録済みアドレスになります([ADR 0031](../../decisions/0031-registered-address-transfer-rule.md))。
 
 **プライバシーの原則:** アドレスと本人の対応は公開しません。他者がそれを知るのは、本人の行為(アドレスを開示するなど)か法的な手続きによってだけです(整合性レビューR5.8、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。
 
@@ -174,7 +174,7 @@ This token is intentionally minimal: it proves residency-linkage only. Other sta
 
 - 各市区町村は、自身の `.lg.jp` ドメイン配下のwell-known URIで、自身のコントラクトアドレスとチェーンIDを公表します。`.lg.jp` は正当な日本の地方公共団体であることの審査を経なければ取得できない制限付きTLDです。規約の例: `https://<city>.lg.jp/.well-known/web3state-registry.json`
 - オプションとして、HTTPS/TLSの信頼のみに頼るのではなく、市区町村のLGPKI(地方公共団体組織認証基盤)証明書でこの発表に署名し、暗号学的に検証可能な証明とすることもできます。
-- **オンチェーン: 総務省が運用する`OfficialContractRegistry`**([ADR 0015](../../decisions/0015-political-donations-model.md))。当初の「v1ではオンチェーンのレジストリは作らない」はもう当てはまりません: 総務省が各市区町村の`.lg.jp`の発表を写して本物の`ResidentLink`コントラクトをそこに登録し、他のコントラクトが自動で確認できるようにします。また各市区町村は、mintとburnのときに住民の`Resident`フラグをそこに書き込みます(整合性レビューR1.5、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。レジストリの定義は[認定ステーブルコインの仕様](../certified-stablecoin/README.md)の1か所にあります。信頼の根拠はオフチェーン(`.lg.jp`の発表)のままです。プロジェクトのフロントエンドは引き続き、明確に「非権威的」と明記した便利リストを持つことができます。検証者は常にこのリストではなく一次情報源を直接確認できるようにします。
+- **オンチェーン: 総務省が運用する`OfficialContractRegistry`**([ADR 0015](../../decisions/0015-political-donations-model.md))。当初の「v1ではオンチェーンのレジストリは作らない」はもう当てはまりません: 総務省が各市区町村の`.lg.jp`の発表を写して本物の`ResidentLink`コントラクトをそこに登録し、他のコントラクトが自動で確認できるようにします。また各市区町村は、mintとburnのときに住民の`Resident`フラグをそこに書き込みます(整合性レビューR1.5、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。レジストリの定義は[デジタル円の仕様](../certified-stablecoin/README.md)の1か所にあります。信頼の根拠はオフチェーン(`.lg.jp`の発表)のままです。プロジェクトのフロントエンドは引き続き、明確に「非権威的」と明記した便利リストを持つことができます。検証者は常にこのリストではなく一次情報源を直接確認できるようにします。
 
 ### ライフサイクル
 
@@ -191,7 +191,7 @@ This token is intentionally minimal: it proves residency-linkage only. Other sta
 - 再発行(秘密鍵紛失、訂正)は、初回発行と同じ対面確認プロセスで行います。新たな仕組みは不要です。
 - **国内の転居:** 転入先の市区町村が転出届を確認したうえで先にmintし(通常は同じアドレスに)、転出元の市区町村が後でburnします。転居の間にアドレスが未登録になることはありません(整合性レビューR3.8、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。
 - **海外への転出:** 先に外務省がアドレスを`NationalAbroad`として登録し、その後で市区町村がburnします。アドレスが未登録になる瞬間はありません(追加の抜け、[整合性レビュー](../../architecture/consistency-review.md))。国民はアドレスを保ちます(整合性レビューR2.2、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。登録がすべてなくなったアドレスは未登録のアドレスになります([ADR 0031](../../decisions/0031-registered-address-transfer-rule.md))。
-- **鍵の盗難:** 本人が来所して届け出た盗難では、トークンをburn**しません**。市区町村がアドレスに**停止**の印を付けます: 重い承継の手続き以外では何も出せず、停止中のアドレスはその手続きを拒否できません。一定期間内(例: 2週間)に裁判所が承認しなければ、停止は解除されます(整合性レビューR3.1、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。重い手続きそのものは[認定ステーブルコインの仕様](../certified-stablecoin/README.md)にあります。
+- **鍵の盗難:** 本人が来所して届け出た盗難では、トークンをburn**しません**。市区町村がアドレスに**停止**の印を付けます: 重い承継の手続き以外では何も出せず、停止中のアドレスはその手続きを拒否できません。一定期間内(例: 2週間)に裁判所が承認しなければ、停止は解除されます(整合性レビューR3.1、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。重い手続きそのものは[デジタル円の仕様](../certified-stablecoin/README.md)にあります。
 - **死亡:** 転居で空白が生じなくなったので、登録がすべてなくなったアドレスは死亡などを意味します(整合性レビューR3.8、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。
 
 ### 市区町村をまたいだ重複防止

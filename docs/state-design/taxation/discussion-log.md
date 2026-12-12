@@ -53,7 +53,7 @@ Awaiting the user's responses to issues 1–6 before writing the spec.
 - **Issue 1 (address reuse): confirmed, deliberately.** Using the `ResidentLink` address for payment is fine. It's acceptable that a specific address's income/payment amounts become publicly visible, because the individual (the real person) is not identified by it.
 - **Scope of "tax": broadened.** Cover *every* tax an individual (natural person) is obligated to pay. Corporate taxes are explicitly out of scope — to be designed separately, later.
 - **Issue 3 (address authenticity): confirmed.** Reuse the same mechanism as the citizenship design.
-- **Issue 4 (stablecoin): confirmed.** Assume existing, externally-issued JPY stablecoins such as JPYC or JPYSC. Explicitly rejects the project issuing its own currency, since that would amount to a CBDC — not wanted here.
+- **Issue 4 (stablecoin): confirmed.** Assume existing, externally-issued JPY stablecoins such as JPYC or JPYSC. Explicitly rejects the project issuing its own currency, since that would amount to a CBDC — not wanted here. *(Superseded 2026-12-12 by [ADR 0033](../../decisions/0033-digital-yen-two-tier-cbdc.md): the user had meant a Bank of Japan CBDC in two tiers from the start; the money is the digital yen.)*
 
 ### Claude (resolutions + new issues raised by the broadened scope)
 
@@ -154,7 +154,7 @@ Explicitly asked that this kind of issue not be raised again: the project is a t
 | 1 | Address reuse (identity ↔ payment) | Deliberately accepted: pay from the `ResidentLink` address; public visibility of amounts is fine since the real person isn't identified. |
 | 2 | Which tax/authority | Superseded by Issue 7 (scope broadened to all individual taxes). |
 | 3 | Receiving-address authenticity | Reuse the citizenship design's `.lg.jp` mechanism. |
-| 4 | Stablecoin | Existing, externally-issued JPY stablecoins (e.g. JPYC, JPYSC) — not a project-issued currency/CBDC. |
+| 4 | Stablecoin | Existing, externally-issued JPY stablecoins (e.g. JPYC, JPYSC) — not a project-issued currency/CBDC. *Superseded by [ADR 0033](../../decisions/0033-digital-yen-two-tier-cbdc.md): the digital yen (Bank of Japan CBDC, two tiers).* |
 | 5 | Need for a dedicated smart contract | None needed for v1 — standard ERC-20 `transfer()` to a published, attested address is sufficient. |
 | 6 | Scope boundary | Payment rail only — no calculation, correctness proof, refunds, or reconciliation beyond what the sender/receiver addresses themselves imply. |
 | 7 | Generalizing beyond municipalities | `.lg.jp` already covers municipalities and prefectures; national taxes (所得税 self-assessed, 相続税, 贈与税) need an equivalent `.go.jp`-anchored mechanism (same principle, different root domain). Each (tax type, authority) pair gets its own published, attested address. |
@@ -221,7 +221,7 @@ Issue 1〜6についてユーザーの回答待ち。設計書の作成はその
 - **Issue 1(アドレス流用): 意図的に確定。** `ResidentLink`アドレスを支払いにも使う。特定アドレスの収入・支払額が公に見えてしまうことは問題ない。個人(実在の人物)が特定されないため。
 - **税のスコープ: 拡大。** 個人(自然人)が支払う必要のある税は全て対象にしたい。法人税は明示的にスコープ外 — 別途後で設計する。
 - **Issue 3(アドレスの真正性): 確定。** 国民・住民設計と同じ仕組みを流用する。
-- **Issue 4(ステーブルコイン): 確定。** JPYCやJPYSCのような、既存の外部発行のJPYステーブルコインを前提とする。本プロジェクト自身が通貨を発行することは明確に拒否 — それはCBDCになってしまうため、避けたい。
+- **Issue 4(ステーブルコイン): 確定。** JPYCやJPYSCのような、既存の外部発行のJPYステーブルコインを前提とする。本プロジェクト自身が通貨を発行することは明確に拒否 — それはCBDCになってしまうため、避けたい。*(2026-12-12、[ADR 0033](../../decisions/0033-digital-yen-two-tier-cbdc.md)で上書き: ユーザーは当初から日本銀行が発行する二層構造のCBDCを意図していた。お金はデジタル円とする。)*
 
 ### Claude(解決の確認 + スコープ拡大に伴う新たな論点)
 
@@ -322,7 +322,7 @@ Issue 9について、特別な対応は不要 — アドレスがどんなト�
 | 1 | アドレス流用(アイデンティティ↔支払い) | 意図的に受け入れ: `ResidentLink`アドレスから支払う。実在の個人が特定されないため、金額が公に見えても問題ない。 |
 | 2 | どの税・どの主体か | スコープ拡大によりIssue 7に置き換え。 |
 | 3 | 受取アドレスの真正性 | citizenship設計の`.lg.jp`の仕組みを流用。 |
-| 4 | ステーブルコイン | 既存の外部発行のJPYステーブルコイン(JPYC、JPYSC等)。プロジェクト発行の通貨/CBDCではない。 |
+| 4 | ステーブルコイン | 既存の外部発行のJPYステーブルコイン(JPYC、JPYSC等)。プロジェクト発行の通貨/CBDCではない。*[ADR 0033](../../decisions/0033-digital-yen-two-tier-cbdc.md)で上書き: デジタル円(日本銀行のCBDC、二層構造)。* |
 | 5 | 専用スマートコントラクトの要否 | v1では不要 — 公表・証明済みのアドレスへの標準的なERC-20 `transfer()`で十分。 |
 | 6 | スコープの境界 | 決済レールのみ。計算・正確性の証明・還付・送受信アドレス自体が示す以上の突合は対象外。 |
 | 7 | 市区町村を超えた一般化 | `.lg.jp`は市区町村・都道府県を既にカバー。国税(所得税の申告分、相続税、贈与税)には同原理の`.go.jp`版の仕組みが必要(ルートドメインが違うだけ)。(税目, 主体)のペアごとに公表・証明済みアドレスを持つ。 |
