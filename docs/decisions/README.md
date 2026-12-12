@@ -48,6 +48,7 @@ This directory records significant, hard-to-reverse decisions, in the order they
 | [0033](0033-digital-yen-two-tier-cbdc.md) | The payment rail is the digital yen: a Bank of Japan retail CBDC in two tiers, not private stablecoins | Accepted |
 | [0034](0034-layered-chain-premise.md) | Chain premise: a globally shared security layer with a national rule layer on top; no national L1 | Accepted |
 | [0035](0035-digital-yen-held-abroad.md) | Digital yen at unregistered addresses (incl. abroad): no holding cap; declaration threshold at the exchange gate; public monitoring of the total | Accepted |
+| [0036](0036-no-yen-cash.md) | Yen cash is not kept; offline/disaster substitutes and today's elderly adopting the chain are out of scope | Accepted |
 
 ---
 

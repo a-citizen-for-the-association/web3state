@@ -6,7 +6,7 @@
 
 Each resident and each corporation has **one registered address**. The digital yen, issued by the Bank of Japan to banks and handed out by banks and licensed exchangers, lets a registered address send to an unregistered address only up to a **cumulative amount per sender per period** (a legal parameter); splitting a payment does not help, because the contract counts the sender's total. This cap is the "cash-like" zone. VIP addresses have a cap of zero. Banks and licensed exchangers are exempt from the cap, but may send to an unregistered address only when exchanging the recipient's own foreign currency or cash. Public treasuries pay only registered addresses. Nothing else is blocked: transfers from unregistered addresses are free, public, and checked afterwards ([ADR 0031](../../decisions/0031-registered-address-transfer-rule.md)). Nothing is confiscated. An address that loses its registration is not frozen; it becomes an unregistered address. Land and shares at such an address, anything at a suspended address, and anything behind a lost key move only through a deliberately heavy successor path (registrar, review of past flows, court, multisig, public waiting period, owner veto).
 
-**Legal premise (user):** receiving income at an address not linked to a `ResidentLink` (or another registered kind) is illegal; dealings with unregistered addresses within the cap are lawful and checked afterwards (ADR 0031). Domestic payment use of any other money token (foreign stablecoins, private yen stablecoins, bank deposit tokens) is prohibited, and holding them is grounds for enhanced monitoring ([ADR 0033](../../decisions/0033-digital-yen-two-tier-cbdc.md)).
+**Legal premise (user):** receiving income at an address not linked to a `ResidentLink` (or another registered kind) is illegal; dealings with unregistered addresses within the cap are lawful and checked afterwards (ADR 0031). Domestic payment use of any other money token (foreign stablecoins, private yen stablecoins, bank deposit tokens) is prohibited, and holding them is grounds for enhanced monitoring. There is no yen cash; "cash" in the exchange rule means foreign-currency cash ([ADR 0036](../../decisions/0036-no-yen-cash.md)) ([ADR 0033](../../decisions/0033-digital-yen-two-tier-cbdc.md)).
 
 ## Scope
 
@@ -118,7 +118,7 @@ An address that loses its registration is **no longer frozen** (ADR 0031): whoev
 
 住民と法人は、それぞれ**登録済みのアドレスを1つ**持つ。日本銀行が銀行に発行し、銀行と免許を受けた両替業者が配るデジタル円では、登録済みのアドレスから未登録のアドレスへの送金は、**送り手ごと・期間ごとの合計額**の上限(法定のパラメータ)までしかできない。コントラクトが送り手の合計を数えるので、小分けにしても意味がない。この上限が「現金のように使える範囲」である。要人のアドレスの上限は0である。銀行と免許を受けた両替業者は上限の対象外だが、未登録のアドレスに送れるのは受取人本人の外貨や現金を両替する場合だけである。国庫は登録済みのアドレスにだけ支払う。それ以外は止めない: 未登録のアドレスからの送金は自由で、公開されており、後から確認する([ADR 0031](../../decisions/0031-registered-address-transfer-rule.md))。没収はしない。登録を失ったアドレスは凍結されず、未登録のアドレスになるだけである。そのアドレスにある土地と株式、停止中のアドレスにあるもの、紛失した鍵の先にあるものは、意図的に重い承継の手続き(登録者、過去の流れの調査、裁判所、マルチシグ、公開の待機期間、持ち主の拒否権)でしか動かない。
 
-**法的な前提(ユーザー):** `ResidentLink`(またはその他の登録の種類)と結びついていないアドレスで所得を受け取ることは違法である。上限の範囲での未登録のアドレスとの取引は適法で、後から確認する(ADR 0031)。それ以外のお金のトークン(外国のステーブルコイン、民間の円建てステーブルコイン、銀行の預金トークン)の国内での決済利用は禁止し、その保有は監視強化の対象とする([ADR 0033](../../decisions/0033-digital-yen-two-tier-cbdc.md))。
+**法的な前提(ユーザー):** `ResidentLink`(またはその他の登録の種類)と結びついていないアドレスで所得を受け取ることは違法である。上限の範囲での未登録のアドレスとの取引は適法で、後から確認する(ADR 0031)。それ以外のお金のトークン(外国のステーブルコイン、民間の円建てステーブルコイン、銀行の預金トークン)の国内での決済利用は禁止し、その保有は監視強化の対象とする。円の現金はなく、両替のルールでいう「現金」は外貨の現金を指す([ADR 0036](../../decisions/0036-no-yen-cash.md))([ADR 0033](../../decisions/0033-digital-yen-two-tier-cbdc.md))。
 
 ## スコープ
 

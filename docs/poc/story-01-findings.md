@@ -32,7 +32,7 @@ On chain, the year's 99 transfers used 4,904,289 gas in total. On today's low-co
 
 ### 0.1 Banks drop out of each payment (they stay at the gate: see 0.13)
 
-P1. [O] No bank took part in any of the year's 99 transfers: salary, premiums, rent, shopping, refund or tax. Each salary transfer cost 48,511 gas, paid to the chain (its validators or operator), not to a bank (`gasUsed` in `actions.jsonl`). *Note (2026-12-12): the run simplified two exchanges as mints: A's opening 300,000 in cash and employer X's 5,000,000 of customer receipts. In the two-tier model both pass through a bank or a licensed exchanger (0.13). "No bank took part" holds for the 99 payments, not for money entering the chain.*
+P1. [O] No bank took part in any of the year's 99 transfers: salary, premiums, rent, shopping, refund or tax. Each salary transfer cost 48,511 gas, paid to the chain (its validators or operator), not to a bank (`gasUsed` in `actions.jsonl`). *Note (2026-12-12): the run simplified two exchanges as mints: A's opening 300,000 in cash (with no yen cash, read it as an initial balance, [ADR 0036](../decisions/0036-no-yen-cash.md)) and employer X's 5,000,000 of customer receipts. In the two-tier model both pass through a bank or a licensed exchanger (0.13). "No bank took part" holds for the 99 payments, not for money entering the chain.*
 P2. [C] **Fee revenue moves from banks to the chain.** Today companies pay banks for every payroll and supplier transfer (often a few hundred yen per transfer to another bank). Municipalities also pay banks for collecting taxes and for acting as their designated bank (指定金融機関); banks have been raising these fees and some have withdrawn from the role. Here the employer paid salary and the treasury received tax directly. The cost per transfer becomes the chain fee: roughly a yen or less on today's low-cost chains, depending on the chain chosen.
 P3. [C] **Bigger than fees: deposits.** The salary account is the base of a bank's cheap, stable retail deposits, which fund its loans, and net interest income is the main revenue of Japanese banks. If salaries land in wallets instead, retail deposits leave banks, their funding shrinks, and so does the credit they can create. Central-bank digital currency debates raise the same concern; holding limits have been proposed for a digital euro for this reason.
 P4. [C] **Where the money ends up: on the central bank's balance sheet.** The digital yen is the Bank of Japan's liability. When people turn deposits into digital yen, their bank pays the Bank of Japan out of its reserve account, so banks lose the funds as well as the customer, one for one. They must replace that funding: borrow from the Bank of Japan, raise money from investors, or pay interest to win deposits back. The digital yen pays no interest, so the margin on it is the Bank of Japan's seigniorage, which flows to the national treasury (国庫納付金), not to banks or private issuers. *(The first version assumed private stablecoins, where the outcome depended on their reserves; that question no longer arises.)*
@@ -40,7 +40,7 @@ P5. [C] **The main bank's information monopoly ends.** Today the bank that recei
 P6. [C] **Identity checks move from banks to the state.** Banks today carry the cost of identity checks and anti-money-laundering on account opening. Here identity is the municipality's `ResidentLink`. Banks' compliance cost falls, and so does their role as gatekeeper. What banks must still check is open (P43).
 P7. [C] **Once the money is legal tender, the choice of chain becomes a question about the currency.** Paying chain fees is inherent in using a chain; compared with today's bank fees they are far lower (P2). What matters is who sets the chain's rules and how fees behave: on a global chain used directly, Japan cannot set its rules and fees can spike with worldwide congestion. A national L1 would fix both but let the state control the record it is meant to be watched by. The premise is therefore a globally shared security layer with a national rule layer on top: an L2 on Ethereum or a Polkadot parachain ([ADR 0034](../decisions/0034-layered-chain-premise.md)). *(Rewritten 2026-12-12; the first version said fee revenue "flows abroad", which overstated a cost inherent in the premise.)*
 P8. [C] **Payday can disappear.** When a transfer costs almost nothing, wages can be paid daily or continuously; monthly pay is partly a product of batch bank transfers. Combined with the running tax figure (item 7), tax could be settled per payment.
-P9. [C] **Industries around bank payments shrink:** the interbank clearing network (全銀システム), payroll outsourcing, ATMs and cash logistics (ATMs may survive as exchange points, P42), branch networks, salary-advance services, and bank jobs. Companies' accounting work of matching bank statements to invoices is automated by the chain.
+P9. [C] **Industries around bank payments shrink:** the interbank clearing network (全銀システム), payroll outsourcing, ATMs and cash logistics (there is no yen cash, [ADR 0036](../decisions/0036-no-yen-cash.md)), branch networks, salary-advance services, and bank jobs. Companies' accounting work of matching bank statements to invoices is automated by the chain.
 P10. [C] **New risks:** the digital yen cannot fail the way a private issuer can, so issuer risk and deposit insurance stop mattering for it. The new risk is a **digital bank run**: with no holding cap, deposits can move into digital yen instantly, so a run on a bank is faster than today. Monetary policy that works through bank lending may weaken, and the Bank of Japan must supply base money more directly (P40).
 P11. [C] **Today's precursors:** Japan has allowed salary payment to licensed fund-transfer accounts since April 2023 (給与のデジタル払い), yen stablecoins began to be issued in 2025, and the Bank of Japan has run a CBDC pilot since April 2023. web3state skips the private options and makes the central bank's own digital money the default.
 
@@ -76,7 +76,7 @@ P24. [C] **Statistics become full counts.** Wage statistics today come from surv
 
 ### 0.6 New intermediaries replace the old ones
 
-P25. [C] **Intermediaries are replaced, not removed:** banks and licensed exchangers that hand out the digital yen and take it back (the second tier), exchangers for cash in and out (A's opening exchange is the new ATM), wallet providers, key custody and recovery services, chain operators (P7), chain-analytics firms and indexers (the tax office's script is itself an indexer), and tax apps.
+P25. [C] **Intermediaries are replaced, not removed:** banks and licensed exchangers that hand out the digital yen and take it back (the second tier), exchangers for foreign currency in and out, wallet providers, key custody and recovery services, chain operators (P7), chain-analytics firms and indexers (the tax office's script is itself an indexer), and tax apps.
 P26. [C] **The "main bank" becomes the "main wallet".** Whoever provides the wallet A uses every day sees A's behaviour first and can sell services on it. That could be banks, telecom or platform companies, or the state. The money in every wallet is the same digital yen (deposit tokens and private stablecoins are not used for domestic payments), so wallet providers compete on service, not on whose money they hold. The risk of concentration moves; it does not disappear.
 P27. [C] **Key management becomes a basic life risk.** Losing the key is like losing the salary account. The design has successor and suspension paths (ADR 0032), but everyday recovery services will become an industry.
 P28. [O] The tax office's assessment used only public logs. [C] Anyone can run the same analysis, so private firms can profile addresses at scale. This is a new industry and a new risk, and **the state loses its monopoly over its own tax data**.
@@ -131,7 +131,7 @@ P40. **Thesis.** In web3state, the mechanism that automatically gathers deposits
 | Banks and their staff | Possible new roles: handing out the digital yen (second tier), wallets, lenders using public data | Fees, deposits and the information monopoly lost |
 | Card companies, payroll vendors, tax and social-insurance professionals, credit bureaus, guarantee companies, collection agents | Pivots toward individuals and public-data services | Core value shrinks |
 | Public back-office staff | Work moves to disputes and rule maintenance | Collection and matching work disappears |
-| People not on the chain (the digitally excluded, some elderly) | Not in this run | A two-tier society is a risk; check in step 3 |
+| People not on the chain | Not in this run | Today's elderly learning wallets is out of scope (a transition problem, [ADR 0036](../decisions/0036-no-yen-cash.md)). Open: people who cannot operate a wallet in any generation (dementia, some disabilities, children) |
 
 ### 0.13 Banks in the two-tier digital yen (2026-12-12)
 
@@ -145,16 +145,16 @@ P41. [C] **What banks lose:**
 
 P42. [C] **What banks keep or gain:**
 - **the gate between the tiers:** only banks obtain digital yen from the Bank of Japan and return it, against their reserve accounts. Every yen in a wallet came through a bank, directly or through a licensed exchanger that a bank supplies;
-- **cash in and out:** exchanging cash and digital yen at counters and ATMs, so ATMs may survive as exchange points (this corrects P9);
+- **foreign currency in and out:** exchanging foreign currency, including visitors' foreign cash, and digital yen. *(The first version said ATMs may survive as yen cash exchange points; there is no yen cash, [ADR 0036](../decisions/0036-no-yen-cash.md).)*
 - **interest-bearing deposits:** the digital yen pays no interest, so people who want interest deposit it in a bank, and banks compete on the rate;
 - **lending,** including the large-value domain where supervised credit creation may remain (P40), with credit assessment that can use public chain data (P5);
 - **wallets and services** (P26), in competition with non-bank providers.
 
 P43. [C] **Open points:**
-- **Identity checks and anti-money-laundering.** Real two-tier CBDC designs put these on the intermediaries. In web3state, identity is `ResidentLink` and flows are public (P6). What banks must still check, for example the source of a large cash exchange, is not decided.
+- **Identity checks and anti-money-laundering.** Real two-tier CBDC designs put these on the intermediaries. In web3state, identity is `ResidentLink` and flows are public (P6). What banks must still check, for example the source of a large foreign-currency exchange, is not decided.
 - **Funding when deposits leave.** Banks can borrow from the Bank of Japan (against what collateral, at what rate?), raise money from investors, or pay interest. This is the base of P40 and is not designed yet.
 - **A digital bank run** (P10). With no holding cap, what stops a run on one bank, and can the Bank of Japan lend as the last resort fast enough?
-- **Who pays for the second tier.** Today banks bear the cost of distributing banknotes and recover it through deposit income. Without that income, who pays for counters, ATMs and exchange?
+- **Who pays for the second tier.** Today banks bear the cost of distributing banknotes and recover it through deposit income. Without that income, who pays for exchange and wallets? (With no yen cash, [ADR 0036](../decisions/0036-no-yen-cash.md), banknote distribution itself disappears.)
 
 ## Sources to verify (before the paper)
 
@@ -224,7 +224,7 @@ P43. [C] **Open points:**
 35. [O] The chain shows that money came from a corporation. It does not show whether it was salary, a fee, a refund, an insurance payout or a loan.
 36. [C] Corporate receipts that are not income: refunds, insurance payouts, loans, sales of used goods to a company, expense reimbursements, and cash exchange through a licensed exchanger that is a registered corporation. The exchanger case would make every cash exchange look like income. The registry's existing exempt mark (ADR 0031) would let the tax office exclude those senders.
 37. [C] The type of income (salary, business, miscellaneous) cannot be told from the transfer. It matters because the employment income deduction (給与所得控除) applies only to salary. A freelancer paid by companies would wrongly get it.
-38. [C] Income not from corporations is not captured: rent or fees from individuals, income from abroad, and cash.
+38. [C] Income not from corporations is not captured: rent or fees from individuals, income from abroad, and cash. *(There is no yen cash, [ADR 0036](../decisions/0036-no-yen-cash.md); what remains is individuals, abroad, foreign currency and barter.)*
 39. [O] The effect was tiny. The 5,000 refund changed income tax by 400 yen and resident tax by 700 yen. [C] A de minimis threshold could save both sides the trouble of a statement.
 
 ## 8. The implementation
@@ -252,7 +252,7 @@ P43. [C] **Open points:**
 54. The burden of explaining exceptions moves to residents, and disputes over the presumption become possible.
 55. Pay becomes visible, and a person's network becomes visible from one address (noted briefly).
 56. Deductions are not on the chain, so paperwork remains.
-57. Fairness. Income on the chain is fully visible, but income off the chain (cash, abroad, unregistered) is not. Ordinary employees become the most transparent taxpayers.
+57. Fairness. Income on the chain is fully visible, but income off the chain (cash, abroad, unregistered) is not. *(With no yen cash, [ADR 0036](../decisions/0036-no-yen-cash.md), the largest off-chain channel disappears.)* Ordinary employees become the most transparent taxpayers.
 58. Tax depends on the registry being correct. An unregistered or wrongly registered company changes the result.
 59. The tax rules themselves are as complex as today. Only the data collection changed.
 
@@ -303,7 +303,7 @@ P43. [C] **Open points:**
 
 ### 0.1 個々の支払いから銀行が外れる(入口には残る: 0.13を参照)
 
-P1. [観察] 1年間の送金99件(給与、保険料、家賃、買い物、返金、納税)のどれにも、銀行は関わりませんでした。給与の送金1回にかかったガスは48,511で、手数料は銀行ではなくチェーン(バリデーターや運営者)に払われました(`actions.jsonl` の `gasUsed`)。*注記(2026-12-12): 実行では、2つの両替を発行(mint)として簡略化した。Aの最初の現金30万円と、勤務先Xの売上500万円である。二層構造では、どちらも銀行か免許を受けた両替業者を通る(0.13)。「銀行は関わらなかった」が当てはまるのは99件の支払いであり、チェーンへのお金の入口ではない。*
+P1. [観察] 1年間の送金99件(給与、保険料、家賃、買い物、返金、納税)のどれにも、銀行は関わりませんでした。給与の送金1回にかかったガスは48,511で、手数料は銀行ではなくチェーン(バリデーターや運営者)に払われました(`actions.jsonl` の `gasUsed`)。*注記(2026-12-12): 実行では、2つの両替を発行(mint)として簡略化した。Aの最初の現金30万円(円の現金はないので、最初の残高と読む、[ADR 0036](../decisions/0036-no-yen-cash.md))と、勤務先Xの売上500万円である。二層構造では、どちらも銀行か免許を受けた両替業者を通る(0.13)。「銀行は関わらなかった」が当てはまるのは99件の支払いであり、チェーンへのお金の入口ではない。*
 P2. [考察] **手数料収入が、銀行からチェーンへ移ります。** 今、企業は給与や取引先への振込のたびに銀行へ手数料を払っています(他行宛てでは1件数百円のことが多い)。市区町村も、税の収納や指定金融機関の業務に対して銀行へ手数料を払っています。この手数料は引き上げが続き、指定金融機関から撤退する銀行も出ています。今回は、会社は給与を直接払い、公金口座は税を直接受け取りました。1件あたりのコストはチェーンの手数料になり、選ぶチェーンにもよりますが、今の低コストなチェーンなら1円程度かそれ以下です。
 P3. [考察] **手数料より大きいのは預金です。** 給与口座は、銀行にとって安くて安定した個人預金の基盤です。その預金で貸出をまかない、日本の銀行の主な収益は預金と貸出の利ざやです。給与が銀行ではなくウォレットに入れば、個人預金が銀行から出ていき、資金の調達が細り、銀行が生み出せる信用も縮みます。中央銀行デジタル通貨の議論でも同じ懸念があり、デジタルユーロではこの理由から保有上限が提案されています。
 P4. [考察] **お金の行き先は、中央銀行のバランスシートです。** デジタル円は日本銀行の負債です。人が預金をデジタル円に替えると、その銀行は日本銀行の当座預金から支払うので、銀行は顧客だけでなく資金も同じ額だけ失います。銀行はその資金を埋める必要があります。日本銀行から借りる、投資家から集める、利子を払って預金を取り戻す、のいずれかです。デジタル円には利子が付かないので、その利ざやは日本銀行の通貨発行益になり、銀行や民間の発行体ではなく国庫に入ります(国庫納付金)。*(最初の版は民間のステーブルコインを前提にしており、結果は裏付け資産次第だった。その問いはもう生じない。)*
@@ -311,7 +311,7 @@ P5. [考察] **メインバンクの情報の独占が終わります。** 今�
 P6. [考察] **本人確認が、銀行から国へ移ります。** 今は、口座開設時の本人確認とマネーロンダリング対策の費用を銀行が負っています。ここでは、本人確認は市区町村の `ResidentLink` です。銀行の管理コストは下がりますが、門番としての役割もなくなります。それでも銀行が確かめるべきことは未決です(P43)。
 P7. [考察] **お金が法定通貨になると、チェーンの選択は通貨の問題になります。** チェーンを使う以上、手数料を払うのは前提で、今の銀行の手数料と比べればずっと安くなります(P2)。問題は、誰がチェーンのルールを決め、手数料がどう振る舞うかです。世界規模のチェーンを直接使うと、日本はルールを決められず、世界のどこかの混雑で手数料が跳ね上がりえます。国独自のL1なら両方を解決できますが、見張られるはずの国家が記録を握ることになります。そこで前提は、世界で共有する安全性の層の上に国のルールの層を置く構造とします。実装はEthereumのL2か、Polkadotのパラチェーンです([ADR 0034](../decisions/0034-layered-chain-premise.md))。*(2026-12-12に書き直した。最初の版は手数料の収入が「海外へ流れる」と書いており、前提に含まれる費用を大きく見せていた。)*
 P8. [考察] **給料日がなくなりえます。** 送金にほとんど費用がかからなければ、給与を毎日、あるいは連続的に払えます。月1回の給与は、銀行の一括振込の産物という面もあります。その時点の税額の表示(項目7)と組み合わせれば、支払いのたびに税を精算することもできます。
-P9. [考察] **銀行の決済まわりの産業が縮みます。** 全銀システム、給与計算の代行、ATMと現金の輸送(ATMは交換の場所として残りうる、P42)、支店網、給与前払いサービス、銀行の雇用です。企業の経理での、入金と請求の照合作業(消込)も、チェーンで自動化されます。
+P9. [考察] **銀行の決済まわりの産業が縮みます。** 全銀システム、給与計算の代行、ATMと現金の輸送(円の現金はない、[ADR 0036](../decisions/0036-no-yen-cash.md))、支店網、給与前払いサービス、銀行の雇用です。企業の経理での、入金と請求の照合作業(消込)も、チェーンで自動化されます。
 P10. [考察] **新しいリスク:** デジタル円は民間の発行体のようには破綻しないので、発行体のリスクも預金保険も、デジタル円については問題になりません。新しいリスクは**デジタルな取り付け騒ぎ**です。保有上限がないので、預金は一瞬でデジタル円に移せ、銀行への取り付けは今より速く起こりえます。銀行の貸出を通じて効く金融政策が弱まるおそれがあり、日本銀行はより直接に元のお金を供給する必要があります(P40)。
 P11. [考察] **今の世界での前触れ:** 日本では2023年4月から、資金移動業者の口座への給与の支払い(給与のデジタル払い)が認められ、2025年には円建てステーブルコインの発行が始まりました。日本銀行は2023年4月からCBDCのパイロット実験を行っています。web3stateは、民間の選択肢を飛ばして、中央銀行自身のデジタルなお金を標準にします。
 
@@ -347,7 +347,7 @@ P24. [考察] **統計が全数になります。** 今の賃金統計は調査�
 
 ### 0.6 新しい仲介者が古い仲介者に代わる
 
-P25. [考察] **仲介者はなくなるのではなく、入れ替わります。** 新しい仲介者は次のとおりです。デジタル円を配り、引き取る銀行と免許を受けた両替業者(二層目)、現金の出し入れをする交換業者(Aの最初の交換が新しいATM)、ウォレットの提供者、鍵の保管と復旧のサービス、チェーンの運営者(P7)、チェーン分析の会社やインデクサー(税務署のスクリプト自体がインデクサー)、税のアプリ。
+P25. [考察] **仲介者はなくなるのではなく、入れ替わります。** 新しい仲介者は次のとおりです。デジタル円を配り、引き取る銀行と免許を受けた両替業者(二層目)、外貨の出し入れをする交換業者、ウォレットの提供者、鍵の保管と復旧のサービス、チェーンの運営者(P7)、チェーン分析の会社やインデクサー(税務署のスクリプト自体がインデクサー)、税のアプリ。
 P26. [考察] **「メインバンク」が「メインウォレット」になります。** Aが毎日使うウォレットを提供する者が、Aの行動を最初に知り、それをもとにサービスを売れます。それは銀行かもしれず、通信会社やプラットフォーム企業かもしれず、国かもしれません。どのウォレットの中身も同じデジタル円なので(預金トークンと民間のステーブルコインは国内の支払いに使わない)、ウォレットの提供者は、誰のお金を持つかではなくサービスで競います。集中のリスクは移るだけで、なくなりません。
 P27. [考察] **鍵の管理が、暮らしの基本的なリスクになります。** 鍵をなくすことは、給与口座をなくすことに近いです。設計には承継と停止の経路があります(ADR 0032)が、日常の復旧サービスが産業になります。
 P28. [観察] 税務署の計算は公開ログだけを使いました。[考察] 誰でも同じ分析ができるので、民間の会社が大規模にアドレスの人物像を作れます。これは新しい産業であり、新しいリスクです。そして、**国は自分の税のデータの独占を失います**。
@@ -402,7 +402,7 @@ P40. **命題。** web3stateでは、給与を通じて銀行に預金が自動�
 | 銀行とその職員 | 新しい役割の可能性: デジタル円を配る役(二層目)、ウォレット、公開データを使う貸し手 | 手数料、預金、情報の独占を失う |
 | カード会社、給与計算業者、税理士・社労士、信用情報機関、保証会社、収納代行 | 個人向けや公開データのサービスへの転換 | 中心の価値が縮む |
 | 公的部門の裏方の職員 | 仕事が争いへの対応とルールの維持へ移る | 収納と照合の仕事がなくなる |
-| チェーンを使えない人々(デジタルから取り残された人、一部の高齢者) | 今回の実行には含まれない | 二層の社会になるリスク。第3段階で確かめる |
+| チェーンを使えない人々 | 今回の実行には含まれない | 今の高齢者がウォレットを覚えることは対象外(移行の問題、[ADR 0036](../decisions/0036-no-yen-cash.md))。未決: どの世代にもウォレットを操作できない人(認知症、一部の障害、子ども) |
 
 ### 0.13 二層構造のデジタル円での銀行(2026-12-12)
 
@@ -416,16 +416,16 @@ P41. [考察] **銀行が失うもの:**
 
 P42. [考察] **銀行に残るもの・得るもの:**
 - **二層の間の入口:** 日本銀行からデジタル円を受け取り、返せるのは銀行だけで、当座預金と引き換えに行う。ウォレットの中のデジタル円は、直接にせよ、銀行から供給を受けた免許を受けた両替業者を通じてにせよ、すべて銀行を通ってきたもの
-- **現金の出し入れ:** 窓口やATMで現金とデジタル円を交換する。ATMは交換の場所として残りうる(P9を訂正)
+- **外貨の出し入れ:** 訪問者の外貨の現金を含め、外貨とデジタル円を交換する。*(最初の版は、ATMが円の現金の交換の場所として残りうると書いた。円の現金はない、[ADR 0036](../decisions/0036-no-yen-cash.md)。)*
 - **利子の付く預金:** デジタル円には利子が付かないので、利子が欲しい人は銀行に預け、銀行は金利で競う
 - **貸出:** 監督された信用創造が残りうる巨額の取引の領域を含む(P40)。審査には公開されたチェーンのデータを使える(P5)
 - **ウォレットとサービス**(P26): 銀行以外の提供者と競う
 
 P43. [考察] **未決の論点:**
-- **本人確認とマネーロンダリング対策。** 現実の二層構造のCBDCの設計では、これは仲介機関が担う。web3stateでは本人確認は`ResidentLink`で、お金の流れは公開されている(P6)。それでも銀行が確かめるべきこと(例: 大口の現金両替の出所)は決まっていない。
+- **本人確認とマネーロンダリング対策。** 現実の二層構造のCBDCの設計では、これは仲介機関が担う。web3stateでは本人確認は`ResidentLink`で、お金の流れは公開されている(P6)。それでも銀行が確かめるべきこと(例: 大口の外貨両替の出所)は決まっていない。
 - **預金が出ていったときの資金調達。** 銀行は、日本銀行から借りる(担保は何か、金利はいくらか)、投資家から集める、利子を払う、のいずれかをとれる。これはP40の土台だが、まだ設計していない。
 - **デジタルな取り付け騒ぎ**(P10)。保有上限がないとき、1つの銀行への取り付けを何が止めるのか。日本銀行は最後の貸し手として十分速く貸せるのか。
-- **二層目の費用を誰が払うか。** 今は、銀行が日本銀行券を配る費用を負い、預金の収益で回収している。その収益がなくなったとき、窓口、ATM、両替の費用は誰が払うのか。
+- **二層目の費用を誰が払うか。** 今は、銀行が日本銀行券を配る費用を負い、預金の収益で回収している。その収益がなくなったとき、両替とウォレットの費用は誰が払うのか(円の現金はないので、[ADR 0036](../decisions/0036-no-yen-cash.md)、銀行券を配る仕事そのものはなくなる)。
 
 ## 確認すべき出典(論文の前に)
 
@@ -495,7 +495,7 @@ P43. [考察] **未決の論点:**
 35. [観察] チェーンから分かるのは「法人からの入金」ということだけです。給与・報酬・返金・保険金・借入金のどれかは分かりません。
 36. [考察] 法人からの入金でも所得でないものには、返金、保険金、借入金、会社への中古品の売却、経費の立替精算、そして登録法人である交換業者を通じた現金の交換があります。交換業者の場合は、現金を交換するたびに所得に見えてしまいます。登録簿にすでにある免除の印(ADR 0031)を使えば、税務署はその送金元を除外できます。
 37. [考察] 所得の種類(給与・事業・雑)は、送金からは分かりません。給与所得控除は給与にしか使えないので、この違いは重要です。会社から報酬を受けるフリーランスに、誤って給与所得控除が適用されてしまいます。
-38. [考察] 法人以外からの所得は拾えません。個人からの家賃や報酬、海外からの所得、現金がこれに当たります。
+38. [考察] 法人以外からの所得は拾えません。個人からの家賃や報酬、海外からの所得、現金がこれに当たります。*(円の現金はない、[ADR 0036](../decisions/0036-no-yen-cash.md)。残るのは、個人、海外、外貨、物々交換。)*
 39. [観察] 影響はごく小さく、5,000円の返金で変わったのは所得税400円、住民税700円でした。[考察] 少額なら申出を不要にする基準を設ければ、双方の手間が省けます。
 
 ## 8. 実装について
@@ -523,7 +523,7 @@ P43. [考察] **未決の論点:**
 54. 例外を説明する負担が住民に移り、推定をめぐる争いが起こりうる。
 55. 給与が見え、1つのアドレスからその人のつながりが見える(簡単に触れるにとどめます)。
 56. 控除の情報はチェーン上にないので、書類の手間が残る。
-57. 公平性。チェーン上の所得はすべて見えるが、チェーン外の所得(現金、海外、未登録)は見えない。普通の会社員が、いちばん透明な納税者になってしまう。
+57. 公平性。チェーン上の所得はすべて見えるが、チェーン外の所得(現金、海外、未登録)は見えない。*(円の現金はないので、[ADR 0036](../decisions/0036-no-yen-cash.md)、チェーン外の最大の経路はなくなる。)*普通の会社員が、いちばん透明な納税者になってしまう。
 58. 税額が登録簿の正しさに左右される。未登録の会社や誤って登録された会社があると、結果が変わる。
 59. 税のルール自体は今と同じくらい複雑なまま。変わったのはデータの集め方だけ。
 
