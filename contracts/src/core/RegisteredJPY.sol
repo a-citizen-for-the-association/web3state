@@ -2,13 +2,17 @@
 pragma solidity ^0.8.38;
 
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
-import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
 import {IOfficialContractRegistry} from "../interfaces/IOfficialContractRegistry.sol";
 
 /// @title RegisteredJPY
 /// @notice Reference digital yen for tests: the Bank of Japan's retail CBDC, distributed in two
 ///         tiers, carrying the transfer rule set by law (ADR 0033; provisional implementation).
-///         ISSUER_ROLE is the Bank of Japan, which issues and redeems only to and from banks.
+///         The issuer is the Bank of Japan, which issues and redeems only to and from banks.
+///
+///         No admin and no roles (ADR 0037, the closed list of money rules): the issuer and the
+///         successor-migration contract are fixed at deployment and can never be changed or
+///         added to. The issuer burns only its own holding (a bank redeems by sending digital yen
+///         to the issuer first); nobody can burn anyone else's balance.
 ///
 ///         Rule (ADR 0031):
 ///         - registered -> unregistered: within a cumulative cap per sender per period;
@@ -18,11 +22,14 @@ import {IOfficialContractRegistry} from "../interfaces/IOfficialContractRegistry
 ///         - suspended sender: nothing leaves except through the successor-migration contract;
 ///         - everything else is free and checked afterwards.
 /// @dev Spec: docs/state-design/certified-stablecoin/README.md ("Transfer rule").
-contract RegisteredJPY is ERC20, AccessControl {
-    bytes32 public constant ISSUER_ROLE = keccak256("ISSUER_ROLE");
-    /// @notice The successor-migration contract, which may move funds out of suspended or
-    ///         unregistered addresses on an executed heavy or light path.
-    bytes32 public constant MIGRATOR_ROLE = keccak256("MIGRATOR_ROLE");
+contract RegisteredJPY is ERC20 {
+    /// @notice The Bank of Japan (in production, its multisig contract, so that keys can be
+    ///         rotated inside it without any power here).
+    address public immutable issuer;
+    /// @notice The successor-migration contract, the only address that may move funds out of
+    ///         another address, and only on an executed light or heavy path under its own rules.
+    ///         Zero means migration is disabled.
+    address public immutable migrator;
 
     IOfficialContractRegistry public immutable registry;
 
@@ -31,31 +38,40 @@ contract RegisteredJPY is ERC20, AccessControl {
 
     bool private _migrating;
 
+    error NotIssuer();
+    error NotMigrator();
     error SenderSuspended();
     error VipCannotSendToUnregistered();
     error UnregisteredCapExceeded(uint256 alreadySent, uint256 amount, uint256 cap);
 
-    constructor(address issuer, IOfficialContractRegistry registry_) ERC20("Registered JPY (test)", "rJPY") {
+    constructor(address issuer_, address migrator_, IOfficialContractRegistry registry_)
+        ERC20("Registered JPY (test)", "rJPY")
+    {
+        issuer = issuer_;
+        migrator = migrator_;
         registry = registry_;
-        _grantRole(DEFAULT_ADMIN_ROLE, issuer);
-        _grantRole(ISSUER_ROLE, issuer);
     }
 
     function decimals() public pure override returns (uint8) {
         return 0; // 1 token = 1 yen
     }
 
-    function mint(address to, uint256 amount) external onlyRole(ISSUER_ROLE) {
+    function mint(address to, uint256 amount) external {
+        if (msg.sender != issuer) revert NotIssuer();
         _mint(to, amount);
     }
 
-    function burn(address from, uint256 amount) external onlyRole(ISSUER_ROLE) {
-        _burn(from, amount);
+    /// @notice Burns from the issuer's own holding only (redemption after a bank has sent the
+    ///         amount to the issuer).
+    function burn(uint256 amount) external {
+        if (msg.sender != issuer) revert NotIssuer();
+        _burn(issuer, amount);
     }
 
     /// @notice Moves funds for an executed successor migration (bypasses the sender checks,
     ///         which is the only way out of a suspended address).
-    function migrate(address from, address to, uint256 amount) external onlyRole(MIGRATOR_ROLE) {
+    function migrate(address from, address to, uint256 amount) external {
+        if (msg.sender != migrator || migrator == address(0)) revert NotMigrator();
         _migrating = true;
         _transfer(from, to, amount);
         _migrating = false;

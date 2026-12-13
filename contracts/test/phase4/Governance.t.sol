@@ -37,10 +37,10 @@ contract GovernanceTest is Test {
 
     function setUp() public {
         vm.warp(1_767_225_600); // 2026-01-01T00:00:00Z
-        registry = new OfficialContractRegistry(soumusho, 100_000, 30 days, 14 days);
+        registry = new OfficialContractRegistry(soumusho, address(0), address(0), 100_000, 30 days, 14 days);
         reg = IOfficialContractRegistry(address(registry));
         link = new ResidentLink("City", city, reg);
-        jpy = new RegisteredJPY(issuer, reg);
+        jpy = new RegisteredJPY(issuer, address(0), reg); // no migration in these tests
         treasury = new PublicTreasury(reg, IERC20(address(jpy)), officer);
 
         vm.startPrank(soumusho);

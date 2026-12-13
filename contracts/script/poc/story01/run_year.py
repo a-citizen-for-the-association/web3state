@@ -80,10 +80,10 @@ class Runner:
 def setup(run, a):
     t = ts_of(2027, 1, 1, 9)
     d = {}
-    d["registry"] = run.deploy(t, "src/core/OfficialContractRegistry.sol:OfficialContractRegistry", a.addr["soumusho"], CAP, CAP_PERIOD, SUSPENSION_WINDOW)
+    d["registry"] = run.deploy(t, "src/core/OfficialContractRegistry.sol:OfficialContractRegistry", a.addr["soumusho"], "0x0000000000000000000000000000000000000000", "0x0000000000000000000000000000000000000000", CAP, CAP_PERIOD, SUSPENSION_WINDOW)  # no Court/Diet in story 01
     d["residentLink"] = run.deploy(t + 10, "src/core/ResidentLink.sol:ResidentLink", "Sample City", a.addr["city"], d["registry"])
     d["corporateRegistration"] = run.deploy(t + 20, "src/corporate/CorporateRegistration.sol:CorporateRegistration", "Legal Affairs Bureau", a.addr["bureau"], d["registry"])
-    d["jpy"] = run.deploy(t + 30, "src/core/RegisteredJPY.sol:RegisteredJPY", a.addr["issuer"], d["registry"])
+    d["jpy"] = run.deploy(t + 30, "src/core/RegisteredJPY.sol:RegisteredJPY", a.addr["issuer"], "0x0000000000000000000000000000000000000000", d["registry"])  # no migration in story 01
     d["treasuryIncomeTax"] = run.deploy(t + 40, "src/public/PublicTreasury.sol:PublicTreasury", d["registry"], d["jpy"], a.addr["ntaController"])
     d["treasuryResidentTax"] = run.deploy(t + 50, "src/public/PublicTreasury.sol:PublicTreasury", d["registry"], d["jpy"], a.addr["cityTreasurer"])
     d["treasuryPension"] = run.deploy(t + 60, "src/public/PublicTreasury.sol:PublicTreasury", d["registry"], d["jpy"], a.addr["pensionController"])

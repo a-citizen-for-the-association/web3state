@@ -21,7 +21,9 @@ import {Kinds} from "../core/Kinds.sol";
 ///      Optional agents for shares (spec) are not implemented in this provisional version.
 contract ShareToken is ERC1155, AccessControl, IMigratableAsset {
     bytes32 public constant BUREAU_ROLE = keccak256("BUREAU_ROLE");
-    bytes32 public constant MIGRATOR_ROLE = keccak256("MIGRATOR_ROLE");
+    /// @notice The successor-migration contract, fixed at deployment (no role an admin could
+    ///         grant to anyone else, ADR 0037/0038).
+    address public immutable migrator;
 
     struct ShareClass {
         address corporation;
@@ -40,13 +42,15 @@ contract ShareToken is ERC1155, AccessControl, IMigratableAsset {
     event Issued(uint256 indexed classId, address indexed to, uint256 amount, bytes32 resolutionHash);
     event Cancelled(uint256 indexed classId, address indexed from, uint256 amount, bytes32 resolutionHash);
 
+    error NotMigrator();
     error NotCorporation();
     error NotEligibleHolder(address account);
     error HolderInactive(address account);
     error RestrictedTransferNotApproved();
 
-    constructor(address bureau, IOfficialContractRegistry registry_) ERC1155("") {
+    constructor(address bureau, address migrator_, IOfficialContractRegistry registry_) ERC1155("") {
         registry = registry_;
+        migrator = migrator_;
         _grantRole(DEFAULT_ADMIN_ROLE, bureau);
         _grantRole(BUREAU_ROLE, bureau);
     }
@@ -88,8 +92,8 @@ contract ShareToken is ERC1155, AccessControl, IMigratableAsset {
     /// @inheritdoc IMigratableAsset
     function migrateAll(address from, address[] calldata successors, uint16[] calldata sharesBps, bytes calldata)
         external
-        onlyRole(MIGRATOR_ROLE)
     {
+        if (msg.sender != migrator) revert NotMigrator();
         uint256[] memory held = _classesHeld[from];
         for (uint256 c; c < held.length; ++c) {
             uint256 classId = held[c];

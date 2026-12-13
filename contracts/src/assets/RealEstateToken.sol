@@ -30,7 +30,9 @@ contract RealEstateToken is ERC721Enumerable, AccessControl, IMigratableAsset {
     using SafeERC20 for IERC20;
 
     bytes32 public constant BUREAU_ROLE = keccak256("BUREAU_ROLE");
-    bytes32 public constant MIGRATOR_ROLE = keccak256("MIGRATOR_ROLE");
+    /// @notice The successor-migration contract, fixed at deployment (no role an admin could
+    ///         grant to anyone else, ADR 0037/0038).
+    address public immutable migrator;
 
     struct Parcel {
         bytes32 parcelHash;
@@ -74,6 +76,8 @@ contract RealEstateToken is ERC721Enumerable, AccessControl, IMigratableAsset {
     event SettlementOpened(uint256 indexed id, address indexed buyer, address indexed seller, uint256 price);
     event SettlementClosed(uint256 indexed id, bool completed);
 
+    error NotMigrator();
+    error NotCourt();
     error DirectTransferDisabled();
     error NotOwner();
     error NotEligibleOwner(address account);
@@ -87,8 +91,11 @@ contract RealEstateToken is ERC721Enumerable, AccessControl, IMigratableAsset {
     error BadAgents();
     error SettlementInvalid();
 
-    constructor(address bureau, IOfficialContractRegistry registry_, IERC20 jpy_) ERC721("Real Estate", "REAL") {
+    constructor(address bureau, address migrator_, IOfficialContractRegistry registry_, IERC20 jpy_)
+        ERC721("Real Estate", "REAL")
+    {
         registry = registry_;
+        migrator = migrator_;
         jpy = jpy_;
         _grantRole(DEFAULT_ADMIN_ROLE, bureau);
         _grantRole(BUREAU_ROLE, bureau);
@@ -223,13 +230,16 @@ contract RealEstateToken is ERC721Enumerable, AccessControl, IMigratableAsset {
 
     // ---------------- transfers without the owner's signature ----------------
 
-    /// @notice Auction, judgment, prescription, expropriation, forced sale. The decision hash
-    ///         refers to CaseRecordRegistry (or an anchored expropriation decision); it is not
-    ///         checked on-chain. A foreclosure clears the lien.
+    /// @notice Auction, judgment, prescription, expropriation, forced sale. Only the Court
+    ///         contract, carrying out a judgment approved by a panel of judges (ADR 0038); the
+    ///         bureau alone can no longer move anyone's property. The decision hash refers to the
+    ///         judgment. A foreclosure clears the lien.
+    /// @dev Provisional: expropriation is decided today by a prefecture's expropriation
+    ///      committee, not a court; here it also goes through the Court contract (backlog).
     function forceTransfer(uint256 tokenId, address to, bytes32 decisionHash, bytes32 kind, address[] calldata agents)
         external
-        onlyRole(BUREAU_ROLE)
     {
+        if (msg.sender != registry.court()) revert NotCourt();
         _requireEligible(to);
         address from = ownerOf(tokenId);
         if (kind == keccak256("Foreclosure")) {
@@ -245,8 +255,8 @@ contract RealEstateToken is ERC721Enumerable, AccessControl, IMigratableAsset {
     ///      token is re-issued as co-ownership share tokens (R3.9).
     function migrateAll(address from, address[] calldata successors, uint16[] calldata sharesBps, bytes calldata data)
         external
-        onlyRole(MIGRATOR_ROLE)
     {
+        if (msg.sender != migrator) revert NotMigrator();
         address[][] memory agentsPer = data.length == 0 ? new address[][](successors.length) : abi.decode(data, (address[][]));
         uint256 count = balanceOf(from);
         for (uint256 n; n < count; ++n) {

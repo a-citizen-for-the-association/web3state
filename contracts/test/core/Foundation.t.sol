@@ -8,10 +8,11 @@ import {ResidentLink} from "../../src/core/ResidentLink.sol";
 import {RegisteredJPY} from "../../src/core/RegisteredJPY.sol";
 import {SuccessorMigration, IMigratableJPY} from "../../src/core/SuccessorMigration.sol";
 import {Kinds} from "../../src/core/Kinds.sol";
+import {Institutions} from "../utils/Institutions.sol";
 
 /// @notice Minimal tests for the foundation (phase 1): registry, ResidentLink, the ADR 0031
 ///         transfer rule, and successor migration.
-contract FoundationTest is Test {
+contract FoundationTest is Institutions {
     uint256 constant CAP = 100_000; // yen per period
     uint64 constant PERIOD = 30 days;
     uint64 constant SUSPENSION_WINDOW = 14 days;
@@ -20,7 +21,6 @@ contract FoundationTest is Test {
     address soumusho = makeAddr("soumusho");
     address cityA = makeAddr("cityA");
     address cityB = makeAddr("cityB");
-    address court = makeAddr("court");
     address electionBoard = makeAddr("electionBoard");
     address fsa = makeAddr("fsa");
     address issuer = makeAddr("issuer");
@@ -38,11 +38,14 @@ contract FoundationTest is Test {
     SuccessorMigration migration;
 
     function setUp() public {
-        registry = new OfficialContractRegistry(soumusho, CAP, PERIOD, SUSPENSION_WINDOW);
+        _deployInstitutions();
+        registry = new OfficialContractRegistry(soumusho, address(court), address(diet), CAP, PERIOD, SUSPENSION_WINDOW);
         IOfficialContractRegistry reg = IOfficialContractRegistry(address(registry));
         linkA = new ResidentLink("City A", cityA, reg);
         linkB = new ResidentLink("City B", cityB, reg);
-        jpy = new RegisteredJPY(issuer, reg);
+        // The migration contract is deployed next; its address is fixed in the token (ADR 0037).
+        address predictedMigration = vm.computeCreateAddress(address(this), vm.getNonce(address(this)) + 1);
+        jpy = new RegisteredJPY(issuer, predictedMigration, reg);
         migration = new SuccessorMigration(soumusho, reg, IMigratableJPY(address(jpy)), WAITING);
 
         vm.startPrank(soumusho);
@@ -54,12 +57,6 @@ contract FoundationTest is Test {
         registry.setRegistrar(fsa, Kinds.FINANCIAL_VEHICLE);
         registry.grantRole(registry.VIP_MARKER_ROLE(), electionBoard);
         registry.grantRole(registry.EXEMPT_MARKER_ROLE(), fsa);
-        registry.grantRole(registry.COURT_ROLE(), court);
-        migration.grantRole(migration.COURT_ROLE(), court);
-        vm.stopPrank();
-
-        vm.startPrank(issuer);
-        jpy.grantRole(jpy.MIGRATOR_ROLE(), address(migration));
         vm.stopPrank();
 
         vm.startPrank(cityA);
@@ -164,6 +161,48 @@ contract FoundationTest is Test {
         assertEq(jpy.balanceOf(stranger), 0);
     }
 
+    // ---------------- issuer and migrator powers (ADR 0037) ----------------
+
+    function test_IssuerBurnsOnlyItsOwnHolding() public {
+        address bank = makeAddr("bank");
+        vm.prank(issuer);
+        jpy.mint(bank, 300_000);
+
+        // Redemption: the bank sends to the issuer, then the issuer burns its own holding.
+        vm.prank(bank);
+        jpy.transfer(issuer, 200_000);
+        vm.prank(issuer);
+        jpy.burn(200_000);
+        assertEq(jpy.balanceOf(issuer), 0);
+        assertEq(jpy.totalSupply(), 1_000_000 + 50_000 + 100_000);
+
+        // The issuer cannot burn more than it holds, so nobody else's balance can be burned.
+        vm.prank(issuer);
+        vm.expectRevert();
+        jpy.burn(1);
+        assertEq(jpy.balanceOf(alice), 1_000_000);
+    }
+
+    function test_OnlyIssuerMintsAndBurns() public {
+        vm.prank(alice);
+        vm.expectRevert(RegisteredJPY.NotIssuer.selector);
+        jpy.mint(alice, 1);
+        vm.prank(alice);
+        vm.expectRevert(RegisteredJPY.NotIssuer.selector);
+        jpy.burn(1);
+    }
+
+    function test_MigratorIsFixedToTheMigrationContract() public {
+        assertEq(jpy.migrator(), address(migration));
+        // Neither the issuer nor 総務省 can move anyone's funds directly.
+        vm.prank(issuer);
+        vm.expectRevert(RegisteredJPY.NotMigrator.selector);
+        jpy.migrate(alice, bob, 1);
+        vm.prank(soumusho);
+        vm.expectRevert(RegisteredJPY.NotMigrator.selector);
+        jpy.migrate(alice, bob, 1);
+    }
+
     function test_SuspendedSenderBlockedUntilLapse() public {
         vm.prank(cityA);
         registry.suspend(alice);
@@ -179,8 +218,7 @@ contract FoundationTest is Test {
     function test_ConfirmedSuspensionDoesNotLapse() public {
         vm.prank(cityA);
         registry.suspend(alice);
-        vm.prank(court);
-        registry.confirmSuspension(alice);
+        _judge(address(registry), abi.encodeCall(registry.confirmSuspension, (alice)));
         vm.warp(block.timestamp + SUSPENSION_WINDOW + 1);
         assertTrue(registry.isSuspended(alice));
     }
@@ -202,8 +240,7 @@ contract FoundationTest is Test {
         (address[] memory s, uint16[] memory b) = _heirs();
         vm.prank(cityA);
         uint256 id = migration.propose(alice, s, b, "");
-        vm.prank(court);
-        migration.approve(id);
+        _judge(address(migration), abi.encodeCall(migration.approve, (id)));
 
         vm.expectRevert(SuccessorMigration.WaitingPeriodNotOver.selector);
         migration.execute(id);
@@ -228,8 +265,7 @@ contract FoundationTest is Test {
         (address[] memory s, uint16[] memory b) = _heirs();
         vm.prank(cityA);
         uint256 id = migration.propose(alice, s, b, "");
-        vm.prank(court);
-        migration.approve(id);
+        _judge(address(migration), abi.encodeCall(migration.approve, (id)));
         vm.prank(alice);
         migration.veto(id);
         vm.warp(block.timestamp + WAITING);
@@ -240,13 +276,11 @@ contract FoundationTest is Test {
     function test_SuspendedAddressCannotVetoAndFundsMove() public {
         vm.prank(cityA);
         registry.suspend(alice); // key theft (R3.1)
-        vm.prank(court);
-        registry.confirmSuspension(alice);
+        _judge(address(registry), abi.encodeCall(registry.confirmSuspension, (alice)));
         (address[] memory s, uint16[] memory b) = _heirs();
         vm.prank(cityA);
         uint256 id = migration.propose(alice, s, b, "");
-        vm.prank(court);
-        migration.approve(id);
+        _judge(address(migration), abi.encodeCall(migration.approve, (id)));
         vm.prank(alice); // the thief holds the key
         vm.expectRevert(SuccessorMigration.SuspendedCannotVeto.selector);
         migration.veto(id);

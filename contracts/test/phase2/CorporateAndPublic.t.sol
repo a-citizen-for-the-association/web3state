@@ -14,6 +14,7 @@ import {PublicTreasury} from "../../src/public/PublicTreasury.sol";
 import {AnchorRegistry} from "../../src/public/AnchorRegistry.sol";
 import {CaseRecordRegistry} from "../../src/public/CaseRecordRegistry.sol";
 import {IPoliticalFund} from "../../src/interfaces/IPoliticalFund.sol";
+import {Institutions} from "../utils/Institutions.sol";
 
 contract MockFund is IPoliticalFund {
     IERC20 public immutable jpy;
@@ -32,12 +33,12 @@ contract MockFund is IPoliticalFund {
 }
 
 /// @notice Minimal tests for phase 2: corporations and public finance.
-contract CorporateAndPublicTest is Test {
+contract CorporateAndPublicTest is Institutions {
     address soumusho = makeAddr("soumusho");
     address city = makeAddr("city");
     address bureau = makeAddr("bureau"); // 法務局
     address fsa = makeAddr("fsa");
-    address court = makeAddr("court");
+    address courtClerk = makeAddr("courtClerk"); // registers case records
     address issuer = makeAddr("issuer");
     address accountingOfficer = makeAddr("accountingOfficer");
 
@@ -59,10 +60,11 @@ contract CorporateAndPublicTest is Test {
     CaseRecordRegistry cases;
 
     function setUp() public {
-        registry = new OfficialContractRegistry(soumusho, 100_000, 30 days, 14 days);
+        _deployInstitutions();
+        registry = new OfficialContractRegistry(soumusho, address(court), address(diet), 100_000, 30 days, 14 days);
         reg = IOfficialContractRegistry(address(registry));
         link = new ResidentLink("City", city, reg);
-        jpy = new RegisteredJPY(issuer, reg);
+        jpy = new RegisteredJPY(issuer, address(0), reg); // no migration in these tests
         bureauReg = new CorporateRegistration("Legal Affairs Bureau", bureau, reg);
         fsaReg = new CorporateRegistration("FSA", fsa, reg);
 
@@ -72,7 +74,6 @@ contract CorporateAndPublicTest is Test {
         registry.setRegistrar(address(bureauReg), Kinds.CORPORATION);
         registry.setRegistrar(address(fsaReg), Kinds.CORPORATION);
         registry.setRegistrar(soumusho, Kinds.PUBLIC_CONTRACT);
-        registry.grantRole(registry.COURT_ROLE(), court);
         vm.stopPrank();
 
         vm.startPrank(city);
@@ -96,7 +97,7 @@ contract CorporateAndPublicTest is Test {
         registry.register(address(treasury));
 
         anchors = new AnchorRegistry(reg);
-        cases = new CaseRecordRegistry(court);
+        cases = new CaseRecordRegistry(courtClerk);
 
         vm.startPrank(issuer);
         jpy.mint(address(corp), 1_000_000);
@@ -181,8 +182,7 @@ contract CorporateAndPublicTest is Test {
         vm.warp(block.timestamp + 30 days);
         vm.expectRevert(CorporateMultisig.ReplacementBlocked.selector);
         corp.executeReplacement(id);
-        vm.prank(court);
-        corp.courtApproveReplacement(id);
+        _judge(address(corp), abi.encodeCall(corp.courtApproveReplacement, (id)));
         corp.executeReplacement(id);
     }
 
@@ -247,7 +247,7 @@ contract CorporateAndPublicTest is Test {
     // ---------------- CaseRecordRegistry ----------------
 
     function test_ProtectedRecordNeedsReclassification() public {
-        vm.startPrank(court);
+        vm.startPrank(courtClerk);
         uint256 id = cases.register(
             "case-1", keccak256("Judgment"), keccak256("text"), CaseRecordRegistry.RetentionClass.Permanent, 0
         );

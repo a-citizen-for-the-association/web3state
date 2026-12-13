@@ -8,14 +8,19 @@ import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
 ///         Lookup A: which contracts are genuine official ones.
 ///         Lookup B: which addresses are registered, as one flag per registrar (an address is
 ///         registered while any flag is set), plus the VIP, suspended and exempt marks.
-/// @dev Spec: docs/state-design/certified-stablecoin/README.md; ADRs 0015, 0020, 0031, 0032.
+///         Court actions come only from the Court contract and legal parameters change only by
+///         the Diet contract, both fixed at deployment (ADR 0038): 総務省 cannot appoint a court
+///         or change the parameters.
+/// @dev Spec: docs/state-design/certified-stablecoin/README.md; ADRs 0015, 0020, 0031, 0032, 0038.
 contract OfficialContractRegistry is AccessControl {
     /// @notice Writes the VIP mark (election boards, the Cabinet Office).
     bytes32 public constant VIP_MARKER_ROLE = keccak256("VIP_MARKER_ROLE");
     /// @notice Writes the exempt mark for licensed exchangers and issuers (the FSA).
     bytes32 public constant EXEMPT_MARKER_ROLE = keccak256("EXEMPT_MARKER_ROLE");
-    /// @notice Confirms a suspension so that it does not lapse (courts).
-    bytes32 public constant COURT_ROLE = keccak256("COURT_ROLE");
+    /// @notice The Court contract: confirms and lifts suspensions.
+    address public immutable court;
+    /// @notice The Diet contract: changes the legal parameters.
+    address public immutable diet;
 
     // ---- Lookup A ----
     mapping(address contractAddress => bytes32 kind) public kindOf;
@@ -56,13 +61,17 @@ contract OfficialContractRegistry is AccessControl {
     error AlreadyFlagged();
     error NotFlagged();
     error ZeroPeriod();
+    error NotCourt();
+    error NotDiet();
 
-    constructor(address soumusho, uint256 cap, uint64 period, uint64 window) {
+    constructor(address soumusho, address court_, address diet_, uint256 cap, uint64 period, uint64 window) {
+        court = court_;
+        diet = diet_;
         _grantRole(DEFAULT_ADMIN_ROLE, soumusho);
         _setParameters(cap, period, window);
     }
 
-    // ---------------- Lookup A (総務省 only) ----------------
+    // ---------------- Lookup A and parameters ----------------
 
     function setContractKind(address contractAddress, bytes32 kind) external onlyRole(DEFAULT_ADMIN_ROLE) {
         kindOf[contractAddress] = kind;
@@ -74,7 +83,9 @@ contract OfficialContractRegistry is AccessControl {
         emit RegistrarSet(registrar, kind);
     }
 
-    function setParameters(uint256 cap, uint64 period, uint64 window) external onlyRole(DEFAULT_ADMIN_ROLE) {
+    /// @notice Legal parameters change only by a Diet bill (after its timelock).
+    function setParameters(uint256 cap, uint64 period, uint64 window) external {
+        if (msg.sender != diet) revert NotDiet();
         _setParameters(cap, period, window);
     }
 
@@ -133,14 +144,16 @@ contract OfficialContractRegistry is AccessControl {
         emit Suspended(account, msg.sender);
     }
 
-    function confirmSuspension(address account) external onlyRole(COURT_ROLE) {
+    function confirmSuspension(address account) external {
+        if (msg.sender != court) revert NotCourt();
         if (suspendedAt[account] == 0) revert NotFlagged();
         suspensionConfirmed[account] = true;
         emit SuspensionConfirmed(account);
     }
 
     /// @notice Lifts a suspension (e.g. after the heavy path has run). Court only.
-    function liftSuspension(address account) external onlyRole(COURT_ROLE) {
+    function liftSuspension(address account) external {
+        if (msg.sender != court) revert NotCourt();
         suspendedAt[account] = 0;
         suspensionConfirmed[account] = false;
         emit SuspensionLifted(account);

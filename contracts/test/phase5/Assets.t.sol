@@ -13,14 +13,14 @@ import {Kinds} from "../../src/core/Kinds.sol";
 import {RealEstateToken} from "../../src/assets/RealEstateToken.sol";
 import {ShareToken} from "../../src/assets/ShareToken.sol";
 import {ClearingContract} from "../../src/assets/ClearingContract.sol";
+import {Institutions} from "../utils/Institutions.sol";
 
 /// @notice Minimal tests for phase 5: real estate, shares and clearing.
-contract AssetsTest is Test {
+contract AssetsTest is Institutions {
     address soumusho = makeAddr("soumusho");
     address city = makeAddr("city");
     address bureau = makeAddr("bureau");
     address fsa = makeAddr("fsa");
-    address court = makeAddr("court");
     address issuer = makeAddr("issuer");
     address house = makeAddr("clearingHouse");
 
@@ -44,13 +44,16 @@ contract AssetsTest is Test {
     ClearingContract clearing;
 
     function setUp() public {
-        registry = new OfficialContractRegistry(soumusho, 100_000, 30 days, 14 days);
+        _deployInstitutions();
+        registry = new OfficialContractRegistry(soumusho, address(court), address(diet), 100_000, 30 days, 14 days);
         reg = IOfficialContractRegistry(address(registry));
         link = new ResidentLink("City", city, reg);
-        jpy = new RegisteredJPY(issuer, reg);
+        // The migration contract is deployed next; its address is fixed in the token (ADR 0037).
+        address predictedMigration = vm.computeCreateAddress(address(this), vm.getNonce(address(this)) + 1);
+        jpy = new RegisteredJPY(issuer, predictedMigration, reg);
         migration = new SuccessorMigration(soumusho, reg, IMigratableJPY(address(jpy)), 30 days);
-        land = new RealEstateToken(bureau, reg, IERC20(address(jpy)));
-        shares = new ShareToken(bureau, reg);
+        land = new RealEstateToken(bureau, address(migration), reg, IERC20(address(jpy)));
+        shares = new ShareToken(bureau, address(migration), reg);
         clearing = new ClearingContract(IERC1155(address(shares)), IERC20(address(jpy)), house);
 
         vm.startPrank(soumusho);
@@ -60,8 +63,6 @@ contract AssetsTest is Test {
         registry.setRegistrar(soumusho, Kinds.PUBLIC_CONTRACT);
         registry.setRegistrar(fsa, Kinds.FINANCIAL_VEHICLE);
         registry.register(address(land));
-        registry.grantRole(registry.COURT_ROLE(), court);
-        migration.grantRole(migration.COURT_ROLE(), court);
         migration.addAssetContract(address(land));
         migration.addAssetContract(address(shares));
         vm.stopPrank();
@@ -71,12 +72,9 @@ contract AssetsTest is Test {
         vm.prank(bureau);
         registry.register(corp);
         vm.startPrank(issuer);
-        jpy.grantRole(jpy.MIGRATOR_ROLE(), address(migration));
         jpy.mint(buyer, 50_000_000);
         vm.stopPrank();
         vm.startPrank(bureau);
-        land.grantRole(land.MIGRATOR_ROLE(), address(migration));
-        shares.grantRole(shares.MIGRATOR_ROLE(), address(migration));
         vm.stopPrank();
 
         address[5] memory people = [seller, buyer, agentS, agentB, bank];
@@ -181,8 +179,16 @@ contract AssetsTest is Test {
         land.approveAsAgent(id, bank);
         vm.prank(bank);
         land.setLien(id, keccak256("mortgage"));
+        // The bureau alone cannot move anyone's property (ADR 0038).
         vm.prank(bureau);
+        vm.expectRevert(RealEstateToken.NotCourt.selector);
         land.forceTransfer(id, buyer, keccak256("court-order"), keccak256("Foreclosure"), _one(agentB));
+        _judge(
+            address(land),
+            abi.encodeCall(
+                land.forceTransfer, (id, buyer, keccak256("court-order"), keccak256("Foreclosure"), _one(agentB))
+            )
+        );
         (,,,, address lender,) = land.parcels(id);
         assertEq(lender, address(0));
         assertEq(land.ownerOf(id), buyer);
@@ -209,8 +215,7 @@ contract AssetsTest is Test {
         agents[1] = _one(agentS);
         vm.prank(city);
         uint256 pid = migration.propose(seller, heirs, bps, abi.encode(agents));
-        vm.prank(court);
-        migration.approve(pid);
+        _judge(address(migration), abi.encodeCall(migration.approve, (pid)));
         vm.warp(block.timestamp + 30 days);
         migration.execute(pid);
         assertEq(land.balanceOf(heir1), 1);

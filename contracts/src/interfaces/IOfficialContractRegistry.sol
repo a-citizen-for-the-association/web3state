@@ -14,6 +14,8 @@ interface IOfficialContractRegistry {
     function isSuspended(address account) external view returns (bool);
     function unregisteredCap() external view returns (uint256);
     function capPeriod() external view returns (uint64);
+    function court() external view returns (address);
+    function diet() external view returns (address);
     function register(address account) external;
     function unregister(address account) external;
 }

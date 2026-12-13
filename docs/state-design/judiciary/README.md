@@ -66,6 +66,10 @@ Unchanged: it stays a separate contract because it needs stored state (it must r
 - **`dispose(id)`:** records disposal. **Rejected for `SpecialPreservation` and `Permanent`.** The class must be lowered first, which leaves a public trail (Round 3 adjustment).
 - **Known limit:** a hash does not keep the content. Preserving the content itself (for example, encrypted durable storage) is tracked in [`docs/BACKLOG.md`](../../BACKLOG.md).
 
+### `Court` contract (ADR 0038)
+
+Where other contracts need a court's action (confirming or lifting a suspension, approving the heavy path of a successor migration, approving a corporate signer replacement, a forced transfer of real estate), they accept it only from the `Court` contract, fixed in the registry at deployment. A judge proposes a judgment (case reference, judgment-text hash, one call); a panel of judges in office approves it; anyone executes it. Judges are appointed and dismissed only by the `Diet` contract, whose bills pass by a majority of members and execute after a public timelock. Provisional: one court, no appeals; Diet members fixed at deployment (in the final design, seated from election results). See [ADR 0038](../../decisions/0038-court-and-diet-contracts.md).
+
 ### Judgment enforcement (no new contract)
 
 1. A creditor holding a judgment applies to the court (off-chain).
@@ -146,6 +150,10 @@ Unchanged: it stays a separate contract because it needs stored state (it must r
 - **`reclassify(id, newClass)`:** 公開のイベント。
 - **`dispose(id)`:** 廃棄を記録する。**`SpecialPreservation`と`Permanent`に対しては拒否する。** まず区分を下げる必要があり、それが公開の痕跡を残す(Round 3の調整)。
 - **既知の限界:** ハッシュは中身を残さない。中身そのものの保存(暗号化した永続的な保存など)は[`docs/BACKLOG.md`](../../BACKLOG.md)で管理する。
+
+### `Court`コントラクト(ADR 0038)
+
+他のコントラクトが裁判所の操作を必要とする場面(停止の確定と解除、後継者への移転の重い経路の承認、会社の署名者の入れ替えの承認、不動産の強制的な移転)では、デプロイ時に登録簿に固定した`Court`コントラクトからの操作だけを受け付ける。裁判官が判決(事件の参照、判決文のハッシュ、1つの呼び出し)を提案し、在任中の裁判官の合議が承認し、誰でも実行できる。裁判官の任命と解任は`Diet`コントラクトだけができ、その法案は議員の過半数で可決し、公開のタイムロックの後に実行される。仮の形: 裁判所は1つで上訴はない。議員はデプロイ時に固定する(最終設計では選挙の結果から決まる)。[ADR 0038](../../decisions/0038-court-and-diet-contracts.md)を参照。
 
 ### 判決の執行(新しいコントラクトなし)
 

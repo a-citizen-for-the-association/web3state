@@ -34,7 +34,7 @@ contract CredentialsTest is Test {
     AgeCredential age;
 
     function setUp() public {
-        registry = new OfficialContractRegistry(soumusho, 100_000, 30 days, 14 days);
+        registry = new OfficialContractRegistry(soumusho, address(0), address(0), 100_000, 30 days, 14 days);
         reg = IOfficialContractRegistry(address(registry));
         link = new ResidentLink("City", city, reg);
         fakeLink = new ResidentLink("Fake", city, reg);

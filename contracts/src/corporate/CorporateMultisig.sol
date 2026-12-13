@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.38;
 
-import {IAccessControl} from "@openzeppelin/contracts/access/IAccessControl.sol";
 import {IOfficialContractRegistry} from "../interfaces/IOfficialContractRegistry.sol";
 
 /// @title CorporateMultisig
@@ -16,7 +15,6 @@ import {IOfficialContractRegistry} from "../interfaces/IOfficialContractRegistry
 ///      Simplification: confirmations are a bitmap over signer indices, so changing the signer
 ///      set leaves pending transactions with stale confirmations; resubmit them after a change.
 contract CorporateMultisig {
-    bytes32 public constant COURT_ROLE = keccak256("COURT_ROLE");
 
     struct Transaction {
         address to;
@@ -140,7 +138,7 @@ contract CorporateMultisig {
     }
 
     function courtApproveReplacement(uint256 id) external {
-        if (!IAccessControl(address(registry)).hasRole(COURT_ROLE, msg.sender)) revert NotCourt();
+        if (msg.sender != registry.court()) revert NotCourt(); // the Court contract (ADR 0038)
         _replacements[id].courtApproved = true;
         emit ReplacementCourtApproved(id);
     }
