@@ -8,7 +8,7 @@ User decisions for this run: **no withholding** (the employer pays gross); **(a)
 
 Each item is marked **[O]** (observed in the run, backed by the evidence files) or **[C]** (consideration: inferred from the run, not tested).
 
-**How to read:** part A shows today's version of the same year with every intermediary; section 0 lists the paradigm shifts that follow from it (P1–P43, by area); sections 1–11 are the procedural findings of the first version (items 1–59). Part A and section 0 were added after the user pointed out that the first version missed the most important one: **banks drop out of ordinary people's money flows** (see "Why this was missed" in [`story-direction.md`](story-direction.md)).
+**How to read:** part A shows today's version of the same year with every intermediary; section 0 lists the paradigm shifts that follow from it (P1–P48, by area); sections 1–11 are the procedural findings of the first version (items 1–59). Part A and section 0 were added after the user pointed out that the first version missed the most important one: **banks drop out of ordinary people's money flows** (see "Why this was missed" in [`story-direction.md`](story-direction.md)).
 
 ## A. Today's version of the same year: every intermediary
 
@@ -156,6 +156,39 @@ P43. [C] **Open points:**
 - **A digital bank run** (P10). With no holding cap, what stops a run on one bank, and can the Bank of Japan lend as the last resort fast enough?
 - **Who pays for the second tier.** Today banks bear the cost of distributing banknotes and recover it through deposit income. Without that income, who pays for exchange and wallets? (With no yen cash, [ADR 0036](../decisions/0036-no-yen-cash.md), banknote distribution itself disappears.)
 
+### 0.14 Other mechanisms the digital yen changes (2026-12-13)
+
+Beyond banks, making the money a Bank of Japan liability changes several mechanisms. Three items on Claude's list were decided separately: the critique of programmable legal tender ([ADR 0037](../decisions/0037-programmable-money-limits.md), with the Court and Diet contracts of [ADR 0038](../decisions/0038-court-and-diet-contracts.md)), whether to keep cash ([ADR 0036](../decisions/0036-no-yen-cash.md): no yen cash), and offline and disaster payment (out of scope, ADR 0036). The rest are recorded here. Each is stated against today's baseline. Magnitudes are hypotheses to test, not results.
+
+P44. [C] **The Bank of Japan's balance sheet becomes the allocator of credit.** When people move deposits into digital yen, their bank pays out of its reserve account at the Bank of Japan. The Bank of Japan's liabilities shift from reserves to digital yen. Its balance sheet grows only if it then lends to banks or buys assets.
+- **Today's baseline:** after quantitative easing, Japanese banks hold very large excess reserves (several hundred trillion yen), and the Bank of Japan holds about half of all government bonds. So banks can pay a first wave of deposit outflow out of excess reserves, without selling bonds or borrowing. The pressure starts only beyond that.
+- **Beyond that,** banks must borrow from the Bank of Japan, sell government bonds, or raise funds elsewhere. If the Bank of Japan fills the gap by lending or buying assets, **its choice of collateral and assets becomes the allocation of credit**: it decides which banks, loans and bonds are funded. This is the other face of P40's "direct supply by the state", and the standard critique of the Chicago Plan. It also ties the government bond market more closely to the Bank of Japan. That raises the question of monetary financing and of the Bank of Japan's independence (backlog).
+
+P45. [C] **The floor on interest rates is fixed at zero.** The digital yen pays no interest and has no holding cap. So a bank cannot pay depositors much below zero: they would move to digital yen.
+- **Today's baseline:** cash already sets such a floor. From 2016 to 2024 the policy rate was −0.1%, but ordinary deposit rates stayed at or above zero, because people could hold cash instead. Holding cash has costs (storage, theft), so the floor is slightly below zero.
+- **In web3state** there is no yen cash, and holding digital yen costs nothing, so the floor is exactly zero and firmer. In principle, abolishing cash would have allowed negative rates on the money itself, but the closed list ([ADR 0037](../decisions/0037-programmable-money-limits.md)) excludes negative interest on holdings. **The zero floor is therefore a deliberate choice of this state.** The price is a weaker monetary-policy tool in deep recessions.
+
+P46. [C] **Small firms and mortgages may face higher rates or less credit.** If deposits leave banks, banks' funding costs rise (P4, P43). Lending rates can then rise, or credit can tighten.
+- **Who is exposed:** Japanese small and medium-sized firms depend heavily on bank loans. Most housing loans come from banks, many at floating rates.
+- **The size depends on how much leaves.** With deposit rates near zero, savings in a bank earn little more than digital yen, so the outflow could be large. If banks pay a positive rate, people keep only spending money in digital yen. Published central bank studies give a wide range. This is a hypothesis for the paper, not a result.
+- **Offsets:**
+  - lending from the Bank of Japan to banks (P44);
+  - public lenders and credit guarantees, which already exist for small firms;
+  - cheaper credit assessment from public chain data (P5), since a small firm's cash flow is visible.
+- P40's route of "explaining the investment and collecting from convinced people" is hard for small firms. This group is therefore **the main weak point by group** (0.11).
+
+P47. [C] **Payment companies become wallet providers.** Fund-transfer businesses (e.g. PayPay), prepaid e-money (e.g. Suica, under the prepaid payment instruments rules) and yen stablecoin issuers (e.g. JPYC) can no longer hold domestic-payment balances as their own liability ([ADR 0033](../decisions/0033-digital-yen-two-tier-cbdc.md)). This extends P26.
+- **What they lose:** the float (income on customers' balances) and part of merchant fees (0.2).
+- **What they keep:** the interface. They compete as wallet providers on service. A Suica-like tap card becomes the way to use a digital yen wallet, including the capped allowance wallets of [ADR 0036](../decisions/0036-no-yen-cash.md).
+- **Open:** loyalty points. Points are not yen, but large point systems work like a private currency. It is not decided whether they count as "other money tokens" banned for domestic payments.
+
+P48. [C] **Seigniorage grows; deposit insurance shrinks.**
+- **Seigniorage:** the Bank of Japan pays nothing on the digital yen and earns on the assets behind it. The margin goes to the treasury (P4).
+  - Today the base is banknotes (around 120 trillion yen). With digital yen, the base is whatever people hold, which can be larger.
+  - The base includes **digital yen held abroad** ([ADR 0035](../decisions/0035-digital-yen-held-abroad.md)), as US dollar cash held abroad earns seigniorage for the United States.
+  - One design option: fund the second tier (exchange and wallets, the open point in P43) from this seigniorage.
+- **Deposit insurance:** digital yen carries no credit risk, so it needs no insurance. Deposits left in banks stay insured, but the insured base shrinks with them. The risk shifts to how fast deposits can run into digital yen (P10, P43).
+
 ## Sources to verify (before the paper)
 
 - Interbank transfer fees and the 2021 change to the interbank fee system (全銀ネット; the internal fee of 62 yen).
@@ -166,6 +199,7 @@ P43. [C] **Open points:**
 - Japan's rules on stablecoin reserves (amended Payment Services Act, 2023), digital salary payment (from April 2023), first yen stablecoin issuance (2025), and the Bank of Japan's CBDC pilot (from April 2023) and its design papers on two tiers and holding limits.
 - The 2019 improper surveying of the monthly labour survey and its effect on benefits.
 - Chain fee levels on low-cost chains, for the chain finally chosen.
+- For 0.14: the Bank of Japan's current-account balances and excess reserves, its share of government bonds, and banknotes in circulation; retail deposit rates during the 2016–2024 negative policy rate; central bank studies of deposit outflow to a CBDC and its effect on lending (BIS, ECB, Bank of England); small firms' dependence on bank loans and the floating-rate share of housing loans; the legal categories of fund-transfer businesses and prepaid payment instruments.
 
 ## 1. How the year ran
 
@@ -279,7 +313,7 @@ P43. [C] **Open points:**
 
 各項目には、**[観察]**(実行で確認でき、エビデンスで裏付けられるもの)か、**[考察]**(実行から推し量ったもので、試してはいないもの)の印を付けています。
 
-**読み方:** A部は、今の社会で同じ1年を過ごした場合を、すべての仲介者を含めて示します。第0節は、そこから生まれるパラダイムシフトを分野ごとに挙げます(P1〜P43)。第1〜11節は、最初の版の手続き面の気づきです(項目1〜59)。A部と第0節は、最初の版では最も重要な点が漏れていたと、ユーザーから指摘を受けて追加しました。その点とは、**普通の人のお金の流れから銀行が外れる**ことです(漏れた原因は[`story-direction.md`](story-direction.md)の「見落としの原因」を参照)。
+**読み方:** A部は、今の社会で同じ1年を過ごした場合を、すべての仲介者を含めて示します。第0節は、そこから生まれるパラダイムシフトを分野ごとに挙げます(P1〜P48)。第1〜11節は、最初の版の手続き面の気づきです(項目1〜59)。A部と第0節は、最初の版では最も重要な点が漏れていたと、ユーザーから指摘を受けて追加しました。その点とは、**普通の人のお金の流れから銀行が外れる**ことです(漏れた原因は[`story-direction.md`](story-direction.md)の「見落としの原因」を参照)。
 
 ## A. 今の社会で同じ1年を過ごすと: 間に入るすべての仲介者
 
@@ -427,6 +461,39 @@ P43. [考察] **未決の論点:**
 - **デジタルな取り付け騒ぎ**(P10)。保有上限がないとき、1つの銀行への取り付けを何が止めるのか。日本銀行は最後の貸し手として十分速く貸せるのか。
 - **二層目の費用を誰が払うか。** 今は、銀行が日本銀行券を配る費用を負い、預金の収益で回収している。その収益がなくなったとき、両替とウォレットの費用は誰が払うのか(円の現金はないので、[ADR 0036](../decisions/0036-no-yen-cash.md)、銀行券を配る仕事そのものはなくなる)。
 
+### 0.14 デジタル円で変わる、銀行以外の仕組み(2026-12-13)
+
+お金を日本銀行の負債にすると、銀行のほかにもいくつかの仕組みが変わる。Claudeの一覧のうち3つは別に決めた: プログラムされた法定通貨への批判([ADR 0037](../decisions/0037-programmable-money-limits.md)、[ADR 0038](../decisions/0038-court-and-diet-contracts.md)の裁判所と国会のコントラクトとともに)、現金を残すかどうか([ADR 0036](../decisions/0036-no-yen-cash.md): 円の現金はない)、オフラインと災害時の支払い(対象外、ADR 0036)。残りをここに記録する。どれも今の仕組みと比べて書く。大きさは検証すべき仮説であり、結果ではない。
+
+P44. [考察] **日本銀行のバランスシートが、信用の配分を決めるようになります。** 人が預金をデジタル円に移すと、その銀行は日本銀行の当座預金から支払います。日本銀行の負債は、当座預金からデジタル円に置き換わるだけです。バランスシートが膨らむのは、その後に銀行に貸すか資産を買う場合だけです。
+- **今の状況:** 量的緩和の結果、日本の銀行は非常に大きな超過準備(数百兆円)を持ち、日本銀行は国債全体の約半分を持っています。そのため銀行は、預金の流出の最初の波を、国債を売ったり借りたりせずに超過準備から払えます。圧力がかかるのは、それを超えてからです。
+- **それを超えると、** 銀行は日本銀行から借りるか、国債を売るか、ほかで資金を集める必要があります。日本銀行が貸出や資産の購入で穴を埋めるなら、**担保と資産の選び方が、そのまま信用の配分になります**。どの銀行、どの貸出、どの債券にお金が回るかを、日本銀行が決めることになるからです。これはP40の「国による直接の供給」の裏面であり、シカゴ・プランへの代表的な批判と同じです。国債市場と日本銀行の結びつきも強まり、財政ファイナンスの問題と、日本銀行の独立性の問題(BACKLOG)につながります。
+
+P45. [考察] **金利の下限が0に固定されます。** デジタル円には利子が付かず、保有上限もありません。そのため銀行は、預金者に0を大きく下回る金利を払えません。払えば預金者はデジタル円に移ります。
+- **今の状況:** 現金がすでにこの下限を作っています。2016年から2024年まで政策金利は−0.1%でしたが、普通の預金金利は0以上のままでした。現金を持つという逃げ道があったからです。現金を持つには費用(保管、盗難)がかかるので、下限は0よりわずかに下です。
+- **web3stateでは**円の現金がなく、デジタル円を持つ費用もないので、下限はちょうど0で、より固くなります。現金を廃止すれば、理屈の上ではお金そのものにマイナス金利をかけられます。しかし閉じた一覧([ADR 0037](../decisions/0037-programmable-money-limits.md))は、保有額へのマイナス金利を除いています。**したがって0の下限は、この国家の意図的な選択です。** その代償は、深い不況のときの金融政策の手段が弱くなることです。
+
+P46. [考察] **中小企業と住宅ローンは、金利が上がるか、借りにくくなるおそれがあります。** 預金が銀行から出ていくと、銀行の資金調達の費用が上がります(P4、P43)。その結果、貸出金利が上がるか、貸出が絞られえます。
+- **影響を受ける層:** 日本の中小企業は、銀行の借入への依存が大きいです。住宅ローンも大部分は銀行が貸しており、変動金利のものが多いです。
+- **大きさは、どれだけ出ていくかで決まります。** 預金金利が0に近いと、銀行に預けてもデジタル円とほとんど変わらないので、流出は大きくなりえます。銀行がプラスの金利を払えば、人はデジタル円には使う分だけを置きます。中央銀行が公表した研究の推計は幅が広いです。論文では結果ではなく仮説として扱います。
+- **埋め合わせ:**
+  - 日本銀行から銀行への貸出(P44)
+  - 中小企業向けにすでにある、公的な貸し手と信用保証
+  - 公開されたチェーンのデータによる、安い審査(P5)。中小企業のお金の流れが見えるからです。
+- P40の「投資先を説明して、納得した人から集める」道は、中小企業には難しいです。そのためこの層は、**層ごとに見たときの最大の弱点**です(0.11)。
+
+P47. [考察] **決済の事業者は、ウォレットの提供者になります。** 資金移動業者(例: PayPay)、前払式支払手段の電子マネー(例: Suica)、円建てステーブルコインの発行者(例: JPYC)は、国内の支払いに使う残高を自分の負債として持てなくなります([ADR 0033](../decisions/0033-digital-yen-two-tier-cbdc.md))。これはP26の延長です。
+- **失うもの:** 滞留資金(利用者の残高から得る収益)と、加盟店手数料の一部(0.2)。
+- **残るもの:** 利用者との接点です。ウォレットの提供者としてサービスで競います。Suicaのようなかざすカードが、デジタル円のウォレットを使う手段になります。[ADR 0036](../decisions/0036-no-yen-cash.md)の、上限付きの小遣いのウォレットもその一つです。
+- **未決:** ポイント。ポイントは円ではありませんが、大きなポイントの仕組みは民間の通貨のように働きます。国内の支払いに使えない「ほかのお金のトークン」に当たるかどうかは、決めていません。
+
+P48. [考察] **通貨発行益は増え、預金保険は縮みます。**
+- **通貨発行益:** 日本銀行はデジタル円に何も払わず、その見合いの資産から収益を得ます。その差は国庫に入ります(P4)。
+  - 今の土台は銀行券(約120兆円)です。デジタル円では人が持つ量がそのまま土台になり、それはより大きくなりえます。
+  - **国外で持たれるデジタル円**([ADR 0035](../decisions/0035-digital-yen-held-abroad.md))も土台に含まれます。国外のドルの現金が、米国の通貨発行益になるのと同じです。
+  - 設計の選択肢の一つは、二層目の費用(両替とウォレット、P43の未決の論点)を、この通貨発行益でまかなうことです。
+- **預金保険:** デジタル円には信用リスクがないので、保険は要りません。銀行に残る預金は引き続き保険の対象ですが、対象の額は預金とともに縮みます。リスクは、預金がどれだけ速くデジタル円へ逃げうるかに移ります(P10、P43)。
+
 ## 確認すべき出典(論文の前に)
 
 - 銀行間の振込手数料と、2021年の銀行間手数料の見直し(全銀ネット、内国為替制度運営費62円)。
@@ -437,6 +504,7 @@ P43. [考察] **未決の論点:**
 - 日本のステーブルコインの裏付け資産のルール(2023年の改正資金決済法)、給与のデジタル払い(2023年4月から)、円建てステーブルコインの初の発行(2025年)、日本銀行のCBDCのパイロット実験(2023年4月から)と、二層構造や保有上限に関する設計の資料。
 - 2019年の毎月勤労統計調査の不適切な調査と、給付への影響。
 - 最終的に選ぶチェーンの手数料の水準。
+- 0.14のために: 日本銀行の当座預金残高と超過準備、国債の保有割合、銀行券の発行残高。2016〜2024年のマイナスの政策金利の間の、個人の預金金利。CBDCへの預金流出と、その貸出への影響についての中央銀行の研究(BIS、ECB、イングランド銀行)。中小企業の銀行借入への依存と、住宅ローンの変動金利の割合。資金移動業と前払式支払手段の法的な区分。
 
 ## 1. 1年の流れ
 
