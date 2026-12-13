@@ -51,6 +51,7 @@ This directory records significant, hard-to-reverse decisions, in the order they
 | [0036](0036-no-yen-cash.md) | Yen cash is not kept; offline/disaster substitutes and today's elderly adopting the chain are out of scope | Accepted |
 | [0037](0037-programmable-money-limits.md) | Programmable legal tender: a closed list of rules the digital yen may carry; values by law + timelock, the list by referendum; remaining risk stated | Accepted (for now) |
 | [0038](0038-court-and-diet-contracts.md) | Separation of powers on-chain: Court contract (panel of judges) and Diet contract (majority + timelock) replace grantable court roles and the administrator's parameter power | Accepted (provisional) |
+| [0039](0039-public-transactions-premise.md) | Addresses and transactions are public by premise; misuse of a known address-person link is punished by law | Accepted |
 
 ---
 
