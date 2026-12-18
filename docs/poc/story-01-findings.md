@@ -4,11 +4,15 @@
 
 **Premise corrected (2026-12-12, [ADR 0033](../decisions/0033-digital-yen-two-tier-cbdc.md)):** the money is the **digital yen**, a Bank of Japan retail CBDC distributed in two tiers (the Bank of Japan issues to banks; banks and licensed exchangers hand it out), not a private stablecoin. No holding cap in the main runs. Private yen stablecoins and bank deposit tokens may not be used for domestic payments. The run's figures do not change; P4, P10, P11, P25, P26, P31 and P40 were rewritten.
 
+**Re-run (2026-12-19)** with the current contracts (the digital yen without admin or roles, ADR 0037; registry with Court and Diet slots, ADR 0038): every amount, tax and balance is identical. Only transaction hashes and gas changed (the year's 99 transfers: 4,911,120 gas, previously 4,904,289; one salary transfer: 48,580, previously 48,511).
+
+**Refund contract (2026-12-19, user):** in the latest run, Y's refund is paid through Y's refund contract, not as a plain transfer. The tax office recognised it from public data, so the presumed and final taxes are the same (income tax 48,300, resident tax 142,200) and A made no statement. Items 16, 34, 35 and 39 describe the earlier runs; see P49.
+
 User decisions for this run: **no withholding** (the employer pays gross); **(a)**: receipts from registered corporations are presumed income, and the resident explains exceptions; the state computes and notifies, and the resident checks and objects; and **social insurance works the same way** (pension spec, Issue 3(a)): the employer's former half of the premiums is part of pay, and A pays the whole premium monthly from A's own address; and **P34 (a)**: all pay, including that half, is employment income, and all premiums are deducted. The run was kept simple on purpose (one employer, rent, shopping, one refund). This list does not draw conclusions. It collects every difference and insight found, for the dialogue that builds the story.
 
 Each item is marked **[O]** (observed in the run, backed by the evidence files) or **[C]** (consideration: inferred from the run, not tested).
 
-**How to read:** part A shows today's version of the same year with every intermediary; section 0 lists the paradigm shifts that follow from it (P1–P48, by area); sections 1–11 are the procedural findings of the first version (items 1–59). Part A and section 0 were added after the user pointed out that the first version missed the most important one: **banks drop out of ordinary people's money flows** (see "Why this was missed" in [`story-direction.md`](story-direction.md)).
+**How to read:** part A shows today's version of the same year with every intermediary; section 0 lists the paradigm shifts that follow from it (P1–P49, by area); sections 1–11 are the procedural findings of the first version (items 1–59). Part A and section 0 were added after the user pointed out that the first version missed the most important one: **banks drop out of ordinary people's money flows** (see "Why this was missed" in [`story-direction.md`](story-direction.md)).
 
 ## A. Today's version of the same year: every intermediary
 
@@ -20,19 +24,19 @@ Before comparing, this is how A's year works in today's Japan. The run removed a
 | Withholding, year-end adjustment, salary report, withholding slip | Employer's payroll staff, tax accountant (税理士) or labour-and-social-security consultant (社労士), payroll vendor; eLTAX/e-Tax filing | Staff time and outsourcing fees. Paid by the employer | None |
 | Rent ×12 | A's bank → landlord's or management company's bank (or direct debit); rent-guarantee company; income proof (withholding slip) at signing | Transfer or debit fees of about 100–400 yen each; guarantee fees (often around half a month's rent at signing plus an annual fee). Mostly paid by the tenant | 12 direct transfers |
 | Shopping ×48 | Card, QR or e-money: card issuer, acquirer, international brand, payment processor | Merchant fees of about 2–3.5% (≈ 24,000–42,000 a year on A's 1.2 million). Paid by the shop, built into prices | 48 direct transfers |
-| Refund ×1 | Card network reversal (chargeback rules) | Included in the above | 1 voluntary transfer by the shop |
+| Refund ×1 | Card network reversal (chargeback rules) | Included in the above | 1 refund through the shop's refund contract (A's request, Y's acceptance) |
 | Opening cash | ATM network, cash transport, printing and minting of cash | Social cost of cash, spread across banks and shops | 1 exchange (mint) |
 | Income tax and resident tax | Tax-payment slips printed and mailed; banks, convenience stores or Pay-easy collect; the city's designated bank (指定金融機関); matching | Collection fees paid by the tax body per slip, plus printing, mailing and matching staff. Paid by the public | 2 direct transfers to treasuries |
 | Social insurance ×12 | The employer deducts the employee's half, adds its own half and remits monthly to the pension service and the health insurer; annual remuneration and change reports; enrolment and leaving notices | Staff time or outsourcing. Paid by the employer | 24 direct transfers from A |
 | Statistics and certificates | Wage surveys; income or tax certificates issued at city counters | Survey and counter costs. Paid by the public | Readable from the chain |
 
-On chain, the year's 99 transfers used 4,904,289 gas in total. On today's low-cost chains that is roughly a yen or less per transfer, so on the order of 100 yen for the whole year, depending on the chain. All cost figures in this table are rough orders of magnitude from general knowledge, to be sourced before the paper (see "Sources to verify").
+On chain, the year's 98 transfers plus the refund (request and acceptance) used 5,082,206 gas in total. On today's low-cost chains that is roughly a yen or less per transfer, so on the order of 100 yen for the whole year, depending on the chain. All cost figures in this table are rough orders of magnitude from general knowledge, to be sourced before the paper (see "Sources to verify").
 
 ## 0. Paradigm shifts
 
 ### 0.1 Banks drop out of each payment (they stay at the gate: see 0.13)
 
-P1. [O] No bank took part in any of the year's 99 transfers: salary, premiums, rent, shopping, refund or tax. Each salary transfer cost 48,511 gas, paid to the chain (its validators or operator), not to a bank (`gasUsed` in `actions.jsonl`). *Note (2026-12-12): the run simplified two exchanges as mints: A's opening 300,000 in cash (with no yen cash, read it as an initial balance, [ADR 0036](../decisions/0036-no-yen-cash.md)) and employer X's 5,000,000 of customer receipts. In the two-tier model both pass through a bank or a licensed exchanger (0.13). "No bank took part" holds for the 99 payments, not for money entering the chain.*
+P1. [O] No bank took part in any of the year's 99 transfers: salary, premiums, rent, shopping, refund or tax. Each salary transfer cost 48,580 gas, paid to the chain (its validators or operator), not to a bank (`gasUsed` in `actions.jsonl`). *Note (2026-12-12): the run simplified two exchanges as mints: A's opening 300,000 in cash (with no yen cash, read it as an initial balance, [ADR 0036](../decisions/0036-no-yen-cash.md)) and employer X's 5,000,000 of customer receipts. In the two-tier model both pass through a bank or a licensed exchanger (0.13). "No bank took part" holds for the 99 payments, not for money entering the chain.*
 P2. [C] **Fee revenue moves from banks to the chain.** Today companies pay banks for every payroll and supplier transfer (often a few hundred yen per transfer to another bank). Municipalities also pay banks for collecting taxes and for acting as their designated bank (指定金融機関); banks have been raising these fees and some have withdrawn from the role. Here the employer paid salary and the treasury received tax directly. The cost per transfer becomes the chain fee: roughly a yen or less on today's low-cost chains, depending on the chain chosen.
 P3. [C] **Bigger than fees: deposits.** The salary account is the base of a bank's cheap, stable retail deposits, which fund its loans, and net interest income is the main revenue of Japanese banks. If salaries land in wallets instead, retail deposits leave banks, their funding shrinks, and so does the credit they can create. Central-bank digital currency debates raise the same concern; holding limits have been proposed for a digital euro for this reason.
 P4. [C] **Where the money ends up: on the central bank's balance sheet.** The digital yen is the Bank of Japan's liability. When people turn deposits into digital yen, their bank pays the Bank of Japan out of its reserve account, so banks lose the funds as well as the customer, one for one. They must replace that funding: borrow from the Bank of Japan, raise money from investors, or pay interest to win deposits back. The digital yen pays no interest, so the margin on it is the Bank of Japan's seigniorage, which flows to the national treasury (国庫納付金), not to banks or private issuers. *(The first version assumed private stablecoins, where the outcome depended on their reserves; that question no longer arises.)*
@@ -95,7 +99,7 @@ P31. [C] **Where the payment economy's money goes is decided in three places:**
 
 ### 0.9 Consumer protection
 
-P32. [O] Y's refund was a voluntary transfer; there is no chargeback. [C] Payments cannot be reversed, so protection moves from the payment networks to the shop's goodwill, the law and the courts. A fraud victim cannot reverse a payment. Suspension (ADR 0032) helps against key theft, but not against being cheated.
+P32. [O] Y's refund was accepted voluntarily by Y (through its refund contract in the latest run); there is no chargeback. [C] Payments cannot be reversed, so protection moves from the payment networks to the shop's goodwill, the law and the courts. A fraud victim cannot reverse a payment. Suspension (ADR 0032) helps against key theft, but not against being cheated.
 
 ### 0.10 Social insurance leaves the employer too (run 2)
 
@@ -189,6 +193,10 @@ P48. [C] **Seigniorage grows; deposit insurance shrinks.**
   - One design option: fund the second tier (exchange and wallets, the open point in P43) from this seigniorage.
 - **Deposit insurance:** digital yen carries no credit risk, so it needs no insurance. Deposits left in banks stay insured, but the insured base shrinks with them. The risk shifts to how fast deposits can run into digital yen (P10, P43).
 
+### 0.15 A payment's type shown by the contract that pays it (2026-12-19)
+
+P49. [O] **Refunds through a refund contract need no statement.** At the user's suggestion, Y opened a refund contract (deployed and registered by a public refund-contract factory). A requested the refund citing the 7/12 purchase; Y accepted; the 5,000 came from the refund contract. The tax office labelled it "Refund contract" from public registry data and left it out of income, so the presumed tax was already final and A made no statement (`assessment.md`). [C] The same idea generalises: **the contract that pays shows what kind of payment it is**: salary from a payroll contract, refunds from a refund contract, expense reimbursements from an expense contract. Shops and employers adopt these as standards; nothing is prohibited. Presumption errors shrink, and residents' statements become rare exceptions (items 16, 34–36, 39). The refund contract can also carry a dispute procedure, a partial answer to the lack of chargebacks (P32).
+
 ## Sources to verify (before the paper)
 
 - Interbank transfer fees and the 2021 change to the interbank fee system (全銀ネット; the internal fee of 62 yen).
@@ -224,7 +232,7 @@ P48. [C] **Seigniorage grows; deposit insurance shrinks.**
 13. [O] A received the full 342,315 every month, so A had more money to spend during the year than with withholding.
 14. [O] A paid 190,500 in tax at once in January, about 0.56 months of gross pay. A could afford it here because A's spending was modest (1,237,220 balance before paying).
 15. [C] Without withholding, saving for tax becomes A's own responsibility. Today withholding works as forced saving. People with little savings risk being unable to pay.
-16. [O] A made one statement (the refund). It is a small new burden, but it pointed at a real transaction, so the tax office could check it on the chain without paper receipts.
+16. [O] *(Earlier runs; in the latest run the refund came through Y's refund contract and no statement was needed, P49.)* A made one statement (the refund). It is a small new burden, but it pointed at a real transaction, so the tax office could check it on the chain without paper receipts.
 17. [C] A can check their own tax at any time, and can prove that the employer actually paid the salary. Evidence in unpaid-wage disputes is on the chain.
 18. [C] A can prove income to a landlord or lender by showing their address, instead of a withholding slip or tax certificate. In the other direction, anyone who knows A's address can see A's salary (address exposure, noted briefly).
 
@@ -254,12 +262,12 @@ P48. [C] **Seigniorage grows; deposit insurance shrinks.**
 
 ## 7. The presumption rule (a)
 
-34. [O] It handled the refund with a one-line statement and a transaction hash.
-35. [O] The chain shows that money came from a corporation. It does not show whether it was salary, a fee, a refund, an insurance payout or a loan.
+34. [O] *(Earlier runs; see P49.)* It handled the refund with a one-line statement and a transaction hash.
+35. [O] *(Earlier runs; a payment's type can be shown by the contract that pays it, P49.)* The chain shows that money came from a corporation. It does not show whether it was salary, a fee, a refund, an insurance payout or a loan.
 36. [C] Corporate receipts that are not income: refunds, insurance payouts, loans, sales of used goods to a company, expense reimbursements, and cash exchange through a licensed exchanger that is a registered corporation. The exchanger case would make every cash exchange look like income. The registry's existing exempt mark (ADR 0031) would let the tax office exclude those senders.
 37. [C] The type of income (salary, business, miscellaneous) cannot be told from the transfer. It matters because the employment income deduction (給与所得控除) applies only to salary. A freelancer paid by companies would wrongly get it.
 38. [C] Income not from corporations is not captured: rent or fees from individuals, income from abroad, and cash. *(There is no yen cash, [ADR 0036](../decisions/0036-no-yen-cash.md); what remains is individuals, abroad, foreign currency and barter.)*
-39. [O] The effect was tiny. The 5,000 refund changed income tax by 400 yen and resident tax by 700 yen. [C] A de minimis threshold could save both sides the trouble of a statement.
+39. [O] *(Earlier runs.)* The effect was tiny. The 5,000 refund changed income tax by 400 yen and resident tax by 700 yen. [C] A de minimis threshold could save both sides the trouble of a statement.
 
 ## 8. The implementation
 
@@ -280,7 +288,9 @@ P48. [C] **Seigniorage grows; deposit insurance shrinks.**
 51. Proof of wage payment for unpaid-wage disputes.
 52. Review flags for regular resident-to-resident receipts.
 
-## 10. Bad points
+## 10. New challenges
+
+*(Renamed 2026-12-19 from "Bad points" at the user's request: these are challenges that arise when today's mechanisms are rebuilt on a chain, not defects.)*
 
 53. Without withholding there is a cash shock in January and a risk of unpaid tax.
 54. The burden of explaining exceptions moves to residents, and disputes over the presumption become possible.
@@ -309,11 +319,15 @@ P48. [C] **Seigniorage grows; deposit insurance shrinks.**
 
 **前提の訂正(2026-12-12、[ADR 0033](../decisions/0033-digital-yen-two-tier-cbdc.md)):** お金は民間のステーブルコインではなく**デジタル円**、つまり日本銀行が発行し、二層構造で流通させるリテールCBDCである(日本銀行は銀行に発行し、銀行と免許を受けた両替業者が配る)。主な実行では保有上限を設けない。民間の円建てステーブルコインと銀行の預金トークンは、国内の支払いに使えない。実行の数字は変わらない。P4、P10、P11、P25、P26、P31、P40を書き直した。
 
+**再実行(2026-12-19):** 今のコントラクト(管理者も役割もないデジタル円、ADR 0037。裁判所と国会の枠を持つ登録簿、ADR 0038)で実行し直した。金額、税額、残高はすべて同じだった。変わったのは取引ハッシュとガスだけである(1年間の送金99件で4,911,120、以前は4,904,289。給与の送金1回で48,580、以前は48,511)。
+
+**返品用のコントラクト(2026-12-19、ユーザー):** 最新の実行では、Yの返金は普通の送金ではなく、Yの返品用のコントラクトを通して払われた。税務署はそれを公開データから見分けたので、推定と確定の税額は同じになり(所得税48,300円、住民税142,200円)、Aは申出をしなかった。項目16、34、35、39は以前の実行についてのものである。P49を参照。
+
 この実行でのユーザーの決定は次のとおりです。**源泉徴収なし**(会社は額面で払う)。**(a)**: 登録法人からの入金は所得と推定し、例外は本人が説明する。国が計算して通知し、本人が確認・異議を出す。そして、**社会保険も同じ仕組みにする**(年金の仕様、論点3(a)): これまで会社が負担していた保険料の半分は給与に含め、Aが毎月、保険料の全額を自分のアドレスから払う。**P34は(a)**: その半分も含め、払われたものはすべて給与収入とし、保険料はすべて控除する。実行内容は、あえて単純にしました(勤務先1社、家賃、買い物、返金1回)。この一覧では結論を出しません。ストーリーを対話で組み立てるために、見つかった違いと気づきをすべて集めています。
 
 各項目には、**[観察]**(実行で確認でき、エビデンスで裏付けられるもの)か、**[考察]**(実行から推し量ったもので、試してはいないもの)の印を付けています。
 
-**読み方:** A部は、今の社会で同じ1年を過ごした場合を、すべての仲介者を含めて示します。第0節は、そこから生まれるパラダイムシフトを分野ごとに挙げます(P1〜P48)。第1〜11節は、最初の版の手続き面の気づきです(項目1〜59)。A部と第0節は、最初の版では最も重要な点が漏れていたと、ユーザーから指摘を受けて追加しました。その点とは、**普通の人のお金の流れから銀行が外れる**ことです(漏れた原因は[`story-direction.md`](story-direction.md)の「見落としの原因」を参照)。
+**読み方:** A部は、今の社会で同じ1年を過ごした場合を、すべての仲介者を含めて示します。第0節は、そこから生まれるパラダイムシフトを分野ごとに挙げます(P1〜P49)。第1〜11節は、最初の版の手続き面の気づきです(項目1〜59)。A部と第0節は、最初の版では最も重要な点が漏れていたと、ユーザーから指摘を受けて追加しました。その点とは、**普通の人のお金の流れから銀行が外れる**ことです(漏れた原因は[`story-direction.md`](story-direction.md)の「見落としの原因」を参照)。
 
 ## A. 今の社会で同じ1年を過ごすと: 間に入るすべての仲介者
 
@@ -325,19 +339,19 @@ P48. [C] **Seigniorage grows; deposit insurance shrinks.**
 | 源泉徴収、年末調整、給与支払報告書、源泉徴収票 | 会社の給与担当、税理士や社労士、給与計算の業者。eLTAX・e-Taxでの提出 | 担当者の時間と外注費。会社が負担 | なし |
 | 家賃 ×12 | Aの銀行 → 大家または管理会社の銀行(または口座振替)。家賃保証会社。契約時の収入証明(源泉徴収票) | 振込や口座振替の手数料が1件100〜400円程度。保証料(契約時に家賃の半月分程度と、毎年の更新料が多い)。主に借り手が負担 | 直接の送金12回 |
 | 買い物 ×48 | カード・QR・電子マネー: カード発行会社、加盟店管理会社、国際ブランド、決済代行 | 加盟店手数料が2〜3.5%程度(Aの120万円なら年24,000〜42,000円程度)。店が負担し、価格に含まれる | 直接の送金48回 |
-| 返金 ×1 | カード会社の取り消し(チャージバックのルール) | 上に含まれる | 店による任意の送金1回 |
+| 返金 ×1 | カード会社の取り消し(チャージバックのルール) | 上に含まれる | 店の返品用のコントラクトを通した返金1回(Aの依頼、Yの受理) |
 | 手持ちの現金 | ATM網、現金の輸送、紙幣の印刷と硬貨の製造 | 現金の社会的コスト(銀行と店が分担) | 交換(発行)1回 |
 | 所得税と住民税 | 納付書の印刷と郵送。銀行・コンビニ・Pay-easyでの収納。市の指定金融機関。照合 | 収納1件ごとに税を集める側が払う手数料、印刷、郵送、照合の人員。公費で負担 | 公金口座への直接の送金2回 |
 | 社会保険 ×12 | 会社が本人負担分を天引きし、会社負担分を足して、毎月、年金機構と健康保険の保険者に納付。算定基礎届と月額変更届。資格の取得・喪失の届出 | 担当者の時間か外注費。会社が負担 | Aからの直接の送金24回 |
 | 統計と証明書 | 賃金の調査。市の窓口での所得証明書・課税証明書の発行 | 調査と窓口の費用。公費で負担 | チェーンから読める |
 
-チェーン上では、1年間の送金99件で使ったガスは合計4,904,289でした。今の低コストなチェーンなら1件あたり1円程度かそれ以下なので、選ぶチェーンにもよりますが、1年分で100円程度の規模です。この表の費用はすべて一般的な知識に基づくおおよその桁で、論文の前に出典を確かめる必要があります(「確認すべき出典」を参照)。
+チェーン上では、1年間の送金98件と返金(依頼と受理)で使ったガスは合計5,082,206でした。今の低コストなチェーンなら1件あたり1円程度かそれ以下なので、選ぶチェーンにもよりますが、1年分で100円程度の規模です。この表の費用はすべて一般的な知識に基づくおおよその桁で、論文の前に出典を確かめる必要があります(「確認すべき出典」を参照)。
 
 ## 0. パラダイムシフト
 
 ### 0.1 個々の支払いから銀行が外れる(入口には残る: 0.13を参照)
 
-P1. [観察] 1年間の送金99件(給与、保険料、家賃、買い物、返金、納税)のどれにも、銀行は関わりませんでした。給与の送金1回にかかったガスは48,511で、手数料は銀行ではなくチェーン(バリデーターや運営者)に払われました(`actions.jsonl` の `gasUsed`)。*注記(2026-12-12): 実行では、2つの両替を発行(mint)として簡略化した。Aの最初の現金30万円(円の現金はないので、最初の残高と読む、[ADR 0036](../decisions/0036-no-yen-cash.md))と、勤務先Xの売上500万円である。二層構造では、どちらも銀行か免許を受けた両替業者を通る(0.13)。「銀行は関わらなかった」が当てはまるのは99件の支払いであり、チェーンへのお金の入口ではない。*
+P1. [観察] 1年間の送金99件(給与、保険料、家賃、買い物、返金、納税)のどれにも、銀行は関わりませんでした。給与の送金1回にかかったガスは48,580で、手数料は銀行ではなくチェーン(バリデーターや運営者)に払われました(`actions.jsonl` の `gasUsed`)。*注記(2026-12-12): 実行では、2つの両替を発行(mint)として簡略化した。Aの最初の現金30万円(円の現金はないので、最初の残高と読む、[ADR 0036](../decisions/0036-no-yen-cash.md))と、勤務先Xの売上500万円である。二層構造では、どちらも銀行か免許を受けた両替業者を通る(0.13)。「銀行は関わらなかった」が当てはまるのは99件の支払いであり、チェーンへのお金の入口ではない。*
 P2. [考察] **手数料収入が、銀行からチェーンへ移ります。** 今、企業は給与や取引先への振込のたびに銀行へ手数料を払っています(他行宛てでは1件数百円のことが多い)。市区町村も、税の収納や指定金融機関の業務に対して銀行へ手数料を払っています。この手数料は引き上げが続き、指定金融機関から撤退する銀行も出ています。今回は、会社は給与を直接払い、公金口座は税を直接受け取りました。1件あたりのコストはチェーンの手数料になり、選ぶチェーンにもよりますが、今の低コストなチェーンなら1円程度かそれ以下です。
 P3. [考察] **手数料より大きいのは預金です。** 給与口座は、銀行にとって安くて安定した個人預金の基盤です。その預金で貸出をまかない、日本の銀行の主な収益は預金と貸出の利ざやです。給与が銀行ではなくウォレットに入れば、個人預金が銀行から出ていき、資金の調達が細り、銀行が生み出せる信用も縮みます。中央銀行デジタル通貨の議論でも同じ懸念があり、デジタルユーロではこの理由から保有上限が提案されています。
 P4. [考察] **お金の行き先は、中央銀行のバランスシートです。** デジタル円は日本銀行の負債です。人が預金をデジタル円に替えると、その銀行は日本銀行の当座預金から支払うので、銀行は顧客だけでなく資金も同じ額だけ失います。銀行はその資金を埋める必要があります。日本銀行から借りる、投資家から集める、利子を払って預金を取り戻す、のいずれかです。デジタル円には利子が付かないので、その利ざやは日本銀行の通貨発行益になり、銀行や民間の発行体ではなく国庫に入ります(国庫納付金)。*(最初の版は民間のステーブルコインを前提にしており、結果は裏付け資産次第だった。その問いはもう生じない。)*
@@ -400,7 +414,7 @@ P31. [考察] **決済のお金がどこへ行くかは、3か所で決まりま
 
 ### 0.9 消費者保護
 
-P32. [観察] Yの返金は任意の送金で、チャージバックはありません。[考察] 支払いを取り消せないので、保護の担い手は、決済網から、店の誠意、法律、裁判所へ移ります。詐欺の被害者は支払いを取り消せません。停止(ADR 0032)は鍵の盗難には役立ちますが、だまされた場合には役立ちません。
+P32. [観察] Yの返金は、Yが任意に受理したもので(最新の実行では返品用のコントラクトを通した)、チャージバックはありません。[考察] 支払いを取り消せないので、保護の担い手は、決済網から、店の誠意、法律、裁判所へ移ります。詐欺の被害者は支払いを取り消せません。停止(ADR 0032)は鍵の盗難には役立ちますが、だまされた場合には役立ちません。
 
 ### 0.10 社会保険も会社から離れる(2回目の実行)
 
@@ -494,6 +508,10 @@ P48. [考察] **通貨発行益は増え、預金保険は縮みます。**
   - 設計の選択肢の一つは、二層目の費用(両替とウォレット、P43の未決の論点)を、この通貨発行益でまかなうことです。
 - **預金保険:** デジタル円には信用リスクがないので、保険は要りません。銀行に残る預金は引き続き保険の対象ですが、対象の額は預金とともに縮みます。リスクは、預金がどれだけ速くデジタル円へ逃げうるかに移ります(P10、P43)。
 
+### 0.15 支払いの種類を、払うコントラクトで示す(2026-12-19)
+
+P49. [観察] **返品用のコントラクトを通した返金には、申出が要りません。** ユーザーの提案で、Yは返品用のコントラクトを開きました(公開の返品用コントラクトの工場がデプロイし、登録する)。Aは7月12日の購入を示して返金を依頼し、Yが受理し、5,000円は返品用のコントラクトから届きました。税務署は公開された登録簿のデータから、これを「返品用のコントラクト」と見分けて所得から外したので、推定の税額がそのまま確定し、Aは申出をしませんでした(`assessment.md`)。[考察] 同じ考え方は広げられます。**払うコントラクトが、支払いの種類を示す**のです。給与は給与用のコントラクトから、返金は返品用のコントラクトから、経費の精算は精算用のコントラクトから払います。店や会社が標準として採用するもので、何も禁止しません。推定の誤りは減り、住民の申出はまれな例外になります(項目16、34〜36、39)。返品用のコントラクトには、争いのときの手続きも組み込めるので、チャージバックがないこと(P32)への部分的な答えにもなります。
+
 ## 確認すべき出典(論文の前に)
 
 - 銀行間の振込手数料と、2021年の銀行間手数料の見直し(全銀ネット、内国為替制度運営費62円)。
@@ -529,7 +547,7 @@ P48. [考察] **通貨発行益は増え、預金保険は縮みます。**
 13. [観察] Aは毎月342,315円をそのまま受け取ったので、源泉徴収がある場合より、年の途中で使えるお金が多くなりました。
 14. [観察] Aは1月に税190,500円を一度に払いました。額面の約0.56か月分です。今回は支出が控えめだったので払えました(納税前の残高は1,237,220円)。
 15. [考察] 源泉徴収がないと、税のために貯めておくのはA自身の責任になります。今は源泉徴収が強制的な貯金の役割を果たしています。貯金が少ない人は払えないおそれがあります。
-16. [観察] Aは1回だけ申出(返金)をしました。小さな新しい負担ですが、実在する取引を指しているので、税務署は紙の領収書なしでチェーン上で確認できました。
+16. [観察] *(以前の実行。最新の実行では返金はYの返品用のコントラクトから届き、申出は不要だった。P49。)* Aは1回だけ申出(返金)をしました。小さな新しい負担ですが、実在する取引を指しているので、税務署は紙の領収書なしでチェーン上で確認できました。
 17. [考察] Aはいつでも自分の税額を確かめられ、会社が本当に給与を払ったことも証明できます。未払い賃金の争いでも、証拠はチェーン上にあります。
 18. [考察] Aは、源泉徴収票や課税証明書の代わりに、アドレスを示して大家や貸し手に収入を証明できます。逆に、Aのアドレスを知る人には給与が見えます(アドレスが知られる点として、簡単に触れるにとどめます)。
 
@@ -559,12 +577,12 @@ P48. [考察] **通貨発行益は増え、預金保険は縮みます。**
 
 ## 7. 推定ルール(a)
 
-34. [観察] 返金は、1行の申出と取引ハッシュで処理できました。
-35. [観察] チェーンから分かるのは「法人からの入金」ということだけです。給与・報酬・返金・保険金・借入金のどれかは分かりません。
+34. [観察] *(以前の実行。P49を参照。)* 返金は、1行の申出と取引ハッシュで処理できました。
+35. [観察] *(以前の実行。支払いの種類は、それを払うコントラクトで示せる。P49。)* チェーンから分かるのは「法人からの入金」ということだけです。給与・報酬・返金・保険金・借入金のどれかは分かりません。
 36. [考察] 法人からの入金でも所得でないものには、返金、保険金、借入金、会社への中古品の売却、経費の立替精算、そして登録法人である交換業者を通じた現金の交換があります。交換業者の場合は、現金を交換するたびに所得に見えてしまいます。登録簿にすでにある免除の印(ADR 0031)を使えば、税務署はその送金元を除外できます。
 37. [考察] 所得の種類(給与・事業・雑)は、送金からは分かりません。給与所得控除は給与にしか使えないので、この違いは重要です。会社から報酬を受けるフリーランスに、誤って給与所得控除が適用されてしまいます。
 38. [考察] 法人以外からの所得は拾えません。個人からの家賃や報酬、海外からの所得、現金がこれに当たります。*(円の現金はない、[ADR 0036](../decisions/0036-no-yen-cash.md)。残るのは、個人、海外、外貨、物々交換。)*
-39. [観察] 影響はごく小さく、5,000円の返金で変わったのは所得税400円、住民税700円でした。[考察] 少額なら申出を不要にする基準を設ければ、双方の手間が省けます。
+39. [観察] *(以前の実行。)* 影響はごく小さく、5,000円の返金で変わったのは所得税400円、住民税700円でした。[考察] 少額なら申出を不要にする基準を設ければ、双方の手間が省けます。
 
 ## 8. 実装について
 
@@ -585,7 +603,9 @@ P48. [考察] **通貨発行益は増え、預金保険は縮みます。**
 51. 未払い賃金の争いで、給与を払った証明に使う。
 52. 住民から住民への定期的な入金に、確認の印を付ける。
 
-## 10. ダメな点
+## 10. 新たに発生する課題
+
+*(2026-12-19、ユーザーの求めで「ダメな点」から名前を変えた。これらは、今の仕組みをチェーンの上に作り直したときに生じる課題であり、欠陥ではない。)*
 
 53. 源泉徴収がないので、1月にまとまった支払いが来て、未納のリスクがある。
 54. 例外を説明する負担が住民に移り、推定をめぐる争いが起こりうる。

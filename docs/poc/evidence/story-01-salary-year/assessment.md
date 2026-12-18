@@ -7,12 +7,13 @@ Rules: Illustrative rules: Japanese income tax and resident tax as revised for 2
 | Counterparty kind | Receipts | Amount (yen) |
 |---|---|---|
 | Mint (exchange of cash) | 1 | 300,000 |
-| Corporation | 13 | 4,112,780 |
+| Corporation | 12 | 4,107,780 |
+| Refund contract | 1 | 5,000 |
 
-**presumed:** receipts 4,112,780 → employment income 2,849,600; social insurance paid on chain 1,015,560 (deducted); income tax 48,700; resident tax 142,900
+**presumed:** receipts 4,107,780 → employment income 2,843,200; social insurance paid on chain 1,015,560 (deducted); income tax 48,300; resident tax 142,200
 
 **final:** receipts 4,107,780 → employment income 2,843,200; social insurance paid on chain 1,015,560 (deducted); income tax 48,300; resident tax 142,200
-- excluded by the resident's statement: 5,000 (Refund for a returned purchase (Y Supermarket, bought 2027-07-12); tx 0x832dd912dc5bae307e7659b016e98892fe7fa28105e73e38bfc69b7642d8ac2f, verified on chain)
+- refund recognised from public data (paid by refund contract 0x94099942864ea81ccf197e9d71ac53310b1468d8): 5,000; not income, no statement needed
 
 | Month end | Receipts so far | Premiums so far | Income tax if the year ended now | Resident tax if the year ended now |
 |---|---|---|---|---|

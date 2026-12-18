@@ -4,8 +4,10 @@ Inputs it is allowed to use:
   - the public chain (JSON-RPC logs of the registry and the digital yen),
   - the published addresses of the registry, the digital yen and the tax treasuries
     (deployment.json "contracts"; in the design these come from the well-known URIs),
-  - the resident's own off-chain statement (claim_residentA.json), under decision (a):
+  - residents' own off-chain statements (claim_*.json), if any, under decision (a):
     receipts from registered corporations are presumed income; the resident explains exceptions.
+    Refunds paid through a refund contract (registered by the published refund factory) are
+    recognised from public data and need no statement.
 It does NOT read actions.jsonl or the actors' names.
 
 Usage:
@@ -25,12 +27,15 @@ YEAR_START, YEAR_END = ts_of(2027, 1, 1), ts_of(2028, 1, 1)
 ZERO = "0x" + "0" * 40
 
 
-def kinds_from_chain(registry):
-    """Account -> set of kinds, rebuilt from Registered events (public)."""
+def kinds_from_chain(registry, refund_factory=None):
+    """Account -> set of kinds, rebuilt from Registered events (public). Contracts registered by
+    the published refund factory are labelled "Refund contract"."""
     names = {keccak(k): k for k in ("Resident", "Corporation", "PublicContract", "NationalAbroad", "ForeignInvestor", "FinancialVehicle")}
     kinds = defaultdict(set)
     for lg in get_logs(registry, REGISTERED_TOPIC):
-        kinds[addr_from_topic(lg["topics"][1])].add(names.get(lg["data"][:66], "Other"))
+        registrar = addr_from_topic(lg["topics"][2])
+        label = "Refund contract" if refund_factory and registrar == refund_factory.lower() else names.get(lg["data"][:66], "Other")
+        kinds[addr_from_topic(lg["topics"][1])].add(label)
     return kinds
 
 
@@ -113,7 +118,7 @@ def monthly_view(receipts, excluded, premiums):
 
 def assess(out):
     pub = json.load(open(os.path.join(out, "deployment.json")))["contracts"]
-    kinds = kinds_from_chain(pub["registry"])
+    kinds = kinds_from_chain(pub["registry"], pub.get("refundFactory"))
     year_tx = [t for t in transfers(pub["jpy"]) if YEAR_START <= t["ts"] < YEAR_END]
 
     def kind(a):
@@ -126,6 +131,7 @@ def assess(out):
     premiums = {r: [t for t in year_tx if t["from"] == r and t["to"] in si_treasuries] for r in residents}
     inflows = {r: defaultdict(lambda: {"count": 0, "amount": 0}) for r in residents}
     corp_receipts = {r: [] for r in residents}
+    refunds = {r: [] for r in residents}
     for t in year_tx:
         if t["to"] in inflows:
             cat = inflows[t["to"]][kind(t["from"])]
@@ -133,6 +139,8 @@ def assess(out):
             cat["amount"] += t["amount"]
             if "Corporation" in kinds.get(t["from"], ()):
                 corp_receipts[t["to"]].append(t)
+            elif "Refund contract" in kinds.get(t["from"], ()):
+                refunds[t["to"]].append(t)
 
     claims = {}
     for f in os.listdir(out):
@@ -154,6 +162,7 @@ def assess(out):
             "corporateReceipts": [{"time": jst(t["ts"]), "from": t["from"], "amount": t["amount"], "tx": t["tx"]} for t in corp_receipts[r]],
             "socialInsurancePayments": {"count": len(premiums[r]), "amount": sum(t["amount"] for t in premiums[r])},
             "presumed": compute(gross, sum(t["amount"] for t in premiums[r])),
+            "refundsRecognisedFromChain": [{"time": jst(t["ts"]), "from": t["from"], "amount": t["amount"], "tx": t["tx"]} for t in refunds[r]],
             "excludedByStatement": excluded,
             "final": compute(final_gross, sum(t["amount"] for t in premiums[r])),
             "monthlyRunningView": monthly_view(corp_receipts[r], excluded, premiums[r]),
@@ -173,6 +182,8 @@ def write_md(out, res):
             lines += ["", f"**{label}:** receipts {c['presumedEmploymentReceipts']:,} → employment income {c['employmentIncome']:,}; "
                       f"social insurance paid on chain {c['socialInsurancePaidOnChain']:,} (deducted); "
                       f"income tax {c['incomeTax']['total']:,}; resident tax {c['residentTax']['total']:,}"]
+        for t in a["refundsRecognisedFromChain"]:
+            lines.append(f"- refund recognised from public data (paid by refund contract {t['from']}): {t['amount']:,}; not income, no statement needed")
         for e in a["excludedByStatement"]:
             lines.append(f"- excluded by the resident's statement: {e['amount']:,} ({e['reason']}; tx {e['tx']}, verified on chain)")
         if a["presumed"]["presumedEmploymentReceipts"]:

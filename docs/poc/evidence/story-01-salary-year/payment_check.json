@@ -15,13 +15,13 @@
         "time": "2028-01-15 12:00 JST",
         "to": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
         "amount": 48300,
-        "tx": "0x7703962a2f605f61c042c84f0b68d7bb8bfe7166309a0314a54a458bd25ab4ef"
+        "tx": "0x428f271cefeb1a6904b79f7fcf473fa5a7024d612ca54efdb054eafbf2674af6"
       },
       {
         "time": "2028-01-15 12:05 JST",
         "to": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
         "amount": 142200,
-        "tx": "0x38359407418ec1bd482e08d9564b3106c576fe86ad653c45fad4a0935e205d92"
+        "tx": "0x9b1cdb6bdb3c7ee98cb244b4416bd2fa9611c9eb86a9247c89cc05574c32763a"
       }
     ]
   },

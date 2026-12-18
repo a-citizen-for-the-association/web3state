@@ -2,7 +2,8 @@
 
 Phases:
   setup  - deploy the provisional contracts and register the actors (2027-01-01 JST)
-  year   - run one year of ordinary life: salary, rent, shopping, one refund (2027)
+  year   - run one year of ordinary life: salary, rent, shopping, one refund through the
+           supermarket's refund contract (2027)
   pay    - Ms./Mr. A pays the assessed taxes after the year (2028-01)
 
 Every action is a real transaction on a local anvil chain. The driver logs what each actor
@@ -76,6 +77,10 @@ class Runner:
         self.log.write(json.dumps({"time": jst(ts), "actor": "soumusho", "call": "deploy", "args": [path, *map(str, args)], "tx": r["transactionHash"], "address": r["deployedTo"]}, ensure_ascii=False) + "\n")
         return r["deployedTo"]
 
+    def call(self, to, sig, *args):
+        cmd = ["cast", "call", "--rpc-url", RPC, to, sig, *map(str, args)]
+        return subprocess.run(cmd, capture_output=True, text=True, check=True).stdout.strip()
+
 
 def setup(run, a):
     t = ts_of(2027, 1, 1, 9)
@@ -88,6 +93,7 @@ def setup(run, a):
     d["treasuryResidentTax"] = run.deploy(t + 50, "src/public/PublicTreasury.sol:PublicTreasury", d["registry"], d["jpy"], a.addr["cityTreasurer"])
     d["treasuryPension"] = run.deploy(t + 60, "src/public/PublicTreasury.sol:PublicTreasury", d["registry"], d["jpy"], a.addr["pensionController"])
     d["treasuryHealthInsurance"] = run.deploy(t + 70, "src/public/PublicTreasury.sol:PublicTreasury", d["registry"], d["jpy"], a.addr["healthInsurer"])
+    d["refundFactory"] = run.deploy(t + 80, "src/commerce/RefundContract.sol:RefundContractFactory", d["registry"], d["jpy"])
 
     reg = d["registry"]
     t += 100
@@ -98,6 +104,7 @@ def setup(run, a):
     run.send(t + 40, "soumusho", reg, "register(address)", d["treasuryResidentTax"], note="City resident-tax treasury registered")
     run.send(t + 50, "soumusho", reg, "register(address)", d["treasuryPension"], note="Employees' Pension treasury registered")
     run.send(t + 60, "soumusho", reg, "register(address)", d["treasuryHealthInsurance"], note="Health-insurance treasury registered")
+    run.send(t + 70, "soumusho", reg, "setRegistrar(address,bytes32)", d["refundFactory"], keccak("FactoryDeployed"), note="The refund-contract factory registers the refund contracts it deploys")
 
     t += 200
     for i, who in enumerate(["residentA", "landlordB"]):
@@ -105,6 +112,10 @@ def setup(run, a):
     rec = "mint(address,(string,string,string,uint256,string[],string[],bool))"
     run.send(t + 30, "bureau", d["corporateRegistration"], rec, a.addr["companyX"], '("X Co., Ltd.","Sample City","Software development",10000000,["Officer X1"],["Owner X1"],false)', note="Corporate registration: employer X")
     run.send(t + 40, "bureau", d["corporateRegistration"], rec, a.addr["supermarketY"], '("Y Supermarket Co., Ltd.","Sample City","Retail",30000000,["Officer Y1"],["Owner Y1"],false)', note="Corporate registration: supermarket Y")
+    # Y opens its refund desk (story 01, user 2026-12-19) and lets it draw refunds from Y's address.
+    run.send(t + 50, "supermarketY", d["refundFactory"], "create()", note="Supermarket Y creates its refund contract")
+    d["refundY"] = run.call(d["refundFactory"], "refundContractOf(address)(address)", a.addr["supermarketY"])
+    run.send(t + 60, "supermarketY", d["jpy"], "approve(address,uint256)", d["refundY"], 10**12, note="Y lets its refund contract draw accepted refunds")
 
     json.dump({"contracts": d, "actors": a.addr}, open(os.path.join(run.out, "deployment.json"), "w"), indent=2)
     return d
@@ -121,22 +132,23 @@ def schedule():
         ev.append((ts_of(2027, m, 25, 12), "residentA", "treasuryPension", PENSION_PREMIUM, f"pension premium for {m}月"))
         ev.append((ts_of(2027, m, 25, 12, 5), "residentA", "treasuryHealthInsurance", HEALTH_PREMIUM, f"health-insurance premium for {m}月"))
         ev.append((ts_of(2027, m, 27, 9), "residentA", "landlordB", RENT, f"rent for {m % 12 + 1}月"))
-    ev.append((ts_of(2027, 7, 13, 15), "supermarketY", "residentA", REFUND, "refund: returned item bought 7/12"))
+    ev.append((ts_of(2027, 7, 13, 15), "refund", "residentA", REFUND, "refund: returned item bought 7/12"))
     return sorted(ev)
 
 
 def year(run, a, d):
-    refund_tx = None
+    purchase_tx = {}
     for ts, who, to, amount, note in schedule():
         if who == "issuer":
             run.send(ts, "issuer", d["jpy"], "mint(address,uint256)", a.addr[to], amount, note=note)
+        elif who == "refund":
+            # A asks Y's refund contract for a refund, citing the purchase; Y accepts; the refund
+            # is paid from the refund contract. No statement to the tax office is needed.
+            run.send(ts, "residentA", d["refundY"], "request(bytes32,uint256)", purchase_tx["shopping 7/12"], amount, note="refund request: returned item bought 7/12")
+            run.send(ts + 600, "supermarketY", d["refundY"], "accept(uint256)", 1, note=note)
         else:
             r = run.send(ts, who, d["jpy"], "transfer(address,uint256)", d.get(to) or a.addr[to], amount, note=note)
-            if note.startswith("refund"):
-                refund_tx = r["transactionHash"]
-    # A's own off-chain statement to the tax office: this corporate receipt is not income.
-    claim = {"resident": a.addr["residentA"], "year": 2027, "notIncome": [{"tx": refund_tx, "amount": REFUND, "reason": "Refund for a returned purchase (Y Supermarket, bought 2027-07-12)"}]}
-    json.dump(claim, open(os.path.join(run.out, "claim_residentA.json"), "w"), indent=2, ensure_ascii=False)
+            purchase_tx[note] = r["transactionHash"]
 
 
 def pay(run, a, d):

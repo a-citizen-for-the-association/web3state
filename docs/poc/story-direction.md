@@ -6,6 +6,8 @@
 
 Try things **little by little**: a sequence of scenarios that build on each other into one story, rather than a list of independent themes. For each step, ask: **what changes compared with today's world**, what **new good mechanisms** become possible, and what **bad points** arise.
 
+*Note (2026-12-19, user): "bad points" is replaced by **new challenges**: they are the other challenges that arise when today's mechanisms are rebuilt on a chain, not defects. Do not frame them negatively, and do not assume that web3 is worse by default.*
+
 Ground rule: the fact that an address can become known is mentioned briefly, **not treated as a major drawback**.
 
 ## Story outline (the user's questions)
@@ -47,6 +49,8 @@ Added 2026-12-05, after the step-1 findings missed the most important shift (ban
 ## 進め方
 
 独立したテーマを並べるのではなく、**少しずつ試していく**: 積み重なって1つのストーリーになる一連のシナリオにする。各段階で、**今の世界と何が変わるのか**、どのような**良い仕組みが新しく作れるのか**、どのような**ダメな点が生じるのか**を問う。
+
+*注記(2026-12-19、ユーザー): 「ダメな点」は**新たに発生する課題**と言い換える。これは、今の仕組みをチェーンの上に作り直したときに生じる別の課題であり、欠陥ではない。否定的に書かず、web3だから劣るという先入観を持たない。*
 
 前提: アドレスが知られうることは簡単に指摘するにとどめ、**大きなデメリットとは捉えない**。
 

@@ -10,8 +10,12 @@
           "amount": 300000
         },
         "Corporation": {
-          "count": 13,
-          "amount": 4112780
+          "count": 12,
+          "amount": 4107780
+        },
+        "Refund contract": {
+          "count": 1,
+          "amount": 5000
         }
       },
       "corporateReceipts": [
@@ -19,79 +23,73 @@
           "time": "2027-01-25 10:00 JST",
           "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
           "amount": 342315,
-          "tx": "0xbe77d80bc02a521d10b4f66086f8c1776d14cb812404e021b29571c2bad820b9"
+          "tx": "0x076055222bf4e284e889b72dc3fa3f7dc5ba28d8af75d34838a1fa93788673d6"
         },
         {
           "time": "2027-02-25 10:00 JST",
           "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
           "amount": 342315,
-          "tx": "0xc552beb6d693c4808196636a3aabcc5878e897fd65bda61c7492807fe292c784"
+          "tx": "0xaf41e448d25508b79c8be4685b2b74cbc156ad0894e9b049d0160386cc3632ce"
         },
         {
           "time": "2027-03-25 10:00 JST",
           "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
           "amount": 342315,
-          "tx": "0x8b1486ee6c7bc0a4ff44dbe128eb9ff5552948cdc19c365aae10bb9952720bca"
+          "tx": "0x5d0ec66977e94102659501ba1109028d73bf746e9a7d31a99ba794175877082d"
         },
         {
           "time": "2027-04-25 10:00 JST",
           "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
           "amount": 342315,
-          "tx": "0x2b322b7af007da7894072ebe9b9b3e4198ba249b95a69fd36cd560992f35749e"
+          "tx": "0xa3034d846c6c5b337cccd281f84f054e60cc664219ba6e0d5eddcab9909fbe43"
         },
         {
           "time": "2027-05-25 10:00 JST",
           "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
           "amount": 342315,
-          "tx": "0xf1fe4b277f09bd37a98d513eccc89bc82c090483a641891d2a8435e38e8c8d52"
+          "tx": "0x4dc8e72f65417d3f554d6da08cdbf9defd72d37e327f5d39fd581a73d120cd53"
         },
         {
           "time": "2027-06-25 10:00 JST",
           "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
           "amount": 342315,
-          "tx": "0x7a931fb9a5e3dcf17b3e63807a1949d1a7c924022010235b6a99ebc4ab61684e"
-        },
-        {
-          "time": "2027-07-13 15:00 JST",
-          "from": "0x14dc79964da2c08b23698b3d3cc7ca32193d9955",
-          "amount": 5000,
-          "tx": "0x832dd912dc5bae307e7659b016e98892fe7fa28105e73e38bfc69b7642d8ac2f"
+          "tx": "0xd18030fbf52abdb23973ef55096b88cb45cfdb0b45aafdbb74efed5800942b76"
         },
         {
           "time": "2027-07-25 10:00 JST",
           "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
           "amount": 342315,
-          "tx": "0x77c20cb70dce30174c0714869b60e83c70a4949c79a28368e00caa7d66e3f7c8"
+          "tx": "0xce7abaf20beaf7beb4aecb5e891c095c2b15b0f1a553c609d188c0e6c6be2c00"
         },
         {
           "time": "2027-08-25 10:00 JST",
           "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
           "amount": 342315,
-          "tx": "0x7a716c6f0ef8ce69c5e31216931b34eef8937a5297ca80a51ff7059835b4ea45"
+          "tx": "0x60ae7c1034d5d5f2fd0a16edb21cc19009fcdda275d9baaed377121dc3b0d7f0"
         },
         {
           "time": "2027-09-25 10:00 JST",
           "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
           "amount": 342315,
-          "tx": "0x9cd97a9f68bf98e463d74382eacbd1397e9135be302fab59ebedbc5e9ca367de"
+          "tx": "0xc4842196efdb34a40944389de8009b0b8487a84c8b8f0aa97a9af622c989c5da"
         },
         {
           "time": "2027-10-25 10:00 JST",
           "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
           "amount": 342315,
-          "tx": "0x374febf95d10c37c9344eac9ecbe102c3a9cf59ebeb5fd99a1e47d2676034729"
+          "tx": "0x7a3aa35ab8811a765f65e37fe8c9ce51f59ee1e7b57f1efba79a6cf252a0fbf9"
         },
         {
           "time": "2027-11-25 10:00 JST",
           "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
           "amount": 342315,
-          "tx": "0xfb92ac144d55f8c14617b8c85cc7706fdcaa7b15c130f7e129900e422b2a7b92"
+          "tx": "0x914997f1cbcb5793e2e7408308dceb4b5b642d829cf431f13ab3f7987002481c"
         },
         {
           "time": "2027-12-25 10:00 JST",
           "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
           "amount": 342315,
-          "tx": "0xcac863b589f15e7f06d327ae0cb51967fb3c909549566d862441ed7affe62afa"
+          "tx": "0xa1647804968f04932395121b098aff5466802a1ddd8ea53b70334b7bbe46a02f"
         }
       ],
       "socialInsurancePayments": {
@@ -99,37 +97,37 @@
         "amount": 1015560
       },
       "presumed": {
-        "presumedEmploymentReceipts": 4112780,
-        "employmentIncomeDeduction": 1262400,
-        "employmentIncome": 2849600,
+        "presumedEmploymentReceipts": 4107780,
+        "employmentIncomeDeduction": 1260800,
+        "employmentIncome": 2843200,
         "socialInsurancePaidOnChain": 1015560,
         "incomeTax": {
           "basicDeduction": 880000,
           "socialInsuranceDeduction": 1015560,
-          "taxableIncome": 954000,
-          "baseTax": 47700,
-          "reconstructionTax": 1001,
-          "total": 48700
+          "taxableIncome": 947000,
+          "baseTax": 47350,
+          "reconstructionTax": 994,
+          "total": 48300
         },
         "residentTax": {
           "basicDeduction": 430000,
           "socialInsuranceDeduction": 1015560,
-          "taxableIncome": 1404000,
+          "taxableIncome": 1397000,
           "adjustmentDeduction": 2500,
-          "incomeLevy": 137900,
+          "incomeLevy": 137200,
           "perCapita": 5000,
-          "total": 142900
+          "total": 142200
         }
       },
-      "excludedByStatement": [
+      "refundsRecognisedFromChain": [
         {
-          "tx": "0x832dd912dc5bae307e7659b016e98892fe7fa28105e73e38bfc69b7642d8ac2f",
+          "time": "2027-07-13 15:10 JST",
+          "from": "0x94099942864ea81ccf197e9d71ac53310b1468d8",
           "amount": 5000,
-          "reason": "Refund for a returned purchase (Y Supermarket, bought 2027-07-12)",
-          "verifiedOnChain": true,
-          "time": "2027-07-13 15:00 JST"
+          "tx": "0xa4b486e32f1eb890b773d55755d2316f612c9f17f406017513e8d24a3128736d"
         }
       ],
+      "excludedByStatement": [],
       "final": {
         "presumedEmploymentReceipts": 4107780,
         "employmentIncomeDeduction": 1260800,
@@ -275,6 +273,7 @@
           "total": 0
         }
       },
+      "refundsRecognisedFromChain": [],
       "excludedByStatement": [],
       "final": {
         "presumedEmploymentReceipts": 0,
