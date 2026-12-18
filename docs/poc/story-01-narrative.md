@@ -66,13 +66,44 @@ In July, Sato returned an item. From the phone, Sato sent a refund request to Hi
 - Sato's rent history is verifiable by anyone, so a guarantee can be judged from it, and the landlord's collection cost falls.
 - The money shops pay to payment networks today can go into prices or margins.
 - A refund desk shows that a payment is a refund, so no one has to explain it to the tax office.
+- If the checkout also records which products Sato bought, the makers of those products can find Sato's address as a loyal customer and thank Sato directly, without knowing Sato's name. Sato, in turn, can prove that loyalty. (This is the subject of the next story, shopping.)
 
 **New challenges**
 - A card also gives short credit (pay next month), points and chargebacks. The digital yen is like paying in cash. These services, funded today by the shop's fees, can return as separate services if people want them.
 - A payment cannot be reversed by a network, as with cash or a bank transfer today. Protection rests on the shop's refund desk, the law and the courts. The refund desk can also carry a dispute procedure, and escrow or insured payments can be built as services.
 - Tanaka and Himawari know Sato's address. As in scene 1, this is the premise, and misuse is punished by law.
 
-*Findings behind this scene: P2, P12–P14, P20, P21, P32, P49, items 32–33.*
+*Findings behind this scene: P2, P12–P14, P20, P21, P32, P49, P50, items 32–33.*
+
+## Scene 3. Every month: premiums from Sato's own wallet
+
+Two hours after the salary arrived, at noon, Sato's wallet paid two premiums: 54,900 yen for the Employees' Pension and 29,730 yen for health insurance. Sato had set this up once, when starting the job. Each month the wallet pays automatically and shows a statement: how much was paid, and what it funds.
+
+In today's Japan, Sato would see only half of this. The company takes Sato's half, 42,315 yen, from each payslip and pays the other half itself, so the employee never sees it. The company also does the paperwork: monthly remittance, the annual remuneration report, the change reports, and the notices when someone joins or leaves.
+
+Here Sato pays the whole premium, 84,630 yen a month and 1,015,560 yen over the year, about a quarter of the gross pay. It is not new money taken from Sato: the company's half now arrives inside the salary (scene 1), and leaves again here. What changes is what Sato can see. Sato now knows what their work really costs the company, 4,107,780 yen a year, and what the social insurance costs, in full.
+
+Each payment is itself the record of contribution. It sits on the chain, so the record of Sato's pension cannot be lost, as some were in today's Japan. Next spring the tax office will find these 24 payments and deduct them automatically, with no certificate to file.
+
+**Today**
+- The company deducts half the premium, pays the other half unseen, and files the reports.
+- The pension record is kept by the pension service, from the company's reports.
+
+**In this state**
+- Sato's wallet pays the full premium automatically, with a statement of what it funds.
+- The payments are the contribution record, and the deduction is computed from them.
+
+**New good mechanisms**
+- The full cost of labour and of social insurance becomes visible to the person who earns it.
+- Contribution records cannot be lost, and nothing has to be reported to make them.
+- The company's social-insurance paperwork disappears.
+
+**New challenges**
+- Premiums no longer come off before pay arrives. Automatic payment with a statement (decided for this state) keeps them paid; today withholding plays that role. A missed premium can leave a gap in health cover, so wallets need reminders when the balance is short.
+- Seeing the full amount every month may make people more critical of the premium level. That is part of the political shift of making tax and premiums visible.
+- The premium base needs a rule: if premiums were computed on the new, larger pay, they would rise in a loop. This run kept the base at the old salary.
+
+*Findings behind this scene: P16, P33, P35–P38.*
 
 ---
 
@@ -144,10 +175,41 @@ In July, Sato returned an item. From the phone, Sato sent a refund request to Hi
 - 佐藤さんの家賃の支払い履歴は誰でも確かめられるので、保証の判断に使え、大家の集金の費用も下がる。
 - 今、店が決済の網に払っているお金を、値段や利益に回せる。
 - 返品窓口が、その支払いが返金であることを示すので、誰も税務署に説明しなくてよい。
+- 会計のときに、どの製品を買ったかまで記録すれば、その製品のメーカーは、佐藤さんの名前を知らないまま、佐藤さんのアドレスをロイヤルカスタマーとして見つけ、直接お礼ができる。佐藤さんの側も、そのことを証明できる。(これは次のストーリー、買い物の主題である。)
 
 **新たに発生する課題**
 - カードには、短い信用(翌月払い)、ポイント、チャージバック(支払いの取り消し)もついている。デジタル円は現金で払うのに近い。今は店の手数料でまかなわれているこれらのサービスは、人々が望めば、別のサービスとして戻ってこられる。
 - 支払いは、決済の網によって取り消されない。今の現金や銀行振込と同じである。守りは、店の返品窓口、法律、裁判所が担う。返品窓口には争いのときの手続きも組み込め、エスクロー(代金の一時預かり)や保険付きの支払いもサービスとして作れる。
 - 田中さんとひまわりスーパーは、佐藤さんのアドレスを知っている。場面1と同じく、これは前提であり、悪用は法律で罰せられる。
 
-*この場面のもとになった気づき: P2、P12〜P14、P20、P21、P32、P49、項目32〜33。*
+*この場面のもとになった気づき: P2、P12〜P14、P20、P21、P32、P49、P50、項目32〜33。*
+
+## 場面3. 毎月、保険料を自分のウォレットから払う
+
+給与が届いた2時間後、正午に、佐藤さんのウォレットは2つの保険料を払った。厚生年金54,900円と、健康保険29,730円。佐藤さんは、働き始めたときに一度設定しただけである。毎月、ウォレットが自動で払い、明細を示す。いくら払い、それが何に使われるのかを。
+
+今の日本なら、佐藤さんに見えるのはこの半分だけだ。会社は佐藤さんの負担分42,315円を毎月の給与から引き、残りの半分は会社が払うので、従業員には見えない。会社は事務も担う。毎月の納付、年1回の算定基礎届、月額変更届、入社と退職のときの届け出である。
+
+この国では、佐藤さんが保険料の全額を払う。月84,630円、1年で1,015,560円、額面の約4分の1である。佐藤さんから新しく取られるお金ではない。会社の負担分は給与に含まれて届き(場面1)、ここで出ていくだけだ。変わるのは、佐藤さんに見えるものである。佐藤さんは、自分の仕事に会社が本当にかけている費用(年4,107,780円)と、社会保険の費用の全体を知るようになる。
+
+1回1回の支払いが、そのまま納付の記録になる。記録はチェーン上にあるので、今の日本で一部の年金記録が失われたようなことは起こらない。来年の春、税務署はこの24回の支払いを見つけ、証明書の提出なしに自動で控除する。
+
+**今の世界では**
+- 会社が保険料の半分を天引きし、残りの半分を見えないところで払い、届け出をする。
+- 年金の記録は、会社の届け出をもとに年金の機関が管理する。
+
+**この国では**
+- 佐藤さんのウォレットが保険料の全額を自動で払い、それが何に使われるかの明細を示す。
+- 支払いがそのまま納付の記録になり、控除もそこから計算される。
+
+**新しく作れる良い仕組み**
+- 労働と社会保険の本当の費用が、それを稼ぐ本人に見える。
+- 納付の記録は失われず、記録を作るための届け出も要らない。
+- 会社の社会保険の事務がなくなる。
+
+**新たに発生する課題**
+- 保険料は、給与が届く前に引かれなくなる。この国で決めた「明細付きの自動払い」が、支払いを確実にする。今は天引きがその役割を担っている。払い漏れは健康保険の空白につながりうるので、残高が足りないときにウォレットが知らせる仕組みが要る。
+- 毎月全額が見えると、保険料の水準をより厳しく見る人が増えるかもしれない。これは、税と保険料が見えるようになることの、政治的な変化の一部である。
+- 保険料の算定の基礎にルールが要る。増えた給与をもとに保険料を計算すると、保険料が上がり続ける循環が起きる。今回の実行では、基礎を以前の給与のままにした。
+
+*この場面のもとになった気づき: P16、P33、P35〜P38。*

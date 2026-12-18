@@ -12,7 +12,7 @@ User decisions for this run: **no withholding** (the employer pays gross); **(a)
 
 Each item is marked **[O]** (observed in the run, backed by the evidence files) or **[C]** (consideration: inferred from the run, not tested).
 
-**How to read:** part A shows today's version of the same year with every intermediary; section 0 lists the paradigm shifts that follow from it (P1–P49, by area); sections 1–11 are the procedural findings of the first version (items 1–59). Part A and section 0 were added after the user pointed out that the first version missed the most important one: **banks drop out of ordinary people's money flows** (see "Why this was missed" in [`story-direction.md`](story-direction.md)).
+**How to read:** part A shows today's version of the same year with every intermediary; section 0 lists the paradigm shifts that follow from it (P1–P50, by area); sections 1–11 are the procedural findings of the first version (items 1–59). Part A and section 0 were added after the user pointed out that the first version missed the most important one: **banks drop out of ordinary people's money flows** (see "Why this was missed" in [`story-direction.md`](story-direction.md)).
 
 ## A. Today's version of the same year: every intermediary
 
@@ -197,6 +197,18 @@ P48. [C] **Seigniorage grows; deposit insurance shrinks.**
 
 P49. [O] **Refunds through a refund contract need no statement.** At the user's suggestion, Y opened a refund contract (deployed and registered by a public refund-contract factory). A requested the refund citing the 7/12 purchase; Y accepted; the 5,000 came from the refund contract. The tax office labelled it "Refund contract" from public registry data and left it out of income, so the presumed tax was already final and A made no statement (`assessment.md`). [C] The same idea generalises: **the contract that pays shows what kind of payment it is**: salary from a payroll contract, refunds from a refund contract, expense reimbursements from an expense contract. Shops and employers adopt these as standards; nothing is prohibited. Presumption errors shrink, and residents' statements become rare exceptions (items 16, 34–36, 39). The refund contract can also carry a dispute procedure, a partial answer to the lack of chargebacks (P32).
 
+### 0.16 Purchase data opens to makers and consumers (raised by the user, 2026-12-19)
+
+P50. [C] **Purchase data stops being the retailer's monopoly, and makers and consumers meet directly.** Today the supermarket holds purchase data; makers see it only indirectly, for example by buying ID-POS data. Suppose a payment app records which products were bought, through a contract at checkout. Then anyone can see, by address, who buys which products, without knowing who the person is.
+- **Makers** find their loyal customers on the chain at once, and can send thanks, coupons or benefits straight to those addresses without collecting names or postal addresses. Small makers see the same data as large ones.
+- **Consumers** can prove with a signature that "this address is a loyal customer of this maker" and claim recognition. Today a consumer cannot even take their own purchase history away from a retailer.
+- Today's point programmes link item-level purchases to names; here the link is to an address only.
+This is a state that did not exist before: makers and consumers become more equal, and new relationships can grow from it. **New challenges** (to be settled in story step 2):
+- who decides whether items are recorded: let the consumer choose per purchase or category, since some items reveal health (medicines);
+- competitors can see a maker's loyal customers too: the competition moves onto shared data;
+- price discrimination by address history is possible without knowing the person, which the misuse law of [ADR 0039](../decisions/0039-public-transactions-premise.md) (aimed at parties who know the link) does not yet cover.
+Step 2 (shopping) will run this as a PoC: an item-recording checkout contract, a maker finding loyal addresses, and a benefit sent to them.
+
 ## Sources to verify (before the paper)
 
 - Interbank transfer fees and the 2021 change to the interbank fee system (全銀ネット; the internal fee of 62 yen).
@@ -208,6 +220,7 @@ P49. [O] **Refunds through a refund contract need no statement.** At the user's 
 - The 2019 improper surveying of the monthly labour survey and its effect on benefits.
 - Chain fee levels on low-cost chains, for the chain finally chosen.
 - For 0.14: the Bank of Japan's current-account balances and excess reserves, its share of government bonds, and banknotes in circulation; retail deposit rates during the 2016–2024 negative policy rate; central bank studies of deposit outflow to a CBDC and its effect on lending (BIS, ECB, Bank of England); small firms' dependence on bank loans and the floating-rate share of housing loans; the legal categories of fund-transfer businesses and prepaid payment instruments.
+- For the narrative (scene 3): the 2007 pension-record problem (about 50 million unmatched records).
 
 ## 1. How the year ran
 
@@ -327,7 +340,7 @@ P49. [O] **Refunds through a refund contract need no statement.** At the user's 
 
 各項目には、**[観察]**(実行で確認でき、エビデンスで裏付けられるもの)か、**[考察]**(実行から推し量ったもので、試してはいないもの)の印を付けています。
 
-**読み方:** A部は、今の社会で同じ1年を過ごした場合を、すべての仲介者を含めて示します。第0節は、そこから生まれるパラダイムシフトを分野ごとに挙げます(P1〜P49)。第1〜11節は、最初の版の手続き面の気づきです(項目1〜59)。A部と第0節は、最初の版では最も重要な点が漏れていたと、ユーザーから指摘を受けて追加しました。その点とは、**普通の人のお金の流れから銀行が外れる**ことです(漏れた原因は[`story-direction.md`](story-direction.md)の「見落としの原因」を参照)。
+**読み方:** A部は、今の社会で同じ1年を過ごした場合を、すべての仲介者を含めて示します。第0節は、そこから生まれるパラダイムシフトを分野ごとに挙げます(P1〜P50)。第1〜11節は、最初の版の手続き面の気づきです(項目1〜59)。A部と第0節は、最初の版では最も重要な点が漏れていたと、ユーザーから指摘を受けて追加しました。その点とは、**普通の人のお金の流れから銀行が外れる**ことです(漏れた原因は[`story-direction.md`](story-direction.md)の「見落としの原因」を参照)。
 
 ## A. 今の社会で同じ1年を過ごすと: 間に入るすべての仲介者
 
@@ -512,6 +525,18 @@ P48. [考察] **通貨発行益は増え、預金保険は縮みます。**
 
 P49. [観察] **返品用のコントラクトを通した返金には、申出が要りません。** ユーザーの提案で、Yは返品用のコントラクトを開きました(公開の返品用コントラクトの工場がデプロイし、登録する)。Aは7月12日の購入を示して返金を依頼し、Yが受理し、5,000円は返品用のコントラクトから届きました。税務署は公開された登録簿のデータから、これを「返品用のコントラクト」と見分けて所得から外したので、推定の税額がそのまま確定し、Aは申出をしませんでした(`assessment.md`)。[考察] 同じ考え方は広げられます。**払うコントラクトが、支払いの種類を示す**のです。給与は給与用のコントラクトから、返金は返品用のコントラクトから、経費の精算は精算用のコントラクトから払います。店や会社が標準として採用するもので、何も禁止しません。推定の誤りは減り、住民の申出はまれな例外になります(項目16、34〜36、39)。返品用のコントラクトには、争いのときの手続きも組み込めるので、チャージバックがないこと(P32)への部分的な答えにもなります。
 
+### 0.16 購買データが、メーカーと消費者に開かれる(ユーザーの指摘、2026-12-19)
+
+P50. [考察] **購買データがスーパーの独占でなくなり、メーカーと消費者が直接つながります。** 今、購買データを持つのはスーパーで、メーカーはID-POSデータを買うなどして間接的にしか見られません。支払いのアプリが、会計のときのコントラクトで、どの製品を買ったかまで記録するとします。すると誰でも、アドレスごとに、誰がどの製品を買っているかを、その人が誰かを知らないまま見られます。
+- **メーカー**は、自社製品のロイヤルカスタマーをチェーン上ですぐに見つけ、名前も住所も集めずに、そのアドレスへお礼、クーポン、特典を直接送れます。小さなメーカーも、大企業と同じデータを見られます。
+- **消費者**は、「このアドレスはこのメーカーのロイヤルカスタマーだ」と署名で証明し、それを主張できます。今は、消費者は自分の購買の履歴を店から持ち出すことさえできません。
+- 今のポイントの仕組みは、品目ごとの購買を氏名と結びつけています。ここで結びつくのはアドレスだけです。
+これは今までになかった状態で、企業と消費者がより対等になり、新しい関係が生まれる素地になります。**新たに発生する課題**(ストーリーの第2段階で詰める):
+- 品目を記録するかを誰が決めるか: 品目から健康状態が分かる買い物(薬など)もあるので、消費者が購入ごと、または種類ごとに選べるようにする。
+- メーカーのロイヤルカスタマーは競合にも見える: 競争が共有のデータの上で行われるようになる。
+- 購買の履歴に基づくアドレスごとの価格差別が、相手が誰かを知らなくてもできる。[ADR 0039](../decisions/0039-public-transactions-premise.md)の悪用を罰する法律(結びつきを知る者が対象)は、まだこれを含んでいない。
+第2段階(買い物)では、これをPoCで動かす: 品目を記録する会計のコントラクト、ロイヤルなアドレスを見つけるメーカー、そこへ送る特典。
+
 ## 確認すべき出典(論文の前に)
 
 - 銀行間の振込手数料と、2021年の銀行間手数料の見直し(全銀ネット、内国為替制度運営費62円)。
@@ -523,6 +548,7 @@ P49. [観察] **返品用のコントラクトを通した返金には、申出�
 - 2019年の毎月勤労統計調査の不適切な調査と、給付への影響。
 - 最終的に選ぶチェーンの手数料の水準。
 - 0.14のために: 日本銀行の当座預金残高と超過準備、国債の保有割合、銀行券の発行残高。2016〜2024年のマイナスの政策金利の間の、個人の預金金利。CBDCへの預金流出と、その貸出への影響についての中央銀行の研究(BIS、ECB、イングランド銀行)。中小企業の銀行借入への依存と、住宅ローンの変動金利の割合。資金移動業と前払式支払手段の法的な区分。
+- 物語(場面3)のために: 2007年の年金記録の問題(約5,000万件の持ち主の分からない記録)。
 
 ## 1. 1年の流れ
 
