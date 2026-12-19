@@ -143,6 +143,7 @@ For *why* a change was made (not just *what* changed), see [`docs/decisions/`](d
 - Narrative scene 6 (behind Sato's year: banks, loans and the Bank of Japan, told through events in Sato's life) written.
 - Narrative scene 7 (open questions; ends at Himawari's till with the item-recording question, leading to story step 2). First draft of the story 01 narrative complete.
 - Narrative and findings rewritten for balance (2026-12-19, user): P46 now says the price of credit reflects its real cost (the first version repeated the standard "small firms are the weak point" argument without examining its premise); scene 6's loan paragraph and challenges, scene 7's list (now "next things to build": lease and insurance contracts, a dependant credential, rules for the new pay, key recovery), and the "did nothing for the state" wording in P15 and scene 1 corrected.
+- `tools/story-page/`: builder for the readable bilingual story page (2026-12-19); the user wants to publish it with the paper.
 
 ---
 
@@ -291,3 +292,4 @@ For *why* a change was made (not just *what* changed), see [`docs/decisions/`](d
 - 物語の場面6(佐藤さんの1年の裏で: 銀行、融資、日本銀行。佐藤さんの身近な出来事を通して描く)を執筆。
 - 物語の場面7(残る問い。ひまわりスーパーのレジで品目の記録を尋ねられる場面で終わり、ストーリーの第2段階へつなぐ)を執筆。ストーリー01の物語の最初の下書きが完成。
 - 物語と気づきを公平さの観点で書き直し(2026-12-19、ユーザー): P46は「信用の値段が本当の費用を映すようになる」とした(最初の版は「中小企業が弱点」という定番の主張を、前提を検討せずに繰り返していた)。場面6の融資の段落と課題、場面7の一覧(「次に作るもの」: 賃貸契約と保険の契約のコントラクト、扶養のクレデンシャル、新しい給与のルール、鍵の復旧)、P15と場面1の「国のために何もしない」という言い方を直した。
+- `tools/story-page/`: 読みやすい日英2言語の物語のページを作る仕組み(2026-12-19)。ユーザーは論文と共に公表したいと考えている。
