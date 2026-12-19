@@ -105,6 +105,37 @@ Each payment is itself the record of contribution. It sits on the chain, so the 
 
 *Findings behind this scene: P16, P33, P35–P38.*
 
+## Scene 4. The next January: the tax office's notice
+
+In early January 2028, a notice from the tax office arrived in Sato's wallet. It did not ask Sato for anything. It said what the tax office had found and what Sato owed.
+
+The tax office had read only the public chain. Twelve payments had reached Sato's address from a registered corporation, Aoba Trading: 4,107,780 yen, presumed to be pay. Twenty-four payments had gone from Sato's address to the pension and health-insurance treasuries: 1,015,560 yen, deducted. The 5,000 yen from Himawari's refund desk was recognised as a refund and left out. From these figures, under the published rules, the notice set income tax at 48,300 yen and resident tax at 142,200 yen. Anyone with the same public data could have done the same sum, and Sato's tax app did, to check it. The figures matched, so Sato had nothing to object to. Had they not matched, Sato could have objected, pointing at the transactions on the chain.
+
+In today's Japan, the same year ends differently. Each month the company withholds an estimate of income tax. In December it runs the year-end adjustment from the forms Sato fills in about insurance and family, and corrects the estimate. Resident tax comes a year late: the city computes it from the company's report and takes it from Sato's pay from June to the following May. Sato would have done nothing and seen little.
+
+On January 15, Sato's wallet paid 190,500 yen to the two tax treasuries, with a statement of what it was for and what it funds. That afternoon the tax office's own check found both payments on the chain. The resident tax on 2027 income was settled more than a year earlier than it would be today, when its last instalment falls in May 2029.
+
+**Today**
+- The company withholds, adjusts at year end, and reports to the city; resident tax follows a year later.
+- The tax office and the city rely on the company's reports; Sato rarely sees the computation.
+
+**In this state**
+- The state computes from public data and notifies Sato; Sato checks and may object.
+- Sato pays once, automatically, with a statement of what the tax funds.
+
+**New good mechanisms**
+- Anyone can recompute the tax from public data, so the state's computation can be audited by citizens.
+- Income, premiums and refunds are read from the chain: no year-end forms, no certificates, no matching of reports.
+- Resident tax follows the year's income at once, so charges set from income (daycare fees, for example) need not lag a year.
+
+**New challenges**
+- The tax arrives as one payment of 190,500 yen. Setting money aside during the year (scene 1) becomes important; today withholding spreads it out.
+- Seeing the whole tax at once may raise both scrutiny of public spending and resistance to tax. That is the political side of a visible tax.
+- Income that the rule does not presume needs other handling. Tanaka's 960,000 yen of rent is visible on the chain, but the rule presumes only receipts from corporations, so Tanaka files as today. The tax office can flag regular payments between residents for review.
+- Deductions that leave no trace on the chain (life insurance, dependants) still need a statement or a tokenised record. Sato had none this year.
+
+*Findings behind this scene: P16, P22, P23, P28, P30, P33, P49, items 24–31.*
+
 ---
 
 # ストーリー01: 佐藤さんの1年(物語、下書き)(日本語)
@@ -213,3 +244,34 @@ Each payment is itself the record of contribution. It sits on the chain, so the 
 - 保険料の算定の基礎にルールが要る。増えた給与をもとに保険料を計算すると、保険料が上がり続ける循環が起きる。今回の実行では、基礎を以前の給与のままにした。
 
 *この場面のもとになった気づき: P16、P33、P35〜P38。*
+
+## 場面4. 翌年の1月、税務署からの通知
+
+2028年1月の初め、佐藤さんのウォレットに税務署からの通知が届いた。佐藤さんに何かを求める通知ではない。税務署が何を見つけ、佐藤さんがいくら納めるかを伝えるものだった。
+
+税務署が読んだのは、公開されたチェーンだけである。登録法人の青葉商事から佐藤さんのアドレスへ、12回の入金があった。4,107,780円で、給与と推定された。佐藤さんのアドレスから年金と健康保険の公金口座へ、24回の支払いがあった。1,015,560円で、控除された。ひまわりスーパーの返品窓口からの5,000円は、返金と見分けられて除かれた。これらの数字から、公開されたルールに従って、通知は所得税を48,300円、住民税を142,200円とした。同じ公開データがあれば誰でも同じ計算ができ、佐藤さんの税のアプリも、確かめるために計算した。数字は一致したので、佐藤さんに異議はなかった。一致しなければ、チェーン上の取引を示して異議を出せた。
+
+今の日本では、同じ1年の終わり方が違う。会社は毎月、所得税の見込み額を源泉徴収する。12月には、佐藤さんが保険や家族について書く書類をもとに年末調整をして、見込み額を直す。住民税は1年遅れて来る。市は会社の届け出から計算し、6月から翌年5月まで佐藤さんの給与から引く。佐藤さんは何もせず、ほとんど何も見ないまま終わる。
+
+1月15日、佐藤さんのウォレットは2つの税の公金口座に190,500円を払った。何の税で、何に使われるかの明細付きである。その日の午後、税務署の確認で、2つの支払いがチェーン上に見つかった。2027年の所得にかかる住民税は、今より1年以上早く納め終わった。今なら、最後の分を納めるのは2029年5月である。
+
+**今の世界では**
+- 会社が源泉徴収し、年末調整をし、市に届け出る。住民税は1年後に来る。
+- 税務署と市は会社の届け出に頼り、佐藤さんが計算を目にすることはまれである。
+
+**この国では**
+- 国が公開データから計算して佐藤さんに通知し、佐藤さんは確かめ、異議を出せる。
+- 佐藤さんは、税が何に使われるかの明細付きで、1回、自動で払う。
+
+**新しく作れる良い仕組み**
+- 誰でも公開データから税額を計算し直せるので、国の計算を市民が監査できる。
+- 所得、保険料、返金はチェーンから読む。年末調整の書類も、証明書も、届け出の照合も要らない。
+- 住民税がその年の所得にすぐ追いつくので、所得で決まる負担(例えば保育料)も1年遅れにならずに済む。
+
+**新たに発生する課題**
+- 税は190,500円の1回の支払いとして来る。1年の間に取り分けておくこと(場面1)が大切になる。今は源泉徴収がそれを分散している。
+- 税の全体が一度に見えると、公金の使い道を厳しく見る目と、税への抵抗の両方が強まりうる。これは見える税の政治的な側面である。
+- ルールが推定しない所得には、別の扱いが要る。田中さんの家賃収入960,000円はチェーン上に見えているが、ルールが推定するのは法人からの入金だけなので、田中さんは今と同じく申告する。税務署は、住民どうしの定期的な支払いを確認の対象として拾える。
+- チェーンに跡が残らない控除(生命保険料、扶養)には、申出かトークン化した記録が引き続き要る。佐藤さんには今年それがなかった。
+
+*この場面のもとになった気づき: P16、P22、P23、P28、P30、P33、P49、項目24〜31。*
