@@ -139,6 +139,7 @@ For *why* a change was made (not just *what* changed), see [`docs/decisions/`](d
 - Refund contract (2026-12-19, user): `contracts/src/commerce/RefundContract.sol` (a shop's refund desk and a factory that deploys and registers it; tests in `test/core/Refund.t.sol`, 72 pass). Story 01 now pays Y's refund through it; the tax office recognises it from public data, so the presumed tax is final (48,300 / 142,200) and A's statement file is gone. Findings P49 (a payment's type shown by the contract that pays it), notes on P32 and items 16, 34, 35, 39; evidence README and narrative scene 2 updated. Narrative `docs/poc/story-01-narrative.md` started (scenes 1–2); "bad points" renamed "new challenges".
 - Story 01 findings P50 (2026-12-19, raised by the user): purchase data opens to makers and consumers (loyal customers found and thanked by address; consumers can prove loyalty); challenges for step 2 recorded. Narrative scene 3 (premiums from Sato's own wallet) written.
 - Narrative scene 4 (the tax office's notice and payment) written.
+- Narrative scene 5 (the year in numbers: mechanism effect 0, rule effect −15,900) written.
 
 ---
 
@@ -283,3 +284,4 @@ For *why* a change was made (not just *what* changed), see [`docs/decisions/`](d
 - 返品用のコントラクト(2026-12-19、ユーザー): `contracts/src/commerce/RefundContract.sol`(店の返品窓口と、それをデプロイして登録する工場。テストは`test/core/Refund.t.sol`、72件成功)。ストーリー01ではYの返金をこれで払う。税務署は公開データから見分けるので、推定の税額がそのまま確定し(48,300円/142,200円)、Aの申出のファイルはなくなった。気づきP49(支払いの種類を、払うコントラクトで示す)、P32と項目16、34、35、39に注記。エビデンスのREADMEと物語の場面2を更新。物語`docs/poc/story-01-narrative.md`を書き始めた(場面1〜2)。「ダメな点」を「新たに発生する課題」に改名。
 - ストーリー01の気づきP50(2026-12-19、ユーザーの指摘): 購買データがメーカーと消費者に開かれる(アドレスでロイヤルカスタマーを見つけてお礼ができ、消費者はロイヤルであることを証明できる)。第2段階のための課題を記録。物語の場面3(自分のウォレットから払う保険料)を執筆。
 - 物語の場面4(税務署の通知と納税)を執筆。
+- 物語の場面5(1年を数字で振り返る: 仕組みの効果0円、ルールの効果−15,900円)を執筆。

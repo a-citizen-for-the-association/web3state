@@ -136,6 +136,43 @@ On January 15, Sato's wallet paid 190,500 yen to the two tax treasuries, with a 
 
 *Findings behind this scene: P16, P22, P23, P28, P30, P33, P49, items 24–31.*
 
+## Scene 5. The year in numbers
+
+After paying, Sato opened the year's summary in the tax app. Next to it, the app showed the same year lived in today's Japan: the same job, the same rent, the same shopping.
+
+| | Today's Japan | This state |
+|---|---|---|
+| What the company spent on Sato's work | 4,107,780 | 4,107,780 |
+| Gross pay | 3,600,000 | 4,107,780 |
+| Premiums paid by Sato | 507,780 | 1,015,560 |
+| Income tax | 53,700 | 48,300 |
+| Resident tax | 152,700 | 142,200 |
+| Left to Sato after premiums and tax | 2,885,820 | 2,901,720 |
+
+The company spent exactly the same in both worlds. Sato kept 15,900 yen more here. Sato wanted to know why, and the app could show it, because every figure came from public data and published rules.
+
+The mechanism itself made no difference. If the company's former half of the premiums were still kept out of income, as today, the tax would be the same to the yen. The 15,900 yen comes from a rule this state chose: everything the company pays is pay, and all premiums are deducted. Because the company's former half is now pay, the employment income deduction also applies to it. Today that half never appears on a payslip, so no deduction applies.
+
+The costs around the money changed too. Today the company pays bank fees and payroll processing for Sato (up to roughly 20,000 yen a year), Himawari pays card fees on Sato's shopping (roughly 24,000 to 42,000 yen), and the city pays to collect and match the tax. Here the chain fees for Sato's whole year come to roughly a hundred yen.
+
+**Today**
+- The employer's half of the premiums is invisible, and the tax rules work around it.
+- The money's journey costs tens of thousands of yen a year, spread over the company, the shop and the public.
+
+**In this state**
+- Every figure can be traced to public data and published rules.
+- The effect of the mechanism (0 yen) and the effect of a chosen rule (−15,900 yen) can be told apart.
+
+**New good mechanisms**
+- A policy debate can start from exact, shared figures: what a rule change does to whom can be computed for everyone, not estimated from surveys.
+- The cost of moving money falls from tens of thousands of yen to about a hundred yen a year for one person.
+
+**New challenges**
+- The rule this state chose lowers tax for every employee in the same way, so total revenue falls unless rates or deductions are adjusted. This is a choice to be made openly, not a side effect to hide.
+- Sato's total income now looks about 400,000 yen higher for the same life. Thresholds set by income (basic deduction tiers, dependant limits, the resident-tax exemption line, daycare fees) have to be recalibrated for the new rule.
+
+*Findings behind this scene: part A, P2, P12, P34, P35, P39.*
+
 ---
 
 # ストーリー01: 佐藤さんの1年(物語、下書き)(日本語)
@@ -275,3 +312,40 @@ On January 15, Sato's wallet paid 190,500 yen to the two tax treasuries, with a 
 - チェーンに跡が残らない控除(生命保険料、扶養)には、申出かトークン化した記録が引き続き要る。佐藤さんには今年それがなかった。
 
 *この場面のもとになった気づき: P16、P22、P23、P28、P30、P33、P49、項目24〜31。*
+
+## 場面5. 1年を数字で振り返る
+
+納税を終えた佐藤さんは、税のアプリで1年のまとめを開いた。その隣に、アプリは同じ1年を今の日本で過ごした場合を並べて見せた。同じ仕事、同じ家賃、同じ買い物である。
+
+| | 今の日本 | この国 |
+|---|---|---|
+| 佐藤さんの仕事に会社がかけた費用 | 4,107,780 | 4,107,780 |
+| 額面の給与 | 3,600,000 | 4,107,780 |
+| 佐藤さんが払った保険料 | 507,780 | 1,015,560 |
+| 所得税 | 53,700 | 48,300 |
+| 住民税 | 152,700 | 142,200 |
+| 保険料と税を払った後に佐藤さんに残る額 | 2,885,820 | 2,901,720 |
+
+会社がかけた費用は、どちらの世界でもまったく同じだった。この国では、佐藤さんの手元に15,900円多く残った。佐藤さんは理由を知りたくなり、アプリはそれを示せた。すべての数字が、公開データと公開されたルールから来ているからだ。
+
+仕組みそのものは、何の差も生まなかった。これまで会社が負担していた保険料の半分を、今と同じく所得から外したままにすれば、税は1円まで同じになる。15,900円は、この国が選んだルールから来ている。会社が払うものはすべて給与とし、保険料はすべて控除する、というルールである。会社が負担していた半分が給与になったので、給与所得控除がその分にもかかる。今はその半分が給与明細に現れないので、控除もかからない。
+
+お金のまわりの費用も変わった。今は、会社が佐藤さんの分の振込手数料と給与計算の費用を払い(年に最大2万円ほど)、ひまわりスーパーが佐藤さんの買い物のカードの手数料を払い(およそ2万4千円から4万2千円)、市が税の収納と照合の費用を払っている。この国では、佐藤さんの1年分のチェーンの手数料は、およそ100円である。
+
+**今の世界では**
+- 会社負担分の保険料は見えず、税のルールはそれを避けて作られている。
+- お金が動くための費用は年に数万円で、会社、店、公の負担に分かれている。
+
+**この国では**
+- すべての数字を、公開データと公開されたルールまでたどれる。
+- 仕組みの効果(0円)と、選んだルールの効果(−15,900円)を区別できる。
+
+**新しく作れる良い仕組み**
+- 政策の議論を、正確で共有された数字から始められる。ルールを変えると誰に何が起きるかを、調査からの推計ではなく、全員について計算できる。
+- お金を動かす費用は、1人あたり年に数万円から100円ほどに下がる。
+
+**新たに発生する課題**
+- この国が選んだルールは、すべての会社員の税を同じように下げるので、税率や控除を見直さなければ税収は減る。これは隠すべき副作用ではなく、開かれた場で決めるべき選択である。
+- 同じ暮らしでも、佐藤さんの合計所得は約40万円高く見える。所得で決まる基準(基礎控除の段階、扶養の限度、住民税の非課税の線、保育料)は、新しいルールに合わせて作り直す必要がある。
+
+*この場面のもとになった気づき: A部、P2、P12、P34、P35、P39。*
