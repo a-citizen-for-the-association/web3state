@@ -1,0 +1,23 @@
+{
+  "noticesShown": [
+    {
+      "from": "0x976ea74026e726554db657fa54763abd0c3a0aa9",
+      "contentHash": "0x3aaee6e858c245a81eff797be2387e8642d348564d634f9d37c6f0672d00ebe6",
+      "uri": "offer.json",
+      "tx": "0xebd796f8d9f861fde853a5ff692da04fc4c128334e69aa8421b38376f21c50b1",
+      "senderIsRegisteredCorporation": true,
+      "contentMatchesHash": true
+    }
+  ],
+  "reply": {
+    "message": "web3state reply: 0x14dc79964da2c08b23698b3d3cc7ca32193d9955 accepts the offer 0x3aaee6e858c245a81eff797be2387e8642d348564d634f9d37c6f0672d00ebe6",
+    "signature": "0x98d41214ac3a63bf6c6e39785c13c190e64c8a1bfc8e94a0750c9e2128cfc52e151e02d11afadc02c229da285f8af116ac20ca9457384d272b7cd49bb51ad99b1b"
+  },
+  "claim": {
+    "address": "0x14dc79964da2c08b23698b3d3cc7ca32193d9955",
+    "makerPrefix": "2012345",
+    "year": 2027,
+    "message": "web3state loyalty claim: 0x14dc79964da2c08b23698b3d3cc7ca32193d9955 bought products of maker prefix 2012345 (Kogane Foods) in 2027",
+    "signature": "0x57310a0d181b7ae5b4588df45fbccba04637c833bb217ba0dea4b944182680a9347730fa03568efe1bb509e023bc0d9251908ccc2f8dbd3ba3c7ca9b5c6a6b521b"
+  }
+}

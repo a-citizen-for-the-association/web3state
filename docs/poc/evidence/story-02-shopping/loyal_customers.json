@@ -1,0 +1,71 @@
+{
+  "rule": "bought Kogane products (JAN prefix 2012345) in at least 10 of the 12 months of 2027",
+  "source": "public till records only (BillOpened and BillPaid events of tills deployed by the checkout factory)",
+  "buyers": [
+    {
+      "address": "0x14dc79964da2c08b23698b3d3cc7ca32193d9955",
+      "months": 12,
+      "items": 76,
+      "spend": 23648
+    },
+    {
+      "address": "0x23618e81e3f5cdf7f54c3d65f7fbc0abf5b21e8f",
+      "months": 12,
+      "items": 26,
+      "spend": 8398
+    },
+    {
+      "address": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720",
+      "months": 11,
+      "items": 23,
+      "spend": 7304
+    },
+    {
+      "address": "0xbcd4042de499d14e55001ccbb24a551f3b954096",
+      "months": 9,
+      "items": 19,
+      "spend": 5912
+    },
+    {
+      "address": "0xfabb0ac9d68b0b445fb7357272ff202c5651694a",
+      "months": 7,
+      "items": 14,
+      "spend": 4272
+    },
+    {
+      "address": "0x71be63f3384f5fb98995898a86b02fb2426c5788",
+      "months": 4,
+      "items": 9,
+      "spend": 2732
+    },
+    {
+      "address": "0x1cbd3b2770909d4e10f157cabc84c7264073c9ec",
+      "months": 4,
+      "items": 8,
+      "spend": 2484
+    },
+    {
+      "address": "0xdf3e18d64bc6a983f673ab319ccae4f1a57c7097",
+      "months": 3,
+      "items": 5,
+      "spend": 1540
+    },
+    {
+      "address": "0xcd3b766ccdd6ae721141f452c550ca635964ce71",
+      "months": 2,
+      "items": 2,
+      "spend": 596
+    },
+    {
+      "address": "0x2546bcd3c84621e976d8185a91a922ae77ecec30",
+      "months": 1,
+      "items": 3,
+      "spend": 944
+    }
+  ],
+  "loyal": [
+    "0x14dc79964da2c08b23698b3d3cc7ca32193d9955",
+    "0x23618e81e3f5cdf7f54c3d65f7fbc0abf5b21e8f",
+    "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+  ]
+}

@@ -38,7 +38,13 @@ Added 2026-12-05, after the step-1 findings missed the most important shift (ban
 - "Banks are not used" had been a premise of the design since the stablecoin decisions, so it read as background rather than as a difference from today.
 - The list was ordered by actor, not by impact, so even a structural item would have been buried.
 
-**Progress:** step 1 first run (2026-12-05) — [`story-01-findings.md`](story-01-findings.md).
+**Progress:** step 1 first run (2026-12-05) — [`story-01-findings.md`](story-01-findings.md). Step 2 first run (2026-12-20) — [`story-02-findings.md`](story-02-findings.md).
+
+**Step 2 scope (agreed 2026-12-20):** Himawari pays through a checkout contract set to record item codes (one other shop's contract does not record them, for comparison); a fictional maker finds its loyal addresses from chain data off-chain; it sends them an offer of a new-product sample (the delivery address is exchanged off-chain); Sato proves by signature that their address is a loyal customer. Whether item codes are recorded is a setting of the contract. What a company gives its loyal customers is the company's own choice, not a state design question.
+
+*Note for later (user, 2026-12-20): customers' voice and shareholders.* In Japan in the 1980s and 1990s people spoke of "Sony believers" (ソニー信者). On a chain, such loyalty can be seen at once. Companies that value their loyal customers change their relationship with users: they are expected to treat customers better, and customers' voice grows. Today the party that can change a company's course is its shareholders, but shareholders are not necessarily customers; they think of profitability, and it is doubtful that they really care about the products. This mechanism may change that contradiction, a potentially large paradigm shift. The user wants a PoC to show that this change can happen (not necessarily in step 2).
+
+**Decided (2026-12-20): (b).** This runs as a separate step 2b after step 2, since it builds on finding loyal addresses. Candidate shape: count the overlap between a maker's shareholders (ShareToken, ADR 0030) and its customers on chain, and hold a poll open only to addresses with proven purchases. *Consumer co-ops are not a precedent (user, a co-op member):* members formally hold one vote each through representative meetings (総代会), but in practice a member finds no way to bring their voice into management or products. Formal ownership has not given customers a voice.
 
 ---
 
@@ -82,4 +88,10 @@ Added 2026-12-05, after the step-1 findings missed the most important shift (ban
 - 「銀行を使わない」はステーブルコインの決定以来の設計の前提だったので、今との違いではなく背景として読んでしまった。
 - 一覧を影響の大きさではなく登場人物の順に並べたので、構造的な項目があっても埋もれていた。
 
-**進捗:** 第1段階の1回目の実行(2026-12-05) — [`story-01-findings.md`](story-01-findings.md)。
+**進捗:** 第1段階の1回目の実行(2026-12-05) — [`story-01-findings.md`](story-01-findings.md)。第2段階の1回目の実行(2026-12-20) — [`story-02-findings.md`](story-02-findings.md)。
+
+**第2段階の範囲(2026-12-20に合意):** ひまわりスーパーは、商品番号を記録する設定のレジのコントラクトで支払いを受ける(比べるため、もう1つの店のコントラクトは記録しない)。架空のメーカーが、チェーンのデータからロイヤルカスタマーのアドレスをチェーンの外で見つける。メーカーはそのアドレスに新商品のサンプルの案内を送る(送り先の住所はチェーンの外でやり取りする)。佐藤さんは、自分のアドレスがロイヤルカスタマーであることを署名で証明する。商品番号を記録するかどうかは、コントラクトの設定で決まる。ロイヤルカスタマーに何をするかは企業が考えることで、国の設計の問いではない。
+
+*後のための備考(ユーザー、2026-12-20): 顧客の声と株主。* 1980年代から1990年代の日本には「ソニー信者」という言葉があった。チェーンの上なら、そのような状態は即座に判断できる。ロイヤルカスタマーを大切にすることで、企業とユーザーの関係は大きく変わる。企業は顧客をもっと大切にする方向に動くと予想され、顧客の声が大きくなる。今、企業の動きを変えられるのは株主だが、株主が顧客とは限らない。株主が考えるのは収益性であり、その企業の製品のことを本当に考えているのかには疑問がある。この仕組みは、その矛盾をも変える可能性があり、非常に大きなパラダイムシフトになりうる。ユーザーは、この変革が起こりうることもPoCで示したいと考えている(第2段階でなくてもよい)。
+
+**決定(2026-12-20): (b)。** ロイヤルカスタマーのアドレスを見つけることが前提になるので、第2段階の後に別の段階2bとして実行する。形の候補: メーカーの株主(ShareToken、ADR 0030)と顧客の重なりをチェーン上で数え、購入の実績を証明したアドレスだけが参加できる投票を開く。*生協は先例にならない(生協の利用者であるユーザーの指摘):* 組合員は形式上、総代会を通じて1人1票を持つが、実際には自分の声を運営や商品に反映させる方法が見つからない。形式上の所有は、顧客に声を与えていない。

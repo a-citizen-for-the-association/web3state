@@ -145,6 +145,7 @@ For *why* a change was made (not just *what* changed), see [`docs/decisions/`](d
 - Narrative and findings rewritten for balance (2026-12-19, user): P46 now says the price of credit reflects its real cost (the first version repeated the standard "small firms are the weak point" argument without examining its premise); scene 6's loan paragraph and challenges, scene 7's list (now "next things to build": lease and insurance contracts, a dependant credential, rules for the new pay, key recovery), and the "did nothing for the state" wording in P15 and scene 1 corrected.
 - `tools/story-page/`: builder for the readable bilingual story page (2026-12-19); the user wants to publish it with the paper.
 - `docs/poc/story-01-paper-summary.md`: paper summary of story 01, first draft (2026-12-20): question, setup, observed results with evidence, paradigm shifts by impact, new challenges in three kinds compared with today, limitations, and a map to the narrative scenes.
+- Story 02 (shopping) first run (2026-12-20): `contracts/src/commerce/CheckoutContract.sol` (a shop's till; item recording fixed at creation; factory registers tills) and `NoticeBoard.sol`; tests `test/core/Checkout.t.sol` (79 tests pass); PoC `contracts/script/poc/story02/` (a year of shopping, Kogane Foods finds loyal addresses from public data and invites them, Sato proves loyalty by signature); evidence `docs/poc/evidence/story-02-shopping/`; findings `docs/poc/story-02-findings.md`. `story-direction.md` records the agreed scope and the user's note on customers' voice and shareholders (step 2b).
 
 ---
 
@@ -295,3 +296,4 @@ For *why* a change was made (not just *what* changed), see [`docs/decisions/`](d
 - 物語と気づきを公平さの観点で書き直し(2026-12-19、ユーザー): P46は「信用の値段が本当の費用を映すようになる」とした(最初の版は「中小企業が弱点」という定番の主張を、前提を検討せずに繰り返していた)。場面6の融資の段落と課題、場面7の一覧(「次に作るもの」: 賃貸契約と保険の契約のコントラクト、扶養のクレデンシャル、新しい給与のルール、鍵の復旧)、P15と場面1の「国のために何もしない」という言い方を直した。
 - `tools/story-page/`: 読みやすい日英2言語の物語のページを作る仕組み(2026-12-19)。ユーザーは論文と共に公表したいと考えている。
 - `docs/poc/story-01-paper-summary.md`: ストーリー01の論文向けの要約、最初の下書き(2026-12-20): 問い、設定、エビデンス付きの観察結果、影響順のパラダイムシフト、今と比べた3種類の新たな課題、限界、物語の場面との対応。
+- ストーリー02(買い物)の1回目の実行(2026-12-20): `contracts/src/commerce/CheckoutContract.sol`(店のレジ。品目の記録は作るときに決まる。工場がレジを登録する)と`NoticeBoard.sol`。テスト`test/core/Checkout.t.sol`(79件成功)。PoC `contracts/script/poc/story02/`(1年の買い物、こがね食品が公開データからロイヤルカスタマーのアドレスを見つけて案内し、佐藤さんが署名でロイヤルであることを証明する)。エビデンス`docs/poc/evidence/story-02-shopping/`。気づき`docs/poc/story-02-findings.md`。`story-direction.md`に合意した範囲と、顧客の声と株主についてのユーザーの備考(段階2b)を記録。
