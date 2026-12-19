@@ -1,6 +1,6 @@
 # Story 01: Sato's year (narrative, draft)
 
-**Status:** draft in progress (2026-12-19). Written for general readers, story form (c): a summary for the paper follows later. Scenes are written one at a time in dialogue with the user. Figures come from the PoC run ([evidence](evidence/story-01-salary-year/README.md)); the findings behind each scene are listed at its end ([`story-01-findings.md`](story-01-findings.md)). Names may still change.
+**Status:** first draft complete, scenes 1–7 (2026-12-19). Written for general readers, story form (c): a summary for the paper follows later. Scenes are written one at a time in dialogue with the user. Figures come from the PoC run ([evidence](evidence/story-01-salary-year/README.md)); the findings behind each scene are listed at its end ([`story-01-findings.md`](story-01-findings.md)). Names may still change.
 
 ## Cast
 
@@ -20,7 +20,7 @@ On the morning of January 25, Sato's phone buzzed. Aoba Trading had sent 342,315
 
 In today's Japan, the same month would look different. The company would pay into Sato's bank account. Before that, it would take off Sato's half of the pension and health insurance premiums and an estimate of income tax, and in most years resident tax as well. About 250,000 yen would arrive, and the payslip would explain the rest. To make those deductions, the company keeps Sato's family details on file. A bank and the interbank network carry the money, and the company's payroll staff, or an outsourcer, does the state's paperwork every month.
 
-Here nothing is taken off. The 342,315 yen is the 300,000 salary plus 42,315, the half of the premiums the company used to pay on Sato's behalf. That half is now simply part of the pay. The money goes from the company's address to Sato's address directly, without a bank account. The transfer cost the company about a yen in chain fees, in place of a bank transfer fee. Aoba Trading did nothing for the state: no withholding, no year-end adjustment, no family details to collect.
+Here nothing is taken off. The 342,315 yen is the 300,000 salary plus 42,315, the half of the premiums the company used to pay on Sato's behalf. That half is now simply part of the pay. The money goes from the company's address to Sato's address directly, without a bank account. The transfer cost the company about a yen in chain fees, in place of a bank transfer fee. Aoba Trading no longer does the state's paperwork: no withholding, no year-end adjustment, no family details to collect.
 
 Banks have not vanished. The digital yen in the company's wallet entered the chain through a bank, the only gate between the Bank of Japan and the public. But the payment itself no longer needs one.
 
@@ -173,11 +173,63 @@ The costs around the money changed too. Today the company pays bank fees and pay
 
 *Findings behind this scene: part A, P2, P12, P34, P35, P39.*
 
+## Scene 6. Behind Sato's year: banks, loans and the Bank of Japan
+
+*The events in this scene illustrate findings; unlike scenes 1–5, they were not part of the PoC run.*
+
+By the end of the year, Sato had a little over a million yen in the wallet. The wallet app itself came from a company that used to run a QR payment service. It could no longer hold customers' money as its own balance, so it had become a wallet provider, competing with banks and phone companies on how easy and useful its app was. All of them held the same thing: the digital yen.
+
+The digital yen pays no interest. In February 2028, a message from a bank invited Sato to move savings into a time deposit at a stated rate. The bank needed Sato's money more than it used to. Today salaries land in bank accounts on their own, and banks lend against those cheap deposits. Here salaries go wallet to wallet, so a bank has to ask for deposits and pay for them. Sato moved 500,000 yen to the bank and kept the rest in the wallet for spending.
+
+At Aoba Trading, the finance manager was negotiating a loan for a new office. The rate offered reflected what the bank paid its depositors. What made the difference was the data: Aoba's sales and payments were all on the chain, so the bank could judge the company's cash flow in days rather than weeks, without piles of statements. A friend of Sato's who ran a small workshop applied too. Two banks and an online lender competed for the loan, because the workshop's steady orders were there on the chain for each of them to see. The rate reflected what the money really cost, and it was a fair one for a sound business.
+
+In the news, Sato read that the Bank of Japan had lent to banks against their loans, to fill the gap left by deposits that had moved into digital yen. Commentators argued about what the Bank of Japan should accept as collateral, because whatever it accepts is where credit flows. Another article noted that, with no cash and an interest-free digital yen, deposit rates could not go below zero, even in a deep recession; the state had chosen this when it ruled out negative rates on money. A smaller item reported that the Bank of Japan's payment to the national treasury had grown: it earns on the assets behind every digital yen people hold, including digital yen held abroad.
+
+**Today**
+- Salaries become bank deposits automatically, and banks lend against them.
+- Payment companies hold customers' balances as their own liability.
+
+**In this state**
+- Banks stand at the gate where money enters and leaves, and must compete for deposits with interest.
+- Payment companies become wallet providers; everyone holds the same digital yen.
+
+**New good mechanisms**
+- Savers are paid for the deposits banks need, instead of the deposits arriving for free.
+- Lenders can judge cash flow from public data, faster and at lower cost, and banks and other lenders compete on the same data.
+- Banks compete for deposits with interest and the quality of their loans, and the price of credit reflects its real cost instead of a hidden subsidy from depositors.
+- Seigniorage on the money people hold goes to the public, and it could fund the cost of the second tier (exchange and wallets).
+
+**New challenges**
+- Loans are priced at the real cost of funding. Loans that worked only because salary deposits were nearly free become visible; where deposit and loan rates settle is a question for the paper to estimate.
+- When the Bank of Japan lends to fill the gap, its choice of collateral becomes a choice of who gets credit. Its independence and its rules for collateral matter more.
+- The floor on interest rates is exactly zero, a deliberate choice that weakens monetary policy in a deep recession.
+- With no holding cap, deposits can move into digital yen fast. What stops a run on one bank, and how fast the Bank of Japan can lend as the last resort, must be designed.
+
+*Findings behind this scene: P3–P5, P10, P26, P40–P48.*
+
+## Scene 7. What is left, and the next story
+
+Looking back, Sato's year had been ordinary. Sato worked, was paid, paid rent, shopped, returned one item and paid tax. What had changed was everything around it. No bank stood inside any of the payments. The company was freed from doing the state's tax and insurance paperwork. Tax and premiums were visible in full, and anyone could check how they were computed. The cost of moving money had almost disappeared, and the price of credit now showed what money really cost.
+
+The next things to build follow the patterns this year already used:
+- **a lease contract** for rent, so that Tanaka's rent income is recognised and assessed as easily as Sato's salary, as the refund desk did for refunds;
+- **an insurance contract** for life-insurance premiums, and **a dependant credential** issued by the city, so that those deductions are computed automatically too;
+- **rules for the new pay:** the premium base, and income thresholds recalibrated for pay that now includes the company's former half;
+- **everyday key recovery** offered by wallets, building on the successor and suspension paths already in the design.
+
+On a Sunday in spring, Sato stood at the till at Himawari Supermarket. Before the payment went through, the app asked a new question: *"Record which products you bought? The makers can see that this address buys their products, but not who you are. Some of them send thanks to their loyal customers."* Below it were two buttons, and a third: *"Choose by category."*
+
+Sato thought for a moment about who would see what, and what Sato would get in return.
+
+That is the next story.
+
+*Findings behind this scene: P1, P15, P16, P30, P36, P39, P46, P49, P50; next designs in the backlog.*
+
 ---
 
 # ストーリー01: 佐藤さんの1年(物語、下書き)(日本語)
 
-**ステータス:** 下書き中(2026-12-19)。一般の読者に向けて書く(ストーリーの形(c))。論文の要約は後で作る。場面はユーザーと対話しながら1つずつ書く。数字はPoCの実行による([エビデンス](evidence/story-01-salary-year/README.md))。各場面のもとになった気づきは、場面の最後に挙げる([`story-01-findings.md`](story-01-findings.md))。名前は後で変えるかもしれない。
+**ステータス:** 最初の下書きが完成、場面1〜7(2026-12-19)。一般の読者に向けて書く(ストーリーの形(c))。論文の要約は後で作る。場面はユーザーと対話しながら1つずつ書く。数字はPoCの実行による([エビデンス](evidence/story-01-salary-year/README.md))。各場面のもとになった気づきは、場面の最後に挙げる([`story-01-findings.md`](story-01-findings.md))。名前は後で変えるかもしれない。
 
 ## 登場人物
 
@@ -197,7 +249,7 @@ The costs around the money changed too. Today the company pays bank fees and pay
 
 今の日本なら、同じ月はこうなる。会社は佐藤さんの銀行口座に給与を振り込む。その前に、厚生年金と健康保険の保険料の本人負担分と、所得税の見込み額を引き、たいていの年は住民税も引く。届くのは約25万円で、残りは給与明細が説明する。こうした天引きのために、会社は佐藤さんの家族の情報も手元に置いている。お金を運ぶのは銀行と銀行間のネットワークで、会社の給与担当者か代行業者が、毎月、国の事務を代わりに行っている。
 
-この国では、何も引かれない。342,315円は、給与30万円に、これまで会社が佐藤さんのために払っていた保険料の半分、42,315円を足したものだ。その半分は、今はただ給与の一部になっている。お金は会社のアドレスから佐藤さんのアドレスへ、銀行の口座を通らずに直接届く。会社がチェーンに払った手数料は1円ほどで、銀行の振込手数料の代わりになる。青葉商事は国のために何もしなかった。源泉徴収も、年末調整も、家族の情報を集めることもない。
+この国では、何も引かれない。342,315円は、給与30万円に、これまで会社が佐藤さんのために払っていた保険料の半分、42,315円を足したものだ。その半分は、今はただ給与の一部になっている。お金は会社のアドレスから佐藤さんのアドレスへ、銀行の口座を通らずに直接届く。会社がチェーンに払った手数料は1円ほどで、銀行の振込手数料の代わりになる。青葉商事は、国の代わりの事務をもうしなくてよい。源泉徴収も、年末調整も、家族の情報を集めることもない。
 
 銀行が消えたわけではない。会社のウォレットにあるデジタル円は、日本銀行と人々の間にある唯一の入口、銀行を通ってチェーンに入ってきた。ただ、支払いそのものには、もう銀行は要らない。
 
@@ -349,3 +401,55 @@ The costs around the money changed too. Today the company pays bank fees and pay
 - 同じ暮らしでも、佐藤さんの合計所得は約40万円高く見える。所得で決まる基準(基礎控除の段階、扶養の限度、住民税の非課税の線、保育料)は、新しいルールに合わせて作り直す必要がある。
 
 *この場面のもとになった気づき: A部、P2、P12、P34、P35、P39。*
+
+## 場面6. 佐藤さんの1年の裏で: 銀行、融資、日本銀行
+
+*この場面の出来事は気づきを描いたもので、場面1〜5と違い、PoCでは実行していない。*
+
+年の終わりには、佐藤さんのウォレットには100万円あまりが残っていた。ウォレットのアプリそのものは、以前QRコード決済のサービスを運営していた会社が提供している。その会社は、もう利用者のお金を自分の残高として預かれないので、ウォレットの提供者になり、アプリの使いやすさと便利さで、銀行や通信会社と競っている。どのウォレットの中身も同じ、デジタル円である。
+
+デジタル円には利子が付かない。2028年2月、ある銀行から、示された金利で定期預金に預けないかという案内が届いた。銀行は、以前よりも佐藤さんのお金を必要としていた。今は給与がひとりでに銀行口座に入り、銀行はその安い預金をもとに貸し出している。この国では給与はウォレットからウォレットへ届くので、銀行は預金を頼み、その対価を払わなければならない。佐藤さんは50万円を銀行に預け、残りは支払いのためにウォレットに置いた。
+
+青葉商事では、経理の担当者が新しい事務所のための融資を交渉していた。提示された金利は、銀行が預金者に払う利子を映したものだった。決め手になったのはデータである。青葉商事の売上と支払いはすべてチェーン上にあるので、銀行は大量の書類なしに、数週間ではなく数日で会社のお金の流れを判断できた。小さな工房を営む佐藤さんの友人も、融資を申し込んだ。工房の安定した注文がチェーン上に見えていたので、2つの銀行とネットの貸し手が、その融資を競った。金利はお金の本当の費用を映したもので、健全な商売には公正なものだった。
+
+ニュースでは、日本銀行が銀行の貸出を担保に銀行へ資金を貸したと報じていた。デジタル円に移った預金の穴を埋めるためである。日本銀行が何を担保として受け入れるべきか、論者は議論していた。受け入れるものに、信用が流れるからだ。別の記事は、現金がなく、利子の付かないデジタル円があるので、深い不況でも預金金利は0より下がらないと指摘していた。お金にマイナス金利をかけないと決めたとき、この国はそれを選んだのである。小さな記事は、日本銀行の国庫への納付金が増えたと伝えていた。日本銀行は、人々が持つすべてのデジタル円の見合いの資産から収益を得ている。国外で持たれるデジタル円もそこに含まれる。
+
+**今の世界では**
+- 給与はひとりでに銀行の預金になり、銀行はそれをもとに貸し出す。
+- 決済の会社は、利用者の残高を自分の負債として預かる。
+
+**この国では**
+- 銀行は、お金が出入りする入口に立ち、利子を払って預金を競う。
+- 決済の会社はウォレットの提供者になり、誰もが同じデジタル円を持つ。
+
+**新しく作れる良い仕組み**
+- 銀行が必要とする預金に、預ける人が対価を受け取る。預金がただで集まるのではなくなる。
+- 貸し手は公開データからお金の流れを判断でき、速く、安く審査できる。銀行もほかの貸し手も、同じデータの上で競う。
+- 銀行は利子と貸出先の質で預金を競い、信用の値段は、預金者からの見えない補助ではなく、本当の費用を映す。
+- 人々が持つお金の通貨発行益は公に入り、二層目の費用(両替とウォレット)をまかなうこともできる。
+
+**新たに発生する課題**
+- 貸出は、資金の本当の費用で値付けされる。給与の預金がほぼただだったから成り立っていた貸出は、そのことが見えるようになる。預金金利と貸出金利がどこに落ち着くかは、論文で見積もる問いである。
+- 日本銀行が穴を埋めるために貸すとき、担保の選び方が、誰に信用が回るかの選択になる。日本銀行の独立性と担保のルールが、より重要になる。
+- 金利の下限はちょうど0になる。深い不況のときの金融政策を弱める、意図的な選択である。
+- 保有上限がないので、預金は速くデジタル円へ移りうる。1つの銀行への取り付けを何が止めるか、日本銀行が最後の貸し手としてどれだけ速く貸せるかを、設計しなければならない。
+
+*この場面のもとになった気づき: P3〜P5、P10、P26、P40〜P48。*
+
+## 場面7. 残る問いと、次の物語
+
+振り返れば、佐藤さんの1年はごく普通だった。働き、給与を受け取り、家賃を払い、買い物をし、品物を1つ返品し、税を納めた。変わったのは、そのまわりのすべてである。どの支払いの中にも、銀行はいなかった。会社は、国の代わりに税や保険料の事務をする役目から解放された。税と保険料は全体が見え、その計算は誰でも確かめられた。お金を動かす費用はほとんどなくなり、信用の値段は、お金の本当の費用を示すようになった。
+
+次に作るものは、この1年ですでに使った型に沿っている:
+- 家賃のための**賃貸契約のコントラクト。** 返品窓口が返金にしたように、田中さんの家賃収入も、佐藤さんの給与と同じくらい簡単に見分けて計算できるようにする。
+- 生命保険料のための**保険の契約のコントラクト**と、市が発行する**扶養のクレデンシャル。** これらの控除も自動で計算できるようにする。
+- **新しい給与に合わせたルール:** 保険料の算定の基礎と、会社の負担分を含むようになった給与に合わせて作り直す、所得の基準。
+- ウォレットが提供する**日常の鍵の復旧。** 設計にすでにある承継と停止の経路の上に作る。
+
+春のある日曜日、佐藤さんはひまわりスーパーのレジに立っていた。支払いが済む前に、アプリが新しい問いを出した。*「購入した品目を記録しますか? メーカーは、このアドレスが自社の製品を買っていることは分かりますが、あなたが誰かは分かりません。ロイヤルカスタマーにお礼を送るメーカーもあります。」* その下に2つのボタンと、3つ目のボタンがあった。*「種類ごとに選ぶ」*。
+
+佐藤さんは少し考えた。誰に何が見え、その代わりに自分は何を受け取るのか。
+
+それが、次の物語である。
+
+*この場面のもとになった気づき: P1、P15、P16、P30、P36、P39、P46、P49、P50。BACKLOGの次の設計。*

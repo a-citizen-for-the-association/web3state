@@ -140,6 +140,9 @@ For *why* a change was made (not just *what* changed), see [`docs/decisions/`](d
 - Story 01 findings P50 (2026-12-19, raised by the user): purchase data opens to makers and consumers (loyal customers found and thanked by address; consumers can prove loyalty); challenges for step 2 recorded. Narrative scene 3 (premiums from Sato's own wallet) written.
 - Narrative scene 4 (the tax office's notice and payment) written.
 - Narrative scene 5 (the year in numbers: mechanism effect 0, rule effect −15,900) written.
+- Narrative scene 6 (behind Sato's year: banks, loans and the Bank of Japan, told through events in Sato's life) written.
+- Narrative scene 7 (open questions; ends at Himawari's till with the item-recording question, leading to story step 2). First draft of the story 01 narrative complete.
+- Narrative and findings rewritten for balance (2026-12-19, user): P46 now says the price of credit reflects its real cost (the first version repeated the standard "small firms are the weak point" argument without examining its premise); scene 6's loan paragraph and challenges, scene 7's list (now "next things to build": lease and insurance contracts, a dependant credential, rules for the new pay, key recovery), and the "did nothing for the state" wording in P15 and scene 1 corrected.
 
 ---
 
@@ -285,3 +288,6 @@ For *why* a change was made (not just *what* changed), see [`docs/decisions/`](d
 - ストーリー01の気づきP50(2026-12-19、ユーザーの指摘): 購買データがメーカーと消費者に開かれる(アドレスでロイヤルカスタマーを見つけてお礼ができ、消費者はロイヤルであることを証明できる)。第2段階のための課題を記録。物語の場面3(自分のウォレットから払う保険料)を執筆。
 - 物語の場面4(税務署の通知と納税)を執筆。
 - 物語の場面5(1年を数字で振り返る: 仕組みの効果0円、ルールの効果−15,900円)を執筆。
+- 物語の場面6(佐藤さんの1年の裏で: 銀行、融資、日本銀行。佐藤さんの身近な出来事を通して描く)を執筆。
+- 物語の場面7(残る問い。ひまわりスーパーのレジで品目の記録を尋ねられる場面で終わり、ストーリーの第2段階へつなぐ)を執筆。ストーリー01の物語の最初の下書きが完成。
+- 物語と気づきを公平さの観点で書き直し(2026-12-19、ユーザー): P46は「信用の値段が本当の費用を映すようになる」とした(最初の版は「中小企業が弱点」という定番の主張を、前提を検討せずに繰り返していた)。場面6の融資の段落と課題、場面7の一覧(「次に作るもの」: 賃貸契約と保険の契約のコントラクト、扶養のクレデンシャル、新しい給与のルール、鍵の復旧)、P15と場面1の「国のために何もしない」という言い方を直した。

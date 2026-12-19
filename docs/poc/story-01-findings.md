@@ -60,7 +60,7 @@ P14. [C] Part of today's card fees goes to international brands abroad. Direct p
 
 ### 0.3 The employer stops being the state's administrative arm
 
-P15. [O] Employer X did nothing for the state all year. [C] Japan routes tax through employers: withholding, resident tax deducted from pay (特別徴収), year-end adjustment. Social insurance and employment data follow the same route. Most employees therefore never file a tax return. Ending withholding ends this model, and **the state deals with each person directly**.
+P15. [O] Employer X did no administrative work on the state's behalf all year. [C] Japan routes tax through employers: withholding, resident tax deducted from pay (特別徴収), year-end adjustment. Social insurance and employment data follow the same route. Most employees therefore never file a tax return. Ending withholding ends this model, and **the state deals with each person directly**.
 P16. [C] **Tax becomes visible.** A paid 190,500 in tax at once and 84,630 in premiums every month (1,206,060 a year, about 29% of gross pay), all out of their own wallet, instead of losing it silently from each payslip. This is likely to raise taxpayers' scrutiny of public spending and their political engagement, and also resentment and resistance to tax. It is a political shift, not only an administrative one.
   - **Decided (2026-12-12): (c).** Visibility depends on payment design, not on the chain: auto-pay that resembles withholding would hide tax again. Tax and premiums are paid automatically, but every payment must show a statement of what is paid and what it funds. This keeps the claim testable against the fiscal-illusion literature (Puviani 1903; Buchanan; Finkelstein 2009; Chetty, Looney & Kroft 2009). The employer's former half of premiums, invisible even on today's payslip, also becomes visible.
 P17. [C] **Privacy turns around: from a few institutions to every counterparty.** Today a few institutions each see one slice deeply: the bank sees the account, the card company purchases, the employer salary and family details (collected for withholding and year-end adjustment), the city income. In web3state the employer no longer collects family details, and no public ledger names anyone. But **every counterparty learns the other party's address, and with it the whole history**: employer X, A's landlord and every shop A pays can see A's rent, shopping, medical payments, donations and transfers to family, and can infer family details. With no yen cash, only the cash-like zone (ADR 0031) stays unrecorded. **Decided (user, 2026-12-13, [ADR 0039](../decisions/0039-public-transactions-premise.md)): (a).** Public addresses and transactions are a premise of using a blockchain as the base of society, a matter of choice that this project makes. A party that knows the link between an address and a person and misuses it (beyond the transaction, e.g. for hiring, tenancy or pricing, or by selling the link) is punished severely by law. Known limits of deterrence: misuse is hard to detect and prove, disclosure is irreversible, and firms abroad are hard to reach. *(The first version said "salary is visible at the address level, but family details stay hidden from the employer", which understated the change.)*
@@ -172,14 +172,12 @@ P45. [C] **The floor on interest rates is fixed at zero.** The digital yen pays 
 - **Today's baseline:** cash already sets such a floor. From 2016 to 2024 the policy rate was −0.1%, but ordinary deposit rates stayed at or above zero, because people could hold cash instead. Holding cash has costs (storage, theft), so the floor is slightly below zero.
 - **In web3state** there is no yen cash, and holding digital yen costs nothing, so the floor is exactly zero and firmer. In principle, abolishing cash would have allowed negative rates on the money itself, but the closed list ([ADR 0037](../decisions/0037-programmable-money-limits.md)) excludes negative interest on holdings. **The zero floor is therefore a deliberate choice of this state.** The price is a weaker monetary-policy tool in deep recessions.
 
-P46. [C] **Small firms and mortgages may face higher rates or less credit.** If deposits leave banks, banks' funding costs rise (P4, P43). Lending rates can then rise, or credit can tighten.
-- **Who is exposed:** Japanese small and medium-sized firms depend heavily on bank loans. Most housing loans come from banks, many at floating rates.
-- **The size depends on how much leaves.** With deposit rates near zero, savings in a bank earn little more than digital yen, so the outflow could be large. If banks pay a positive rate, people keep only spending money in digital yen. Published central bank studies give a wide range. This is a hypothesis for the paper, not a result.
-- **Offsets:**
-  - lending from the Bank of Japan to banks (P44);
-  - public lenders and credit guarantees, which already exist for small firms;
-  - cheaper credit assessment from public chain data (P5), since a small firm's cash flow is visible.
-- P40's route of "explaining the investment and collecting from convinced people" is hard for small firms. This group is therefore **the main weak point by group** (0.11).
+P46. [C] **The price of credit starts to reflect its real cost.** *(Rewritten 2026-12-19 after the user's correction; the first version called small firms "the main weak point by group", repeating a standard central-bank and banking-industry argument without examining its premise.)*
+- **Today**, salary deposits gather in banks at almost no interest. That cheap funding lowers the cost of lending out of sight: it is a hidden subsidy from depositors to borrowers.
+- **In web3state**, banks must win deposits with interest and with the strength of what they lend to. A bank that finds good borrowers can pay savers more and attract more deposits. Nothing in the design prevents this.
+- **What changes** is that loans become priced at the real cost of funding. Loans that work at that cost continue; loans that worked only because deposits were nearly free become visible as such. That is the surfacing of how today's deposits are used, not a defect of the new system.
+- **Small firms and mortgages:** both are mostly bank-funded in Japan. Small firms also gain: their cash flow is visible on the chain, so credit assessment is faster and cheaper (P5), and lenders other than banks can assess them on the same data. Public lenders and credit guarantees remain available.
+- **Open magnitude:** how far deposit rates and loan rates settle is a hypothesis for the paper (central bank studies give a wide range), not a result.
 
 P47. [C] **Payment companies become wallet providers.** Fund-transfer businesses (e.g. PayPay), prepaid e-money (e.g. Suica, under the prepaid payment instruments rules) and yen stablecoin issuers (e.g. JPYC) can no longer hold domestic-payment balances as their own liability ([ADR 0033](../decisions/0033-digital-yen-two-tier-cbdc.md)). This extends P26.
 - **What they lose:** the float (income on customers' balances) and part of merchant fees (0.2).
@@ -388,7 +386,7 @@ P14. [考察] 今のカード手数料の一部は、海外の国際ブランド
 
 ### 0.3 会社が国の事務の代行役でなくなる
 
-P15. [観察] 勤務先Xは、1年間、国のために何もしませんでした。[考察] 日本は、源泉徴収、給与からの住民税の天引き(特別徴収)、年末調整と、税を会社経由で集めています。社会保険や雇用のデータも同じ経路です。そのため、ほとんどの会社員は確定申告をしたことがありません。源泉徴収をやめると、この仕組みが終わり、**国が一人ひとりと直接向き合う**ことになります。
+P15. [観察] 勤務先Xは、1年間、国の代わりの事務を何もしませんでした。[考察] 日本は、源泉徴収、給与からの住民税の天引き(特別徴収)、年末調整と、税を会社経由で集めています。社会保険や雇用のデータも同じ経路です。そのため、ほとんどの会社員は確定申告をしたことがありません。源泉徴収をやめると、この仕組みが終わり、**国が一人ひとりと直接向き合う**ことになります。
 P16. [考察] **税が目に見えるようになります。** Aは、給与明細から黙って引かれるのではなく、税190,500円を一度に、保険料84,630円を毎月(年1,206,060円、額面の約29%)、すべて自分のウォレットから払いました。これにより、納税者が公金の使い道を厳しく見るようになり、政治への関わりも強まると考えられます。一方で、税への反発や抵抗も生まれえます。これは事務の変化にとどまらない、政治の変化です。
   - **決定(2026-12-12): (c)。** 見えるかどうかはチェーンではなく支払いの設計で決まる。源泉徴収に似た自動払いでは、税はまた見えなくなる。税と保険料は自動で払うが、払うたびに、何をいくら払い、何に使われるかの明細を必ず示す。これにより、財政錯覚の研究(Puviani 1903、Buchanan、Finkelstein 2009、Chetty, Looney & Kroft 2009)と照らして検証できる形で主張を残せる。今は給与明細にも載らない会社負担分の保険料も見えるようになる。
 P17. [考察] **プライバシーが反転します: 少数の機関から、取引の相手全員へ。** 今は、少数の機関がそれぞれ一部を深く見ています。銀行は口座、カード会社は購買、会社は給与と家族の情報(源泉徴収と年末調整のために集める)、市は所得です。web3stateでは、会社は家族の情報を集めず、名前と結びつく公開の台帳もありません。しかし、**取引の相手は相手のアドレスを必ず知り、それによって全履歴を見られます**。勤務先X、Aの家主、Aが払ったどの店も、Aの家賃、買い物、病院への支払い、寄付、家族への送金を見られ、家族の情報も推測できます。円の現金がないので、記録に残らないのは現金のように使える範囲(ADR 0031)だけです。**決定(ユーザー、2026-12-13、[ADR 0039](../decisions/0039-public-transactions-premise.md)): (a)。** アドレスと取引の公開は、ブロックチェーンを社会の基盤として使うための前提であり、このプロジェクトが選ぶ選択です。アドレスと個人の結びつきを知り、それを悪用した者(取引を超えて、例えば採用、入居、価格の決定に使う、結びつきを売る)は、法律で厳しく罰します。抑止の既知の限界: 悪用は発見も証明もしにくく、開示は取り消せず、国外の会社には手が届きにくいことです。*(最初の版は「給与はアドレス単位で見えるが、家族の情報は会社に知られない」と書いていた。これは変化を小さく見積もり過ぎていた。)*
@@ -500,14 +498,12 @@ P45. [考察] **金利の下限が0に固定されます。** デジタル円に
 - **今の状況:** 現金がすでにこの下限を作っています。2016年から2024年まで政策金利は−0.1%でしたが、普通の預金金利は0以上のままでした。現金を持つという逃げ道があったからです。現金を持つには費用(保管、盗難)がかかるので、下限は0よりわずかに下です。
 - **web3stateでは**円の現金がなく、デジタル円を持つ費用もないので、下限はちょうど0で、より固くなります。現金を廃止すれば、理屈の上ではお金そのものにマイナス金利をかけられます。しかし閉じた一覧([ADR 0037](../decisions/0037-programmable-money-limits.md))は、保有額へのマイナス金利を除いています。**したがって0の下限は、この国家の意図的な選択です。** その代償は、深い不況のときの金融政策の手段が弱くなることです。
 
-P46. [考察] **中小企業と住宅ローンは、金利が上がるか、借りにくくなるおそれがあります。** 預金が銀行から出ていくと、銀行の資金調達の費用が上がります(P4、P43)。その結果、貸出金利が上がるか、貸出が絞られえます。
-- **影響を受ける層:** 日本の中小企業は、銀行の借入への依存が大きいです。住宅ローンも大部分は銀行が貸しており、変動金利のものが多いです。
-- **大きさは、どれだけ出ていくかで決まります。** 預金金利が0に近いと、銀行に預けてもデジタル円とほとんど変わらないので、流出は大きくなりえます。銀行がプラスの金利を払えば、人はデジタル円には使う分だけを置きます。中央銀行が公表した研究の推計は幅が広いです。論文では結果ではなく仮説として扱います。
-- **埋め合わせ:**
-  - 日本銀行から銀行への貸出(P44)
-  - 中小企業向けにすでにある、公的な貸し手と信用保証
-  - 公開されたチェーンのデータによる、安い審査(P5)。中小企業のお金の流れが見えるからです。
-- P40の「投資先を説明して、納得した人から集める」道は、中小企業には難しいです。そのためこの層は、**層ごとに見たときの最大の弱点**です(0.11)。
+P46. [考察] **信用の値段が、本当の費用を映すようになります。** *(2026-12-19、ユーザーの指摘を受けて書き直した。最初の版は中小企業を「層ごとに見たときの最大の弱点」としていた。これは中央銀行や銀行業界の定番の主張を、前提を検討せずに繰り返したものだった。)*
+- **今は、** 給与の預金がほとんど利子なしで銀行に集まります。その安い資金が、見えないところで貸出の費用を下げています。預金者から借り手への、見えない補助です。
+- **web3stateでは、** 銀行は利子と、貸出先の魅力で預金を集めなければなりません。良い貸出先を見つけた銀行は、預金者により多く払え、より多くの預金を集められます。設計の中に、それを妨げるものはありません。
+- **変わるのは、** 貸出が資金の本当の費用で値付けされるようになることです。その費用でも成り立つ貸出は続きます。預金がほぼただだったから成り立っていた貸出は、そのことが見えるようになります。これは今の預金の使われ方が表に出ることであり、新しい仕組みの欠陥ではありません。
+- **中小企業と住宅ローン:** 日本ではどちらも主に銀行の資金に頼っています。中小企業には得るものもあります。お金の流れがチェーン上に見えるので、審査が速く安くなり(P5)、銀行以外の貸し手も同じデータで審査できます。公的な貸し手と信用保証も引き続き使えます。
+- **未知の大きさ:** 預金金利と貸出金利がどこに落ち着くかは、論文では結果ではなく仮説として扱います(中央銀行の研究の推計は幅が広い)。
 
 P47. [考察] **決済の事業者は、ウォレットの提供者になります。** 資金移動業者(例: PayPay)、前払式支払手段の電子マネー(例: Suica)、円建てステーブルコインの発行者(例: JPYC)は、国内の支払いに使う残高を自分の負債として持てなくなります([ADR 0033](../decisions/0033-digital-yen-two-tier-cbdc.md))。これはP26の延長です。
 - **失うもの:** 滞留資金(利用者の残高から得る収益)と、加盟店手数料の一部(0.2)。
