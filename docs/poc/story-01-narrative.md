@@ -1,6 +1,6 @@
 # Story 01: Sato's year (narrative, draft)
 
-**Status:** first draft complete, scenes 1–7 (2026-12-19). Written for general readers, story form (c): a summary for the paper follows later. Scenes are written one at a time in dialogue with the user. Figures come from the PoC run ([evidence](evidence/story-01-salary-year/README.md)); the findings behind each scene are listed at its end ([`story-01-findings.md`](story-01-findings.md)). Names may still change.
+**Status:** first draft complete, scenes 1–7 (2026-12-19). Written for general readers, story form (c): the summary for the paper is [`story-01-paper-summary.md`](story-01-paper-summary.md). Scenes are written one at a time in dialogue with the user. Figures come from the PoC run ([evidence](evidence/story-01-salary-year/README.md)); the findings behind each scene are listed at its end ([`story-01-findings.md`](story-01-findings.md)). Names may still change.
 
 ## Cast
 
@@ -229,7 +229,7 @@ That is the next story.
 
 # ストーリー01: 佐藤さんの1年(物語、下書き)(日本語)
 
-**ステータス:** 最初の下書きが完成、場面1〜7(2026-12-19)。一般の読者に向けて書く(ストーリーの形(c))。論文の要約は後で作る。場面はユーザーと対話しながら1つずつ書く。数字はPoCの実行による([エビデンス](evidence/story-01-salary-year/README.md))。各場面のもとになった気づきは、場面の最後に挙げる([`story-01-findings.md`](story-01-findings.md))。名前は後で変えるかもしれない。
+**ステータス:** 最初の下書きが完成、場面1〜7(2026-12-19)。一般の読者に向けて書く(ストーリーの形(c))。論文向けの要約は[`story-01-paper-summary.md`](story-01-paper-summary.md)。場面はユーザーと対話しながら1つずつ書く。数字はPoCの実行による([エビデンス](evidence/story-01-salary-year/README.md))。各場面のもとになった気づきは、場面の最後に挙げる([`story-01-findings.md`](story-01-findings.md))。名前は後で変えるかもしれない。
 
 ## 登場人物
 

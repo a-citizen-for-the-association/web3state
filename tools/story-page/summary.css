@@ -1,0 +1,37 @@
+/* Paper summary: numbered sections like a paper, a strip of key figures above the results table, and the three kinds of challenge as a coloured column set. Builds on page.css tokens. */
+:root {
+  --premise: var(--accent);
+  --design: var(--good);
+  --risk: var(--challenge);
+}
+
+.summary .sec { padding-top: 36px; margin-top: 12px; border-top: 1px solid var(--rule); scroll-margin-top: 16px; }
+.summary .sec:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+.summary h2 { display: flex; align-items: baseline; gap: 14px; font-family: var(--display); font-weight: 600; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem); line-height: 1.4; margin: 0 0 16px; text-wrap: balance; }
+.sec-no { flex: none; font-family: var(--mono); font-size: 0.7em; font-weight: 500; color: var(--accent); }
+.summary h3 { font-size: 14px; margin: 0 0 6px; }
+.summary ul, .summary ol { padding-left: 1.3em; margin: 0 0 1.2em; }
+.summary li { margin-bottom: 0.55em; }
+.summary li > ul { margin: 0.4em 0 0; }
+.summary .sec-4 ol > li::marker { font-family: var(--mono); color: var(--accent); }
+.summary .sec-4 ol > li { padding-left: 4px; margin-bottom: 0.9em; }
+
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 4px 0 22px; }
+.fig { min-width: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px 12px; display: grid; gap: 4px; align-content: start; }
+.fig p { margin: 0 !important; }
+.fig-v { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 1.25rem; font-weight: 500; color: var(--fg); line-height: 1.3; }
+.fig-l { font-size: 13px; line-height: 1.5; color: var(--fg); }
+.fig-n { font-size: 12px; line-height: 1.5; color: var(--muted); }
+
+.kinds { display: grid; gap: 14px; margin-top: 8px; }
+.kind { min-width: 0; border: 1px solid var(--rule); border-left: 4px solid var(--kind-c); border-radius: 10px; padding: 16px 18px 4px; background: var(--surface); }
+.kind h3 { display: flex; align-items: center; gap: 10px; color: var(--kind-c); font-size: 14px; letter-spacing: 0.03em; }
+.kind-no { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--kind-c); font-family: var(--mono); font-size: 12px; }
+.kind-note { font-size: 13px; color: var(--muted); margin: 0 0 10px !important; }
+.kind ul { font-size: 14.5px; line-height: 1.75; }
+.kind-premise { --kind-c: var(--premise); }
+.kind-design { --kind-c: var(--design); background: var(--good-soft); }
+.kind-risk { --kind-c: var(--risk); background: var(--challenge-soft); }
+.today-tag { display: inline-block; margin-right: 4px; padding: 0 7px; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.03em; color: var(--today); background: var(--today-soft); font-style: normal; line-height: 1.7; }
+
+.summary .sec-map .table-wrap td:first-child { white-space: nowrap; }

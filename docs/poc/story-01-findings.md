@@ -219,6 +219,7 @@ Step 2 (shopping) will run this as a PoC: an item-recording checkout contract, a
 - Chain fee levels on low-cost chains, for the chain finally chosen.
 - For 0.14: the Bank of Japan's current-account balances and excess reserves, its share of government bonds, and banknotes in circulation; retail deposit rates during the 2016–2024 negative policy rate; central bank studies of deposit outflow to a CBDC and its effect on lending (BIS, ECB, Bank of England); small firms' dependence on bank loans and the floating-rate share of housing loans; the legal categories of fund-transfer businesses and prepaid payment instruments.
 - For the narrative (scene 3): the 2007 pension-record problem (about 50 million unmatched records).
+- For the paper summary: the speed of the 2023 Silicon Valley Bank run; remedies for bank-transfer fraud in Japan (the 2007 victim-relief act, 振り込め詐欺救済法, freezing recipient accounts).
 
 ## 1. How the year ran
 
@@ -545,6 +546,7 @@ P50. [考察] **購買データがスーパーの独占でなくなり、メー�
 - 最終的に選ぶチェーンの手数料の水準。
 - 0.14のために: 日本銀行の当座預金残高と超過準備、国債の保有割合、銀行券の発行残高。2016〜2024年のマイナスの政策金利の間の、個人の預金金利。CBDCへの預金流出と、その貸出への影響についての中央銀行の研究(BIS、ECB、イングランド銀行)。中小企業の銀行借入への依存と、住宅ローンの変動金利の割合。資金移動業と前払式支払手段の法的な区分。
 - 物語(場面3)のために: 2007年の年金記録の問題(約5,000万件の持ち主の分からない記録)。
+- 論文向けの要約のために: 2023年のシリコンバレー銀行の取り付けの速さ。日本の振込詐欺への救済(2007年の振り込め詐欺救済法による、振込先の口座の凍結)。
 
 ## 1. 1年の流れ
 
