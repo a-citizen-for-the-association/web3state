@@ -1,0 +1,42 @@
+[
+  {
+    "from": "0x14dc79964da2c08b23698b3d3cc7ca32193d9955",
+    "signatureValid": true,
+    "invited": true,
+    "monthsWithKogane": 12,
+    "koganeItems": 100,
+    "koganeSpend": 27680,
+    "rating": 4,
+    "comment": "Good balance of yuzu and soy. A little too sour for hot-pot use; I would buy it if the label shows where the yuzu is grown, as you do for the miso."
+  },
+  {
+    "from": "0x23618e81e3f5cdf7f54c3d65f7fbc0abf5b21e8f",
+    "signatureValid": true,
+    "invited": true,
+    "monthsWithKogane": 12,
+    "koganeItems": 26,
+    "koganeSpend": 8398,
+    "rating": 5,
+    "comment": "Excellent. Please also make a smaller bottle; we are two at home."
+  },
+  {
+    "from": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720",
+    "signatureValid": true,
+    "invited": true,
+    "monthsWithKogane": 11,
+    "koganeItems": 23,
+    "koganeSpend": 7304,
+    "rating": 3,
+    "comment": "Too sour for me. Less vinegar, please."
+  },
+  {
+    "from": "0x09db0a93b389bef724429898f539aeb7ac2dd55f",
+    "signatureValid": true,
+    "invited": false,
+    "monthsWithKogane": 0,
+    "koganeItems": 0,
+    "koganeSpend": 0,
+    "rating": 1,
+    "comment": "Not interested in ponzu. Make it cheaper."
+  }
+]

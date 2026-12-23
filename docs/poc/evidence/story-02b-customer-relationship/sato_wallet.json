@@ -1,0 +1,20 @@
+{
+  "wallet": {
+    "noticesShown": [
+      {
+        "from": "0x976ea74026e726554db657fa54763abd0c3a0aa9",
+        "contentHash": "0x686389a812d89d75ad1bb86e66220ecbfef903bc1b9403d64d30c6492112859e",
+        "uri": "request.json",
+        "tx": "0x78ebcf07b318c6830762e26006ec043df7e2df2442f2cd11fde86e1b1e0bfd9e",
+        "senderIsRegisteredCorporation": true,
+        "contentMatchesHash": true
+      }
+    ],
+    "invited": true
+  },
+  "claim": {
+    "address": "0x14dc79964da2c08b23698b3d3cc7ca32193d9955",
+    "message": "web3state long-time user claim: 0x14dc79964da2c08b23698b3d3cc7ca32193d9955 bought products of maker prefix 2012345 (Kogane Foods) in 2027",
+    "signature": "0x67ea91240a767fcf6dd420d8013b35b01cabed5231c15a6e10ca4539a804bc381a00cc0943c79b90c3402a1f786a177b19fdec471e3682ed731d033ac30490c51c"
+  }
+}

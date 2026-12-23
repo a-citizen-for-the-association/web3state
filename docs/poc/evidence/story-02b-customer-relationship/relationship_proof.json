@@ -1,0 +1,11 @@
+{
+  "address": "0x14dc79964da2c08b23698b3d3cc7ca32193d9955",
+  "claimSignatureValid": true,
+  "alteredClaimAccepted": false,
+  "fromChain": {
+    "monthsWithKogane": 12,
+    "koganeItems": 100,
+    "koganeSpend": 27680
+  },
+  "answerFromRegisteredCorporationAndMatchesHash": true
+}

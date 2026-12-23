@@ -1,0 +1,18 @@
+[
+  {
+    "message": "{\"type\":\"web3state product feedback\",\"request\":\"0x686389a812d89d75ad1bb86e66220ecbfef903bc1b9403d64d30c6492112859e\",\"from\":\"0x14dc79964da2c08b23698b3d3cc7ca32193d9955\",\"rating\":4,\"comment\":\"Good balance of yuzu and soy. A little too sour for hot-pot use; I would buy it if the label shows where the yuzu is grown, as you do for the miso.\"}",
+    "signature": "0x81deba3f82573cd2bf73def9fb46d8e7e6645640f9dd2b5b4cab4e6b3bf8b1125cdfe88a873dd1c356d432d4bdfdcd2cd874f502f4c842c14fe57365e105bd041b"
+  },
+  {
+    "message": "{\"type\":\"web3state product feedback\",\"request\":\"0x686389a812d89d75ad1bb86e66220ecbfef903bc1b9403d64d30c6492112859e\",\"from\":\"0x23618e81e3f5cdf7f54c3d65f7fbc0abf5b21e8f\",\"rating\":5,\"comment\":\"Excellent. Please also make a smaller bottle; we are two at home.\"}",
+    "signature": "0xc0d0aa2ecb85ecba191c9727c8070f86b6db5f7e6064453b956f753e6be8373a5226ece5f9f4eac61834874b688f6bac0f206f27ce29fa9ff3249cbe5902d4871c"
+  },
+  {
+    "message": "{\"type\":\"web3state product feedback\",\"request\":\"0x686389a812d89d75ad1bb86e66220ecbfef903bc1b9403d64d30c6492112859e\",\"from\":\"0xa0ee7a142d267c1f36714e4a8f75612f20a79720\",\"rating\":3,\"comment\":\"Too sour for me. Less vinegar, please.\"}",
+    "signature": "0x626453947ecb098216aa7be33c0f59ff7c1cae78a9b5b3d99e08ccea4f6222d9549d539d9982aeeffea77ec0af7e773a99d12c6c3011dece89e8624c4bae5aa81c"
+  },
+  {
+    "message": "{\"type\":\"web3state product feedback\",\"request\":\"0x686389a812d89d75ad1bb86e66220ecbfef903bc1b9403d64d30c6492112859e\",\"from\":\"0x09db0a93b389bef724429898f539aeb7ac2dd55f\",\"rating\":1,\"comment\":\"Not interested in ponzu. Make it cheaper.\"}",
+    "signature": "0xe80109d9973479a89e46be4bcdecba643d5672afc7950e6f265f319a371d7e734c0ef042ec188d8d80cba6f5496ff2f4c10abbf8cbf0ccb752aa215ef62f472d1c"
+  }
+]
