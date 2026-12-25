@@ -55,14 +55,15 @@ Every political organization (party, political fund-raising body, legislator's f
 ### `PoliticalFund` (one per organization, deployed from `PoliticalFundFactory`)
 
 - **Controller:** the organization's multisig (the same approach as corporate addresses; which audited multisig standard to use is already in the backlog).
-- **`contribute(amount, category, identityContract)`** is the only accounted way in:
+- **`contribute(amount, category, identityContract)`** is the accounted way in for people, corporations and treasuries (another political organization uses `receiveFromFund`, below):
   1. `registry.kindOf(identityContract)` must not be `None`.
   2. `identityContract.balanceOf(msg.sender) > 0`. For `ResidentLink` the donor is a resident; for `CorporateRegistration` the donor is the corporation's own address, which holds its registration NFT.
   3. If the donor is a corporation, this organization's type must be `Party`.
   4. The donor's running total to **this** organization, for this year and category, plus `amount`, must not exceed the cap.
   5. `transferFrom` the digital yen, increase `accountedBalance`, and emit `Contribution(donor, identityContract, category, amount, year)`.
   - **`PublicGrant`** (e.g. party grants): callable only when `registry.kindOf(msg.sender) == PublicTreasury` (via `PublicTreasury.grant()`), in place of steps 1–4; no cap applies (consistency review R2.1, ([ADR 0032](../../decisions/0032-consistency-review-decisions.md))).
-- **Categories:** `Donation`, `PartyTicket`, `MembershipFee`, `Other`, `PublicGrant`. Every inflow uses the same entry point whatever it is called (Issue 5). Caps are set per category, except `PublicGrant`.
+- **`transferToFund(to, amount, purpose)` → `receiveFromFund(amount)`** ([ADR 0040](../../decisions/0040-political-organizations-as-legal-persons.md)): money between political organizations, which are legal persons by notification. The sender's controller calls it; it is spending here (`Spent`) and `FromPoliticalOrg` income there (`Contribution` with the sending fund as donor), under a per-year cap per receiving organization type. Provisionally both funds must come from the same factory.
+- **Categories:** `Donation`, `PartyTicket`, `MembershipFee`, `Other`, `PublicGrant`, `FromPoliticalOrg`. Every inflow uses the same entry point whatever it is called (Issue 5). Caps are set per category, except `PublicGrant`.
 - **Year:** the Japanese calendar year derived from `block.timestamp` (UTC+9). This is the second justified on-chain date exception after the voting period.
 - **`spend(to, amount, purpose)`:** controller only, `amount ≤ accountedBalance`, and an event is emitted.
 - **Unaccounted funds** (the token balance above `accountedBalance`, which arrives through direct transfers that bypass `contribute`) cannot be spent. `forfeitUnaccounted()` sends them to the treasury only. A genuine mistaken sender claims a refund from the treasury off-chain. A "refund to anyone" path is deliberately absent, because it would launder untraceable money through the fund (Round 5).
@@ -149,14 +150,15 @@ Every donor address is either a `ResidentLink` holder, verified in person by a m
 ### `PoliticalFund`(団体ごとに1つ、`PoliticalFundFactory`からデプロイ)
 
 - **管理者:** 団体のマルチシグ(法人アドレスと同じ考え方。どの監査済みマルチシグ規格を使うかはすでにBACKLOGにある)。
-- **`contribute(amount, category, identityContract)`** が記録される唯一の入口である:
+- **`contribute(amount, category, identityContract)`** は、個人、法人、国庫のための記録される入口である(ほかの政治団体は下の`receiveFromFund`を使う):
   1. `registry.kindOf(identityContract)`が`None`でないこと。
   2. `identityContract.balanceOf(msg.sender) > 0`であること。`ResidentLink`なら献金者は住民であり、`CorporateRegistration`なら献金者は登記NFTを保有する法人自身のアドレスである。
   3. 献金者が法人なら、この団体の種別が`Party`であること。
   4. **この**団体への、その年・その区分の献金者の累計に`amount`を足しても上限を超えないこと。
   5. 受け入れ対象のデジタル円を`transferFrom`し、`accountedBalance`を増やし、`Contribution(donor, identityContract, category, amount, year)`を発行する。
   - **`PublicGrant`**(例: 政党交付金): `registry.kindOf(msg.sender) == PublicTreasury`の場合だけ(`PublicTreasury.grant()`経由で)呼べ、1〜4の代わりとなる。上限はかからない(整合性レビューR2.1、([ADR 0032](../../decisions/0032-consistency-review-decisions.md)))。
-- **区分:** `Donation`、`PartyTicket`、`MembershipFee`、`Other`、`PublicGrant`。名目を問わず、すべての収入が同じ入口を通る(論点5)。上限は`PublicGrant`を除き区分ごとに設定する。
+- **`transferToFund(to, amount, purpose)` → `receiveFromFund(amount)`**([ADR 0040](../../decisions/0040-political-organizations-as-legal-persons.md)): 届け出で法人になる政治団体の間のお金。送る側の管理者が呼ぶ。こちらでは支出(`Spent`)、向こうでは`FromPoliticalOrg`の収入(送り元の資金コントラクトを献金者とする`Contribution`)になり、受け取る団体の種別ごとの年間上限がかかる。当面、2つの資金コントラクトは同じファクトリーから作られていなければならない。
+- **区分:** `Donation`、`PartyTicket`、`MembershipFee`、`Other`、`PublicGrant`、`FromPoliticalOrg`。名目を問わず、すべての収入が同じ入口を通る(論点5)。上限は`PublicGrant`を除き区分ごとに設定する。
 - **年:** `block.timestamp`から求めた日本の暦年(UTC+9)。投票期間に続く、2つ目の正当化されたオンチェーン日付の例外である。
 - **`spend(to, amount, purpose)`:** 管理者のみが呼べ、`amount ≤ accountedBalance`であること。イベントを発行する。
 - **出所不明の資金**(`accountedBalance`を超えるトークン残高。`contribute`を迂回した直接送金で入ってくる)は使えない。`forfeitUnaccounted()`で国庫に送ることしかできない。誤って送金した本来の送金者は、オフチェーンで国庫に返金を請求する。「誰にでも返金できる」経路は意図的に設けない。追跡できない資金をコントラクト経由で洗浄する手段になるためである(Round 5)。

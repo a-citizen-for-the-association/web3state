@@ -1,0 +1,10 @@
+{"date": "2027-02-10 09:00 JST", "address": "0x14dc79964da2c08b23698b3d3cc7ca32193d9955", "incomeLastMonth": 80000, "action": "notify", "reason": "income 80,000 below the minimum cost of living 130,000"}
+{"date": "2027-05-10 09:00 JST", "address": "0x976ea74026e726554db657fa54763abd0c3a0aa9", "incomeLastMonth": 0, "action": "notify", "reason": "income 0 below the minimum cost of living 130,000"}
+{"date": "2027-05-15 10:00 JST", "address": "0x976ea74026e726554db657fa54763abd0c3a0aa9", "action": "consent checked", "result": {"signatureValid": true, "householdSize": 1, "outflowsToUnregisteredAddresses": {"0xa0ee7a142d267c1f36714e4a8f75612f20a79720": 60000}, "allOutflowsDeclared": true, "declaredSavings": 60000, "savingsWithinAllowance": true}}
+{"date": "2027-05-15 10:00 JST", "address": "0x976ea74026e726554db657fa54763abd0c3a0aa9", "incomeLastMonth": 0, "action": "pay", "amount": 130000}
+{"date": "2027-06-15 10:00 JST", "address": "0x976ea74026e726554db657fa54763abd0c3a0aa9", "incomeLastMonth": 0, "action": "pay", "amount": 130000}
+{"date": "2027-07-15 10:00 JST", "address": "0x976ea74026e726554db657fa54763abd0c3a0aa9", "incomeLastMonth": 0, "action": "pay", "amount": 130000}
+{"date": "2027-08-15 10:00 JST", "address": "0x976ea74026e726554db657fa54763abd0c3a0aa9", "incomeLastMonth": 60000, "action": "pay", "amount": 70000}
+{"date": "2027-09-15 10:00 JST", "address": "0x976ea74026e726554db657fa54763abd0c3a0aa9", "incomeLastMonth": 90000, "action": "pay", "amount": 40000}
+{"date": "2027-10-15 10:00 JST", "address": "0x976ea74026e726554db657fa54763abd0c3a0aa9", "incomeLastMonth": 120000, "action": "pay", "amount": 10000}
+{"date": "2027-11-15 10:00 JST", "address": "0x976ea74026e726554db657fa54763abd0c3a0aa9", "incomeLastMonth": 200000, "action": "end", "reason": "income reached the minimum cost of living"}

@@ -1,0 +1,110 @@
+{
+  "betweenOrganizations": [
+    {
+      "date": "2027-04-25 10:00 JST",
+      "from": "Sample Party",
+      "to": "Aokawa Jun Support Association (fund management body)",
+      "purpose": "branch-grant",
+      "amount": 1000000,
+      "tx": "0x6d1abd33d455e52a6f574f83624246ee7f88b8d1411868cab00dbe028498be04"
+    },
+    {
+      "date": "2027-07-25 10:00 JST",
+      "from": "Sample Party",
+      "to": "Aokawa Jun Support Association (fund management body)",
+      "purpose": "branch-grant",
+      "amount": 1000000,
+      "tx": "0xa6ca40e63624278ad4a1a7564a7a7b421c6f050b9dd9e20222decae18800a899"
+    },
+    {
+      "date": "2027-10-25 10:00 JST",
+      "from": "Sample Party",
+      "to": "Aokawa Jun Support Association (fund management body)",
+      "purpose": "branch-grant",
+      "amount": 1000000,
+      "tx": "0xf9a0f7ee279eb9a207e8e85b761e926e9e469fcb6090d53e2e4a7108f82b8117"
+    },
+    {
+      "date": "2027-12-22 10:00 JST",
+      "from": "Sample Party",
+      "to": "Aokawa Jun Support Association (fund management body)",
+      "purpose": "branch-grant",
+      "amount": 1000000,
+      "tx": "0x4ec508b687f20391d61a270d62ab88c1e6915c2610239decb8a49c81ff81ec03"
+    },
+    {
+      "date": "2027-12-05 15:00 JST",
+      "from": "Sample Policy Study Group (a faction)",
+      "to": "Aokawa Jun Support Association (fund management body)",
+      "purpose": "ticket-quota-excess",
+      "amount": 300000,
+      "tx": "0x01b7ad4519be4e5f024aa7ab33f841989940b3220ee07182a139b7330c1e3aa3"
+    }
+  ],
+  "paidToDietMembers": [
+    {
+      "date": "2027-12-06 15:00 JST",
+      "from": "Sample Policy Study Group (a faction)",
+      "to": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720",
+      "purpose": "activity-expenses",
+      "amount": 200000,
+      "tx": "0xcff8a16490e7508e00994c55ec38cf330adcc97f053577896c6492f561eeef02"
+    }
+  ],
+  "passedOnToDietMembers": [
+    {
+      "paid": "2027-12-07 15:00 JST",
+      "from": "Sample Policy Study Group (a faction)",
+      "via": "0x71be63f3384f5fb98995898a86b02fb2426c5788",
+      "purpose": "staff-fee",
+      "amount": 150000,
+      "forwarded": "2027-12-08 15:00 JST",
+      "to": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720",
+      "forwardedAmount": 150000,
+      "txs": [
+        "0xc5f406fdf250714c0e53b922763e79508ede68c4b69b0d50b06146283493e891",
+        "0x4e1a1fdc0958217f81f2f25ca79756099c23072595849f82a5207bc9223a2f16"
+      ]
+    }
+  ],
+  "inflowsToDietMembers": [
+    {
+      "date": "2027-05-15 20:00 JST",
+      "from": "0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199",
+      "who": "resident",
+      "alsoGaveTo": [
+        "Aokawa Jun Support Association (fund management body)",
+        "Sample Policy Study Group (a faction)"
+      ],
+      "amount": 100000,
+      "tx": "0xc38e3a574898b79d1fd283fa9c158e5eb5f04ecf192ed52a488109cba71b074c"
+    },
+    {
+      "date": "2027-05-16 20:00 JST",
+      "from": "0x09db0a93b389bef724429898f539aeb7ac2dd55f",
+      "who": "resident",
+      "alsoGaveTo": [
+        "Aokawa Jun Support Association (fund management body)",
+        "Sample Policy Study Group (a faction)"
+      ],
+      "amount": 100000,
+      "tx": "0x5318a293151b89b8b841aa368cc3452fea3c789431b731081903e0a733aeb91f"
+    },
+    {
+      "date": "2027-12-08 15:00 JST",
+      "from": "0x71be63f3384f5fb98995898a86b02fb2426c5788",
+      "who": "resident",
+      "alsoGaveTo": [],
+      "amount": 150000,
+      "tx": "0x4e1a1fdc0958217f81f2f25ca79756099c23072595849f82a5207bc9223a2f16"
+    }
+  ],
+  "unaccounted": [
+    {
+      "date": "2027-12-10 09:00 JST",
+      "fund": "Aokawa Jun Support Association (fund management body)",
+      "amount": 100000,
+      "tx": "0xd856d403464c3d5a63e52224c91bebc58d88d1fa88e1522ba7ed869aea7c483e"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "signatureValid": true,
+  "householdSize": 1,
+  "outflowsToUnregisteredAddresses": {
+    "0xa0ee7a142d267c1f36714e4a8f75612f20a79720": 60000
+  },
+  "allOutflowsDeclared": true,
+  "declaredSavings": 60000,
+  "savingsWithinAllowance": true
+}

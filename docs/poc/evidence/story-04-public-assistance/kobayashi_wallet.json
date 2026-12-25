@@ -1,0 +1,20 @@
+[
+  {
+    "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+    "contentHash": "0x5db72f6e6940df15d9f93e4954faf5f12c953763d3d2e9d0e6aafbb0b86df788",
+    "uri": "notices/offer-kobayashi-5.json",
+    "tx": "0x59341708272b4c6e6288bc6fe13f365fc7531406cdd51585f623064e794acc4d",
+    "subject": "You may be eligible for public assistance",
+    "senderIsTheMunicipality": true,
+    "contentMatchesHash": true
+  },
+  {
+    "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+    "contentHash": "0x01f7f9e0b8a785b4250cfa15335a7008940e0525d52102620eb706d106ec01de",
+    "uri": "notices/end-kobayashi-11.json",
+    "tx": "0xc7b83677b890e6eeb982d8af4bded3469cd3a33660997d09c655c452cd6a7efc",
+    "subject": "Your public assistance has ended",
+    "senderIsTheMunicipality": true,
+    "contentMatchesHash": true
+  }
+]

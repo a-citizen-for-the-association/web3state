@@ -1,0 +1,10 @@
+{
+  "exchanger": "Sample Exchange Co., Ltd.",
+  "customer": "0xbcd4042de499d14e55001ccbb24a551f3b954096",
+  "identified": true,
+  "yen": 30000000,
+  "purpose": "Purchase of a residence abroad",
+  "source": "Proceeds of a land sale on 2027-03-10",
+  "reportedToAuthorities": true,
+  "date": "2027-08-06"
+}

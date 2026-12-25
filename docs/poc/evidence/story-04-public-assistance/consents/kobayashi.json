@@ -1,0 +1,4 @@
+{
+  "message": "{\"type\":\"web3state public-assistance consent\",\"from\":\"0x976ea74026e726554db657fa54763abd0c3a0aa9\",\"householdSize\":1,\"savingsAddresses\":[\"0xa0ee7a142d267c1f36714e4a8f75612f20a79720\"],\"date\":\"2027-05-12 20:00 JST\"}",
+  "signature": "0x0b5c6083fa7ea8ea715fa7ac9cf5112d2451c05481799f5072dc6bf550fee95d5bbc3174b6387e99de51272cc66c844812024b1236810e4ca4cc719ba2b8a1581c"
+}

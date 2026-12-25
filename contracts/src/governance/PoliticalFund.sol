@@ -15,18 +15,26 @@ interface IPoliticalFundFactory {
 
 /// @title PoliticalFund
 /// @notice One per political organization, deployed by `PoliticalFundFactory` (provisional
-///         implementation). `contribute` is the only accounted way in; unaccounted transfers
+///         implementation). `contribute` (people, corporations, treasuries) and `receiveFromFund`
+///         (another political organization) are the only accounted ways in; unaccounted transfers
 ///         cannot be spent and can only be forfeited to the treasury.
 /// @dev Spec: docs/state-design/political-donations/README.md; ADRs 0015, 0032 (R2.1).
 ///      Donor identity: the identity contract must be an official ResidentLink or
 ///      CorporateRegistration contract, and the donor must hold its token. Corporations may give
 ///      only to parties. Caps per donor kind × organization type × category and calendar year
 ///      (JST). `PublicGrant` comes only from a PublicTreasury contract, without a cap.
+///      ADR 0040: political organizations are legal persons by notification, and money may move
+///      between them only as recorded spending of one and recorded income of the other
+///      (`transferToFund` → `receiveFromFund`, category `FromPoliticalOrg`, capped per year).
+///      Provisional: both funds must come from the same factory (one election board).
 contract PoliticalFund is IPoliticalFund {
     using SafeERC20 for IERC20;
 
     uint8 public constant DONATION = 0;
     uint8 public constant PUBLIC_GRANT = 4;
+    uint8 public constant FROM_POLITICAL_ORG = 5;
+    /// @dev Cap key for money from another political organization (not a registry kind).
+    bytes32 public constant POLITICAL_FUND_DONOR = keccak256("PoliticalFund");
     uint8 public constant ORG_PARTY = 0;
 
     IOfficialContractRegistry public immutable registry;
@@ -51,6 +59,7 @@ contract PoliticalFund is IPoliticalFund {
     error NotTreasury();
     error NotController();
     error ExceedsAccounted();
+    error NotPoliticalFund();
 
     constructor(
         IOfficialContractRegistry registry_,
@@ -96,6 +105,31 @@ contract PoliticalFund is IPoliticalFund {
         accountedBalance -= amount;
         jpy.safeTransfer(to, amount);
         emit Spent(to, amount, purpose);
+    }
+
+    /// @notice Recorded transfer to another political organization of the same factory: spending
+    ///         here, `FromPoliticalOrg` income there.
+    function transferToFund(PoliticalFund to, uint256 amount, bytes32 purpose) external {
+        if (msg.sender != controller) revert NotController();
+        if (amount > accountedBalance) revert ExceedsAccounted();
+        if (!factory.isActive(address(to))) revert NotPoliticalFund();
+        accountedBalance -= amount;
+        jpy.forceApprove(address(to), amount);
+        to.receiveFromFund(amount);
+        emit Spent(address(to), amount, purpose);
+    }
+
+    /// @notice Accounted income from another active political organization of the same factory.
+    function receiveFromFund(uint256 amount) external {
+        if (!factory.isActive(address(this))) revert Inactive();
+        if (!factory.isActive(msg.sender)) revert NotPoliticalFund();
+        uint256 year = jstYear(block.timestamp);
+        uint256 total = given[msg.sender][year][FROM_POLITICAL_ORG] + amount;
+        if (total > factory.cap(POLITICAL_FUND_DONOR, orgType, FROM_POLITICAL_ORG)) revert CapExceeded();
+        given[msg.sender][year][FROM_POLITICAL_ORG] = total;
+        jpy.safeTransferFrom(msg.sender, address(this), amount);
+        accountedBalance += amount;
+        emit Contribution(msg.sender, address(0), FROM_POLITICAL_ORG, amount, year);
     }
 
     function forfeitUnaccounted() external {

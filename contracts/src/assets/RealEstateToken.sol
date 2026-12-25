@@ -306,9 +306,16 @@ contract RealEstateToken is ERC721Enumerable, AccessControl, IMigratableAsset {
         for (uint256 i; i < successors.length; ++i) {
             _requireEligible(successors[i]);
             uint256 newId = _nextId++;
-            Parcel memory q = p;
-            q.shareNumerator = uint32(uint256(p.shareNumerator) * sharesBps[i]);
-            q.shareDenominator = uint32(uint256(p.shareDenominator) * 10_000);
+            // A fresh struct: `Parcel memory q = p` would alias p, and each heir's share would
+            // compound the previous one (found by the story-05 PoC, 2026-12-26).
+            Parcel memory q = Parcel({
+                parcelHash: p.parcelHash,
+                shareNumerator: uint32(uint256(p.shareNumerator) * sharesBps[i]),
+                shareDenominator: uint32(uint256(p.shareDenominator) * 10_000),
+                needsApproval: p.needsApproval,
+                lender: p.lender,
+                lienContractHash: p.lienContractHash
+            });
             parcels[newId] = q;
             _mint(successors[i], newId);
             _setAgents(newId, successors[i], agentsPer[i]);

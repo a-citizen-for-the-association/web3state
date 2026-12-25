@@ -222,6 +222,8 @@ contract AssetsTest is Institutions {
         assertEq(land.balanceOf(heir2), 1);
         (, uint32 num, uint32 den,,,) = land.parcels(land.tokenOfOwnerByIndex(heir1, 0));
         assertEq(uint256(num) * 2, den); // a one-half share
+        (, uint32 num2, uint32 den2,,,) = land.parcels(land.tokenOfOwnerByIndex(heir2, 0));
+        assertEq(uint256(num2) * 2, den2); // the second heir's half does not compound the first
     }
 
     // ---------------- ShareToken ----------------

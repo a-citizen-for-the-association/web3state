@@ -1,0 +1,47 @@
+{
+  "died": "2027-10-01 09:00 JST",
+  "block": 48,
+  "estate": [
+    {
+      "asset": "digital yen at his address",
+      "source": "chain, block of death",
+      "value": 355900000
+    },
+    {
+      "asset": "land, token 1 (1/1)",
+      "source": "chain (token) + tax office valuation (road price)",
+      "value": 60000000
+    },
+    {
+      "asset": "600 shares of Fujiwara Shoji Co., Ltd.",
+      "source": "chain (shares) + tax office valuation",
+      "value": 120000000
+    },
+    {
+      "asset": "sent to unregistered address",
+      "source": "chain outflow 2027-08-05 11:00 JST; heirs asked to confirm it is his",
+      "value": 100000
+    },
+    {
+      "asset": "sent to licensed exchanger (foreign currency abroad)",
+      "source": "chain outflow 2027-08-06 10:00 JST; exchanger's report: Purchase of a residence abroad",
+      "value": 30000000
+    }
+  ],
+  "total": 566000000,
+  "basicDeduction": 42000000,
+  "taxable": 524000000,
+  "totalTax": 181800000,
+  "heirs": [
+    {
+      "address": "0x71bE63f3384f5fb98995898A86B02Fb2426c5788",
+      "share": "1/2",
+      "tax": 90900000
+    },
+    {
+      "address": "0xFABB0ac9d68B0B445fB7357272Ff202C5651694a",
+      "share": "1/2",
+      "tax": 90900000
+    }
+  ]
+}

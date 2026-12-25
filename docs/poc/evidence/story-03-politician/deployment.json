@@ -1,0 +1,42 @@
+{
+  "contracts": {
+    "registry": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "residentLink": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+    "corporateRegistration": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+    "jpy": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+    "treasury": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
+    "diet": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+    "fundFactory": "0x0165878A594ca255338adfa4d48449f69242Eb8F",
+    "party": "0x3b02ff1e626ed7a8fd6ec5299e2c54e1421b626b",
+    "faction": "0xba12646cc07adbe43f8bd25d83fb628d29c8a762",
+    "aokawaBody": "0x7ab4c4804197531f7ed6a6bc0f0781f706ff7953"
+  },
+  "actors": {
+    "soumusho": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+    "city": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+    "bureau": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+    "issuer": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+    "board": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+    "officer": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+    "partyHQ": "0x976ea74026e726554db657fa54763abd0c3a0aa9",
+    "factionTreasurer": "0x14dc79964da2c08b23698b3d3cc7ca32193d9955",
+    "aokawaOffice": "0x23618e81e3f5cdf7f54c3d65f7fbc0abf5b21e8f",
+    "aokawa": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720",
+    "otherMember": "0xbcd4042de499d14e55001ccbb24a551f3b954096",
+    "secretary": "0x71be63f3384f5fb98995898a86b02fb2426c5788",
+    "residentA": "0xfabb0ac9d68b0b445fb7357272ff202c5651694a",
+    "donor01": "0x1cbd3b2770909d4e10f157cabc84c7264073c9ec",
+    "donor02": "0xdf3e18d64bc6a983f673ab319ccae4f1a57c7097",
+    "donor03": "0xcd3b766ccdd6ae721141f452c550ca635964ce71",
+    "donor04": "0x2546bcd3c84621e976d8185a91a922ae77ecec30",
+    "donor05": "0xbda5747bfd65f08deb54cb465eb87d40e51b197e",
+    "donor06": "0xdd2fd4581271e230360230f9337d5c0430bf44c0",
+    "donor07": "0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199",
+    "donor08": "0x09db0a93b389bef724429898f539aeb7ac2dd55f",
+    "corpA": "0x02484cb50aac86eae85610d6f4bf026f30f6627d",
+    "corpB": "0x08135da0a343e492fa2d4282f2ae34c6c5cc1bbe",
+    "hotel": "0x5e661b79fe2d3f6ce70f5aac07d8cd9abb2743f1",
+    "landlordCorp": "0x61097ba76cd906d2ba4fd106e757f7eb455fc295",
+    "printShop": "0xdf37f81daad2b0327a0a50003740e1c935c70913"
+  }
+}

@@ -202,6 +202,70 @@ contract GovernanceTest is Test {
         fund.contribute(1, 0, address(link));
     }
 
+    // ---------------- Between political organizations (ADR 0040) ----------------
+
+    function _twoFunds() private returns (PoliticalFund party, PoliticalFund member) {
+        PoliticalFundFactory f;
+        (party, f) = _fund(0);
+        vm.startPrank(board);
+        f.setCap(party.POLITICAL_FUND_DONOR(), 2, 5, 50_000_000);
+        member = f.createFund(stranger, 2); // a member's fund management body
+        vm.stopPrank();
+        vm.prank(officer);
+        treasury.grant(party, 3_000_000, "party-grant");
+    }
+
+    function test_FundToFundTransferIsRecordedOnBothSides() public {
+        (PoliticalFund party, PoliticalFund member) = _twoFunds();
+        vm.expectEmit(address(member));
+        emit PoliticalFund.Contribution(address(party), address(0), 5, 1_000_000, 2026);
+        vm.expectEmit(address(party));
+        emit PoliticalFund.Spent(address(member), 1_000_000, "branch-grant");
+        vm.prank(partyController);
+        party.transferToFund(member, 1_000_000, "branch-grant");
+        assertEq(party.accountedBalance(), 2_000_000);
+        assertEq(member.accountedBalance(), 1_000_000);
+        assertEq(jpy.balanceOf(address(member)), 1_000_000);
+    }
+
+    function test_OnlyControllerTransfersToFund() public {
+        (PoliticalFund party, PoliticalFund member) = _twoFunds();
+        vm.prank(alice);
+        vm.expectRevert(PoliticalFund.NotController.selector);
+        party.transferToFund(member, 1, "x");
+    }
+
+    function test_ReceiveFromFundRejectsNonFund() public {
+        (, PoliticalFund member) = _twoFunds();
+        vm.startPrank(alice);
+        jpy.approve(address(member), 1);
+        vm.expectRevert(PoliticalFund.NotPoliticalFund.selector);
+        member.receiveFromFund(1);
+        vm.stopPrank();
+    }
+
+    function test_FundToFundCapEnforced() public {
+        (PoliticalFund party, PoliticalFund member) = _twoFunds();
+        vm.prank(officer);
+        treasury.grant(party, 5_000_000, "party-grant"); // the treasury holds 10,000,000 in setUp
+        PoliticalFundFactory f = PoliticalFundFactory(address(party.factory()));
+        bytes32 donor = party.POLITICAL_FUND_DONOR();
+        vm.prank(board);
+        f.setCap(donor, 2, 5, 4_000_000);
+        vm.startPrank(partyController);
+        party.transferToFund(member, 4_000_000, "a");
+        vm.expectRevert(PoliticalFund.CapExceeded.selector);
+        party.transferToFund(member, 1, "b");
+        vm.stopPrank();
+    }
+
+    function test_TransferToNonFundAddressReverts() public {
+        (PoliticalFund party,) = _twoFunds();
+        vm.prank(partyController);
+        vm.expectRevert(PoliticalFund.NotPoliticalFund.selector);
+        party.transferToFund(PoliticalFund(alice), 1, "x");
+    }
+
     // ---------------- Tender ----------------
 
     function test_TenderCommitRevealAwardAndForfeit() public {

@@ -38,7 +38,7 @@ Added 2026-12-05, after the step-1 findings missed the most important shift (ban
 - "Banks are not used" had been a premise of the design since the stablecoin decisions, so it read as background rather than as a difference from today.
 - The list was ordered by actor, not by impact, so even a structural item would have been buried.
 
-**Progress:** step 1 first run (2026-12-05) — [`story-01-findings.md`](story-01-findings.md). Step 2 first run (2026-12-20) — [`story-02-findings.md`](story-02-findings.md). Step 2b first run (2026-12-23) — [`story-02b-findings.md`](story-02b-findings.md).
+**Progress:** step 1 first run (2026-12-05) — [`story-01-findings.md`](story-01-findings.md). Step 2 first run (2026-12-20) — [`story-02-findings.md`](story-02-findings.md). Step 2b first run (2026-12-23) — [`story-02b-findings.md`](story-02b-findings.md). Step 3 (politicians) first run (2026-12-26) — [`story-03-findings.md`](story-03-findings.md). Step 3 (the poor) first run (2026-12-26) — [`story-04-findings.md`](story-04-findings.md). Step 3 (the wealthy) first run (2026-12-26) — [`story-05-findings.md`](story-05-findings.md).
 
 **Step 2 scope (agreed 2026-12-20):** Himawari pays through a checkout contract set to record item codes (one other shop's contract does not record them, for comparison); a fictional maker finds its loyal addresses from chain data off-chain; it sends them an offer of a new-product sample (the delivery address is exchanged off-chain); Sato proves by signature that their address is a loyal customer. Whether item codes are recorded is a setting of the contract. What a company gives its loyal customers is the company's own choice, not a state design question.
 
@@ -47,6 +47,14 @@ Added 2026-12-05, after the step-1 findings missed the most important shift (ban
 **Decided (2026-12-20): (b).** This runs as a separate step 2b after step 2, since it builds on finding loyal addresses. Candidate shape: count the overlap between a maker's shareholders (ShareToken, ADR 0030) and its customers on chain, and hold a poll open only to addresses with proven purchases. *Consumer co-ops are not a precedent (user, a co-op member):* members formally hold one vote each through representative meetings (総代会), but in practice a member finds no way to bring their voice into management or products. Formal ownership has not given customers a voice.
 
 **Step 2b storyline (set by the user, 2026-12-23; replaces the candidate shape above):** Sato shops at a supermarket and a convenience store, choosing products by their own standards (natural ingredients, a company that does not take too much profit, serious climate action) and so buying the same company's products every time. Today the company cannot notice such a person, and Sato cannot prove buying this way; web3state shows both are possible (premises: CBDC payment on a chain is normal, and applications pay with item codes recorded). When this is normal, companies can approach people with such buying behaviour (ask for advice, have new-product samples evaluated), and buyers can show they are long-time users: a relationship between companies and users that cannot exist today may emerge. The buyer's reason need not be visible; the buying is what is seen and proved. Shareholder overlap is left for later (BACKLOG).
+
+**Step 3 order (decided 2026-12-26):** politicians → the poor → the wealthy. Public servants are not a separate step: their pay works like step 1's salary with a public payer, and public money's flow is shown with the politicians' step (kept as a note). The wealthy stay in because they test the weak side of the paper's hypothesis (large values, real estate, inheritance) and pair with the poor.
+
+**Politicians (agreed 2026-12-26): option (B).** An ordinary year of a Diet member's political money, plus a re-enactment of the 2023–24 faction slush-fund scheme. On the way the user asked why political organizations are not legal persons; decided that in web3state they become legal persons by notification and that money between them moves only as recorded spending and income, with today's rules kept so that only the mechanism differs ([ADR 0040](../decisions/0040-political-organizations-as-legal-persons.md)).
+
+**The poor (agreed 2026-12-26): option (b).** Public assistance: the state notices from public pay data that a resident has fallen below the minimum cost of living, tells them, and pays on their signed consent (with household size and savings addresses); no application. Automatic payment without consent (a) was not chosen, so that the person decides and declares what the state cannot see.
+
+**The wealthy (agreed 2026-12-26): option (B).** A wealthy founder's year: a land sale (atomic settlement), money moved abroad (cap and licensed exchanger with declaration), death and inheritance by the heavy path, inheritance tax from public data, and what his address shows. It tests the weak side of the paper's hypothesis.
 
 ---
 
@@ -90,7 +98,7 @@ Added 2026-12-05, after the step-1 findings missed the most important shift (ban
 - 「銀行を使わない」はステーブルコインの決定以来の設計の前提だったので、今との違いではなく背景として読んでしまった。
 - 一覧を影響の大きさではなく登場人物の順に並べたので、構造的な項目があっても埋もれていた。
 
-**進捗:** 第1段階の1回目の実行(2026-12-05) — [`story-01-findings.md`](story-01-findings.md)。第2段階の1回目の実行(2026-12-20) — [`story-02-findings.md`](story-02-findings.md)。段階2bの1回目の実行(2026-12-23) — [`story-02b-findings.md`](story-02b-findings.md)。
+**進捗:** 第1段階の1回目の実行(2026-12-05) — [`story-01-findings.md`](story-01-findings.md)。第2段階の1回目の実行(2026-12-20) — [`story-02-findings.md`](story-02-findings.md)。段階2bの1回目の実行(2026-12-23) — [`story-02b-findings.md`](story-02b-findings.md)。第3段階(政治家)の1回目の実行(2026-12-26) — [`story-03-findings.md`](story-03-findings.md)。第3段階(貧困層)の1回目の実行(2026-12-26) — [`story-04-findings.md`](story-04-findings.md)。第3段階(富裕層)の1回目の実行(2026-12-26) — [`story-05-findings.md`](story-05-findings.md)。
 
 **第2段階の範囲(2026-12-20に合意):** ひまわりスーパーは、商品番号を記録する設定のレジのコントラクトで支払いを受ける(比べるため、もう1つの店のコントラクトは記録しない)。架空のメーカーが、チェーンのデータからロイヤルカスタマーのアドレスをチェーンの外で見つける。メーカーはそのアドレスに新商品のサンプルの案内を送る(送り先の住所はチェーンの外でやり取りする)。佐藤さんは、自分のアドレスがロイヤルカスタマーであることを署名で証明する。商品番号を記録するかどうかは、コントラクトの設定で決まる。ロイヤルカスタマーに何をするかは企業が考えることで、国の設計の問いではない。
 
@@ -99,3 +107,11 @@ Added 2026-12-05, after the step-1 findings missed the most important shift (ban
 **決定(2026-12-20): (b)。** ロイヤルカスタマーのアドレスを見つけることが前提になるので、第2段階の後に別の段階2bとして実行する。形の候補: メーカーの株主(ShareToken、ADR 0030)と顧客の重なりをチェーン上で数え、購入の実績を証明したアドレスだけが参加できる投票を開く。*生協は先例にならない(生協の利用者であるユーザーの指摘):* 組合員は形式上、総代会を通じて1人1票を持つが、実際には自分の声を運営や商品に反映させる方法が見つからない。形式上の所有は、顧客に声を与えていない。
 
 **段階2bの筋書き(ユーザーが決定、2026-12-23。上の形の候補に代わる):** 佐藤さんはスーパーとコンビニで買い物をする。自分の基準(天然素材、企業が利益を取りすぎていない、気候変動対策をきちんとやっている)で製品を選び、そのため毎回同じ企業の製品を買う。今は、企業はそのような人に気づけず、佐藤さんもそういう買い方をしていると証明できない。web3stateではどちらもできることを示す(前提: チェーン上のCBDCで払うのが当たり前で、品番を記録して払えるアプリケーションがある)。これが当たり前になれば、企業はそうした購買行動を持つ人にアプローチでき(意見を求める、新商品のサンプルを評価してもらう)、購買者も長く使っていることを示せる。今は存在し得ない企業とユーザーの関係が出現する可能性がある。購買者の理由が見える必要はない。見えて証明されるのは、買ってきたという事実である。株主との重なりは後に回す(BACKLOG)。
+
+**第3段階の順番(2026-12-26に決定):** 政治家 → 貧困層 → 富裕層。公務員は独立した段階にしない: 給与は払う側が公金になるだけで第1段階と同じ仕組みであり、公金の流れは政治家の段階で示す(備考として残す)。富裕層は、論文の仮説の弱い側(大きな金額、不動産、相続)を検証し、貧困層と対になるので扱う。
+
+**政治家(2026-12-26に合意): 案(B)。** 国会議員の政治資金のふつうの1年に、2023〜24年の派閥の裏金の手口の再現を加える。途中でユーザーが、なぜ政治団体は法人ではないのかを問うた。web3stateでは政治団体は届け出で法人になり、政治団体の間のお金は記録された支出と収入としてだけ動くと決めた。仕組みの違いだけを比べるため、ルールは今と同じにする([ADR 0040](../decisions/0040-political-organizations-as-legal-persons.md))。
+
+**貧困層(2026-12-26に合意): 案(b)。** 生活保護: 国が公開の給与のデータから、住民が最低生活費を下回ったことに気づき、本人に知らせ、本人の署名付きの同意(世帯の人数と貯金のアドレスを含む)で支給する。申請は要らない。同意なしの自動支給(a)は選ばなかった。本人が決め、国に見えないものを申告するためである。
+
+**富裕層(2026-12-26に合意): 案(B)。** 資産家の創業者の1年: 土地の売却(同時決済)、国外へのお金(上限と、申告付きの免許を受けた両替業者)、死亡と重い手続きによる相続、公開データからの相続税、そのアドレスが見せるもの。論文の仮説の弱い側を検証する。
