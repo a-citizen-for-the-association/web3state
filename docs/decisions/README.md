@@ -53,6 +53,8 @@ This directory records significant, hard-to-reverse decisions, in the order they
 | [0038](0038-court-and-diet-contracts.md) | Separation of powers on-chain: Court contract (panel of judges) and Diet contract (majority + timelock) replace grantable court roles and the administrator's parameter power | Accepted (provisional) |
 | [0039](0039-public-transactions-premise.md) | Addresses and transactions are public by premise; misuse of a known address-person link is punished by law | Accepted |
 | [0040](0040-political-organizations-as-legal-persons.md) | Political organizations are legal persons by notification; money between them moves only as recorded spending and income | Accepted |
+| [0041](0041-estate-division-by-asset.md) | The heavy path can divide an estate by asset | Accepted |
+| [0042](0042-standing-gifts-from-each-person.md) | Standing monthly gifts are sent from each person's own address | Accepted |
 
 ---
 

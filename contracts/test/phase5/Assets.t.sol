@@ -226,6 +226,70 @@ contract AssetsTest is Institutions {
         assertEq(uint256(num2) * 2, den2); // the second heir's half does not compound the first
     }
 
+    // ---------------- Division by asset (ADR 0041) ----------------
+
+    function _deceasedWithEstate() private returns (uint256 houseId, uint256 classId) {
+        houseId = _mintHouse();
+        vm.prank(bureau);
+        classId = shares.createClass(corp, false);
+        vm.prank(corp);
+        shares.issue(classId, seller, 1_000, keccak256("resolution"));
+        vm.prank(issuer);
+        jpy.mint(seller, 10_000_000);
+        vm.prank(city);
+        link.burn(seller); // death
+    }
+
+    function _two() private view returns (address[] memory heirs, address[][] memory agents) {
+        heirs = new address[](2);
+        heirs[0] = heir1;
+        heirs[1] = heir2;
+        agents = new address[][](2);
+        agents[0] = _one(agentB);
+        agents[1] = _one(agentS);
+    }
+
+    function test_DivisionByAssetGivesEachAssetToItsHeir() public {
+        (uint256 houseId, uint256 classId) = _deceasedWithEstate();
+        (address[] memory heirs, address[][] memory agents) = _two();
+        uint16[] memory jpyBps = new uint16[](2);
+        jpyBps[0] = 4_000;
+        jpyBps[1] = 6_000;
+        uint16[] memory assetBps = new uint16[](4); // [land: heir1, heir2, shares: heir1, heir2]
+        assetBps[0] = 10_000;
+        assetBps[3] = 10_000;
+        vm.prank(city);
+        uint256 pid = migration.proposeDivided(seller, heirs, jpyBps, assetBps, abi.encode(agents));
+        _judge(address(migration), abi.encodeCall(migration.approve, (pid)));
+        vm.warp(block.timestamp + 30 days);
+        migration.execute(pid);
+        assertEq(land.ownerOf(houseId), heir1); // the house moves whole, not split
+        assertEq(land.balanceOf(heir2), 0);
+        assertEq(shares.balanceOf(heir2, classId), 1_000);
+        assertEq(shares.balanceOf(heir1, classId), 0);
+        assertEq(jpy.balanceOf(heir1), 4_000_000);
+        assertEq(jpy.balanceOf(heir2), 6_000_000);
+    }
+
+    function test_DivisionByAssetRejectsBadShares() public {
+        _deceasedWithEstate();
+        (address[] memory heirs, address[][] memory agents) = _two();
+        uint16[] memory jpyBps = new uint16[](2);
+        jpyBps[0] = 5_000;
+        jpyBps[1] = 5_000;
+        uint16[] memory wrongLength = new uint16[](2);
+        wrongLength[0] = 10_000;
+        vm.startPrank(city);
+        vm.expectRevert(SuccessorMigration.BadShares.selector);
+        migration.proposeDivided(seller, heirs, jpyBps, wrongLength, abi.encode(agents));
+        uint16[] memory notWhole = new uint16[](4);
+        notWhole[0] = 5_000;
+        notWhole[2] = 10_000;
+        vm.expectRevert(SuccessorMigration.BadShares.selector);
+        migration.proposeDivided(seller, heirs, jpyBps, notWhole, abi.encode(agents));
+        vm.stopPrank();
+    }
+
     // ---------------- ShareToken ----------------
 
     function _class(bool restricted) private returns (uint256 classId) {

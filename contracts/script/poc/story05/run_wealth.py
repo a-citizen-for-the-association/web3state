@@ -61,7 +61,7 @@ def attempt(run, ts, who, to, sig, *args, note=""):
         run.log.write(json.dumps({"time": jst(ts), "actor": who, "call": sig, "args": [str(x) for x in args], "note": note, "tx": out["transactionHash"], "gasUsed": int(out["gasUsed"], 16)}) + "\n")
         return True
     text = r.stdout + r.stderr
-    errors = ["UnregisteredCapExceeded(uint256,uint256,uint256)", "SenderSuspended()", "HolderInactive()", "AgentApprovalMissing()"]
+    errors = ["UnregisteredCapExceeded(uint256,uint256,uint256)", "SenderSuspended()", "HolderInactive()", "AgentApprovalMissing()", "SuspendedCannotVeto()"]
     reason = next((e.split("(")[0] for e in errors if e.split("(")[0] in text or cast("sig", e) in text), (text.strip().splitlines() or ["refused"])[-1][:160])
     run.log.write(json.dumps({"time": jst(ts), "actor": who, "call": sig, "args": [str(x) for x in args], "note": note, "refused": reason}) + "\n")
     rpc("evm_mine", [ts])  # keep the clock moving past the refused attempt

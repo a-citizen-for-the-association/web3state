@@ -80,7 +80,7 @@ Event: `Anchored(caller, hash, kind, previousId, data)`. `previousId` links a co
 
 Moves value out of an address whose owner cannot, or must not, sign for it. It works **only** on an address whose registration has ended or that is suspended, and pays **only** to registered successors, so an active address can never be touched. This keeps [ADR 0018](../../decisions/0018-judiciary-model.md)'s refusal of court power over wallets (S3).
 
-An address that loses its registration is **no longer frozen** (ADR 0031): whoever holds its key can still move its JPY, as with cash in a drawer, and inheritance law applies off-chain. **Land and shares** at such an address move only by the heavy path. The heavy-path multisig is authorised on **every asset-token contract** (`RealEstateToken`, `ShareToken`), stated once here; operator approvals and allowances lapse when the holder's registration ends or the address is suspended (consistency review R3.2, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)).
+An address that loses its registration is **no longer frozen** (ADR 0031): whoever holds its key can still move its JPY, as with cash in a drawer, and inheritance law applies off-chain. **Land and shares** at such an address move only by the heavy path. The heavy-path multisig is authorised on **every asset-token contract** (`RealEstateToken`, `ShareToken`), stated once here; operator approvals and allowances lapse when the holder's registration ends or the address is suspended (consistency review R3.2, [ADR 0032](../../decisions/0032-consistency-review-decisions.md)). The heavy path can also divide an estate by asset, as a division agreement or a family court decides: the digital yen and each asset contract by their own shares (`proposeDivided`, [ADR 0041](../../decisions/0041-estate-division-by-asset.md)).
 
 | Case | Path |
 |---|---|
@@ -192,7 +192,7 @@ An address that loses its registration is **no longer frozen** (ADR 0031): whoev
 
 持ち主が署名できない、または署名してはならないアドレスから価値を移す。登録が外れたか停止中のアドレスに**だけ**働き、登録済みの承継先に**だけ**支払うので、有効なアドレスには決して手を出せない。これにより、ウォレットに対する裁判所の権限を退けた[ADR 0018](../../decisions/0018-judiciary-model.md)の判断が守られる(S3)。
 
-登録を失ったアドレスは**もう凍結されない**(ADR 0031): 鍵を持つ者なら、引き出しの中の現金と同じように円を動かせ、相続の法律はオフチェーンで適用される。そのアドレスにある**土地と株式**は重い手続きでしか動かない。重い手続きのマルチシグには**すべての資産トークンのコントラクト**(`RealEstateToken`、`ShareToken`)での権限を与え、ここで一度だけ定める。保有者の登録が外れるか停止されたら、オペレーターの承認とallowanceは失効する(整合性レビューR3.2、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。
+登録を失ったアドレスは**もう凍結されない**(ADR 0031): 鍵を持つ者なら、引き出しの中の現金と同じように円を動かせ、相続の法律はオフチェーンで適用される。そのアドレスにある**土地と株式**は重い手続きでしか動かない。重い手続きのマルチシグには**すべての資産トークンのコントラクト**(`RealEstateToken`、`ShareToken`)での権限を与え、ここで一度だけ定める。保有者の登録が外れるか停止されたら、オペレーターの承認とallowanceは失効する(整合性レビューR3.2、[ADR 0032](../../decisions/0032-consistency-review-decisions.md))。重い手続きでは、遺産分割協議や家庭裁判所の決定に従って、遺産を資産ごとに分けることもできる。デジタル円と各資産コントラクトを、それぞれの割合で分ける(`proposeDivided`、[ADR 0041](../../decisions/0041-estate-division-by-asset.md))。
 
 | 場合 | 手続き |
 |---|---|

@@ -1,6 +1,6 @@
 # Story 05 findings: the wealthy — a land sale, money abroad, and inheritance
 
-**Status:** first run, 2026-12-26. Evidence: [`evidence/story-05-wealthy/`](evidence/story-05-wealthy/README.md). Storyline agreed with the user the same day ([`story-direction.md`](story-direction.md), step 3, the wealthy, option (B)). This step tests the weak side of the paper's working hypothesis: that the chain suits ordinary retail activity but has large drawbacks for large values, real estate and inheritance (privacy leaks, frozen assets, key loss, complex succession). Items are marked **[O]** (observed in the run, backed by the evidence files) or **[C]** (consideration, not tested).
+**Status:** first run, 2026-12-26. Evidence: [`evidence/story-05-wealthy/`](evidence/story-05-wealthy/README.md). Storyline agreed with the user the same day ([`story-direction.md`](story-direction.md), step 3, the wealthy, option (B)). This step tests the weak side of the paper's working hypothesis: that the chain suits ordinary retail activity but has large drawbacks for large values, real estate and inheritance (privacy leaks, frozen assets, key loss, complex succession). Items are marked **[O]** (observed in the run, backed by the evidence files) or **[C]** (consideration, not tested). *Updated by [story 05b](story-05b-findings.md) (2026-12-26): key theft, heirs who disagree, and division by asset ([ADR 0041](../decisions/0041-estate-division-by-asset.md)); its section 2 has the hypothesis check with all cases.*
 
 ## A. Today's version
 
@@ -72,7 +72,7 @@ R12. **Visibility may change how wealth is held.** If personal fortunes are visi
 
 # ストーリー05の気づき: 富裕層 — 土地の売却、国外へのお金、相続(日本語)
 
-**ステータス:** 最初の実行、2026-12-26。エビデンス: [`evidence/story-05-wealthy/`](evidence/story-05-wealthy/README.md)。筋書きは同日にユーザーと合意した([`story-direction.md`](story-direction.md)、第3段階、富裕層、案(B))。この段階は、論文の作業仮説の弱い側を検証する。仮説は、チェーンは日常の買い物に向くが、大きな金額、不動産、相続には大きな難点がある(資産が見えてしまうこと、資産が動かせなくなること、鍵をなくすこと、相続が複雑になること)というものである。各項目には**[観察]**(実行で観察し、エビデンスのファイルで裏付けたもの)か**[考察]**(検証していないもの)の印を付ける。
+**ステータス:** 最初の実行、2026-12-26。エビデンス: [`evidence/story-05-wealthy/`](evidence/story-05-wealthy/README.md)。筋書きは同日にユーザーと合意した([`story-direction.md`](story-direction.md)、第3段階、富裕層、案(B))。この段階は、論文の作業仮説の弱い側を検証する。仮説は、チェーンは日常の買い物に向くが、大きな金額、不動産、相続には大きな難点がある(資産が見えてしまうこと、資産が動かせなくなること、鍵をなくすこと、相続が複雑になること)というものである。各項目には**[観察]**(実行で観察し、エビデンスのファイルで裏付けたもの)か**[考察]**(検証していないもの)の印を付ける。*[ストーリー05b](story-05b-findings.md)で更新(2026-12-26): 鍵の盗難、意見が分かれる相続人、資産ごとの分割([ADR 0041](../decisions/0041-estate-division-by-asset.md))。その2節に、すべての場合を含む仮説の検証がある。*
 
 ## A. 今の社会では
 

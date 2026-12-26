@@ -258,11 +258,19 @@ contract RealEstateToken is ERC721Enumerable, AccessControl, IMigratableAsset {
     {
         if (msg.sender != migrator) revert NotMigrator();
         address[][] memory agentsPer = data.length == 0 ? new address[][](successors.length) : abi.decode(data, (address[][]));
+        // A division by asset (ADR 0041) can give a successor a zero share (skipped) or one
+        // successor the full share (the token moves whole, without splitting).
+        uint256 whole = type(uint256).max;
+        for (uint256 i; i < successors.length; ++i) {
+            if (sharesBps[i] == 10_000) whole = i;
+        }
         uint256 count = balanceOf(from);
         for (uint256 n; n < count; ++n) {
             uint256 tokenId = tokenOfOwnerByIndex(from, 0);
             if (successors.length == 1) {
                 _moveRaw(tokenId, from, successors[0], agentsPer[0]);
+            } else if (whole != type(uint256).max) {
+                _moveRaw(tokenId, from, successors[whole], agentsPer[whole]);
             } else {
                 _splitToShares(tokenId, from, successors, sharesBps, agentsPer);
             }
@@ -304,6 +312,7 @@ contract RealEstateToken is ERC721Enumerable, AccessControl, IMigratableAsset {
         delete parcels[tokenId];
         delete _agents[tokenId];
         for (uint256 i; i < successors.length; ++i) {
+            if (sharesBps[i] == 0) continue;
             _requireEligible(successors[i]);
             uint256 newId = _nextId++;
             // A fresh struct: `Parcel memory q = p` would alias p, and each heir's share would

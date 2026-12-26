@@ -42,6 +42,9 @@ contract SuccessorMigration is AccessControl {
     uint64 public waitingPeriod;
     address[] public assetContracts;
 
+    /// @notice Division by asset (ADR 0041): for each asset contract in `assetContracts` order,
+    ///         one share per successor, flattened. Empty = every asset follows `sharesBps`.
+    mapping(uint256 id => uint16[]) private _assetBps;
     mapping(uint256 id => Proposal) private _proposals;
     uint256 public proposalCount;
     /// @notice old address => requested new address (light path).
@@ -95,7 +98,7 @@ contract SuccessorMigration is AccessControl {
         successors[0] = newAddress;
         uint16[] memory shares = new uint16[](1);
         shares[0] = 10_000;
-        _move(oldAddress, successors, shares, "");
+        _move(oldAddress, successors, shares, "", new uint16[](0));
         emit LightExecuted(oldAddress, newAddress, msg.sender);
     }
 
@@ -107,6 +110,15 @@ contract SuccessorMigration is AccessControl {
         uint16[] calldata sharesBps,
         bytes calldata assetData
     ) external returns (uint256 id) {
+        id = _propose(oldAddress, successors, sharesBps, assetData);
+    }
+
+    function _propose(
+        address oldAddress,
+        address[] calldata successors,
+        uint16[] calldata sharesBps,
+        bytes calldata assetData
+    ) private returns (uint256 id) {
         bytes32 kind = registry.registrarKind(msg.sender);
         if (kind == bytes32(0) || kind == Kinds.FACTORY_DEPLOYED) revert NotRegistrar();
         if (registry.isRegistered(oldAddress) && !registry.isSuspended(oldAddress)) revert AddressIsActive();
@@ -124,6 +136,30 @@ contract SuccessorMigration is AccessControl {
 
     /// @notice The court's signature; with the registrar's proposal this is the two-party multisig.
     ///         Only the Court contract (a judgment approved by a panel of judges, ADR 0038).
+    /// @notice Heavy path with a division by asset (ADR 0041), as an estate division agreement or a
+    ///         court's division decides: the digital yen by `jpyBps`, and each asset contract by its
+    ///         own shares in `assetBpsFlat` (assetContracts order × successors). A zero share skips
+    ///         that successor; a single full share moves the asset whole.
+    function proposeDivided(
+        address oldAddress,
+        address[] calldata successors,
+        uint16[] calldata jpyBps,
+        uint16[] calldata assetBpsFlat,
+        bytes calldata assetData
+    ) external returns (uint256 id) {
+        uint256 n = successors.length;
+        if (assetBpsFlat.length != assetContracts.length * n) revert BadShares();
+        for (uint256 a; a < assetContracts.length; ++a) {
+            _checkShares(successors, assetBpsFlat[a * n:(a + 1) * n]);
+        }
+        id = _propose(oldAddress, successors, jpyBps, assetData);
+        _assetBps[id] = assetBpsFlat;
+    }
+
+    function getAssetBps(uint256 id) external view returns (uint16[] memory) {
+        return _assetBps[id];
+    }
+
     function approve(uint256 id) external {
         if (msg.sender != registry.court()) revert NotCourt();
         Proposal storage p = _proposals[id];
@@ -146,7 +182,7 @@ contract SuccessorMigration is AccessControl {
         if (p.approvedAt == 0 || p.vetoed || p.executed) revert InvalidState();
         if (block.timestamp < uint256(p.approvedAt) + waitingPeriod) revert WaitingPeriodNotOver();
         p.executed = true;
-        _move(p.oldAddress, p.successors, p.sharesBps, p.assetData);
+        _move(p.oldAddress, p.successors, p.sharesBps, p.assetData, _assetBps[id]);
         emit HeavyExecuted(id);
     }
 
@@ -165,9 +201,13 @@ contract SuccessorMigration is AccessControl {
         if (total != 10_000) revert BadShares();
     }
 
-    function _move(address from, address[] memory successors, uint16[] memory sharesBps, bytes memory assetData)
-        private
-    {
+    function _move(
+        address from,
+        address[] memory successors,
+        uint16[] memory sharesBps,
+        bytes memory assetData,
+        uint16[] memory assetBpsFlat
+    ) private {
         for (uint256 i; i < successors.length; ++i) {
             if (!registry.isRegistered(successors[i])) revert SuccessorNotRegistered(successors[i]);
         }
@@ -179,8 +219,16 @@ contract SuccessorMigration is AccessControl {
             distributed += amount;
             if (amount > 0) jpy.migrate(from, successors[i], amount);
         }
-        for (uint256 i; i < assetContracts.length; ++i) {
-            IMigratableAsset(assetContracts[i]).migrateAll(from, successors, sharesBps, assetData);
+        uint256 n = successors.length;
+        for (uint256 a; a < assetContracts.length; ++a) {
+            uint16[] memory bps = sharesBps;
+            if (assetBpsFlat.length != 0) {
+                bps = new uint16[](n);
+                for (uint256 i; i < n; ++i) {
+                    bps[i] = assetBpsFlat[a * n + i];
+                }
+            }
+            IMigratableAsset(assetContracts[a]).migrateAll(from, successors, bps, assetData);
         }
     }
 }
